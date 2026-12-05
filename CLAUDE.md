@@ -32,5 +32,6 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 2. Unakoti (Tripura): Priyamvada at normal speed, older longer pauses
 3. Lepakshi (Andhra Pradesh): male, Pratham 0.88, 56.6 s. Loudness: use two-pass loudnorm (one pass left true peak at -1.34)
 4. Tanot Mata (Jaisalmer): male, Pratham 0.88, 68.5 s
+5. Bijli Mahadev (Kullu): female, Priyamvada 0.85, 72.4 s
 
-Ideas suggested to the user: Bijli Mahadev, Ramappa, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
+Ideas suggested to the user: Ramappa, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
