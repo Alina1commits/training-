@@ -31,5 +31,6 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 1. Muktinath (Nepal): vidIQ voice "Raju" (made before the free-only rule)
 2. Unakoti (Tripura): Priyamvada at normal speed, older longer pauses
 3. Lepakshi (Andhra Pradesh): male, Pratham 0.88, 56.6 s. Loudness: use two-pass loudnorm (one pass left true peak at -1.34)
+4. Tanot Mata (Jaisalmer): male, Pratham 0.88, 68.5 s
 
-Ideas suggested to the user: Bijli Mahadev, Ramappa, Tanot Mata, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
+Ideas suggested to the user: Bijli Mahadev, Ramappa, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
