@@ -23,6 +23,8 @@ Unakoti, Tripura — giant rock-cut faces hidden in the jungle of Northeast Indi
 👇 कमेंट में लिखिए "हर हर महादेव" — और बताइए अगला अनसुना धाम कौन-सा देखें!
 🔔 ऐसे ही अनसुने पवित्र धामों के लिए चैनल को सब्सक्राइब करें।
 
+Voice: Piper TTS (priyamvada), dataset AI4Bharat, CC BY-NC-SA 4.0
+
 #Unakoti #Tripura #HiddenIndia #उनाकोटी #Shiva #KalBhairav #NortheastIndia #IndianTemples #Mahadev #Shorts
 ```
 
@@ -42,6 +44,7 @@ unakoti, unakoti tripura, unakoti temple, unakoti rock carvings, unakoti mystery
 करोड़ों देवता बन गए पत्थर? 😱 ये है त्रिपुरा का उनाकोटी 🙏
 99,99,999 मूर्तियाँ • शिव का श्राप • 30 फ़ुट का काल भैरव
 कमेंट में लिखिए "हर हर महादेव" 👇
+Voice: Piper TTS (priyamvada), AI4Bharat, CC BY-NC-SA 4.0
 #unakoti #tripura #hiddenindia #northeastindia #mahadev #indiantemples #reels #animation #papercut
 ```
 
