@@ -20,7 +20,7 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 - 1080×1920, paper-cut stop-motion look (15 fps drawings on a 30 fps master), torn-paper wipes between scenes.
 - **Hindi voice + Hindi captions burned into the video**, timed to the pauses in the speech, cream paper strip, centre y≈1390.
 - Hook in the first 3 s, with big text on screen from frame 0.
-- Ending: a question to the viewer, then a comment prompt ("कमेंट में लिखिए — जय …"), then **"लाइक कीजिए, शेयर कीजिए, और चैनल को सब्सक्राइब ज़रूर कीजिए"**, with a follow/subscribe button on screen (from episode 3 on; Unakoti doesn't have it).
+- Ending: a question to the viewer, then a comment prompt ("कमेंट में लिखिए — जय …"), then like, share and **follow** (episode 3 said "वीडियो अच्छा लगा तो लाइक कीजिए, शेयर कीजिए, और फ़ॉलो ज़रूर कीजिए!"), with like / share / follow buttons popping in on screen (from episode 3 on; Unakoti doesn't have it).
 - Aim for 60–75 s.
 - Present legends as legends ("मान्यता है…", "माना जाता है…"). Check dates and sizes against sources and list them in the upload kit.
 - Deliverables in the episode folder: `<Name>_Reel_Hindi.mp4`, and in `upload/`: cover_1080x1920.png, hi + en .srt, and UPLOAD_KIT.md (titles mixing Hindi with English keywords, description, hashtags, tags, pinned comment, Instagram caption).
@@ -29,5 +29,6 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 ## Episodes done
 1. Muktinath (Nepal): vidIQ voice "Raju" (made before the free-only rule)
 2. Unakoti (Tripura): Priyamvada at normal speed, older longer pauses
+3. Lepakshi (Andhra Pradesh): male, Pratham 0.88, 56.6 s. Loudness: use two-pass loudnorm (one pass left true peak at -1.34)
 
-Ideas suggested to the user: Bijli Mahadev, Ramappa, Lepakshi, Tanot Mata, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
+Ideas suggested to the user: Bijli Mahadev, Ramappa, Tanot Mata, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
