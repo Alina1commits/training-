@@ -1,0 +1,33 @@
+# Sacred-places reel series: standing rules
+
+This repo holds a YouTube/Instagram reel series about temples and sacred places, one folder per episode
+(`muktinath-reel/`, `unakoti-reel/`, …). Follow these rules for every new episode unless the user says otherwise.
+
+## Voice (the user only says "male" or "female")
+- **female** → Piper `hi_IN-priyamvada-medium`, `--length-scale 0.85`
+- **male** → Piper `hi_IN-pratham-medium`, `--length-scale 0.88`
+- Use `--sentence-silence 0.15`. Keep the gaps between lines tight: about **0.15–0.4 s**, at most 0.6 s at a big story beat. The user finds long pauses laggy.
+- Models are at `https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/<name>/medium/hi_IN-<name>-medium.onnx` (+ `.onnx.json`). Keep them in the episode's `build/models/` (gitignored).
+- Licence: both voices are CC BY-NC-SA 4.0 (AI4Bharat dataset). Put this credit line in every description:
+  `Voice: Piper TTS (<voice>), dataset AI4Bharat, CC BY-NC-SA 4.0`
+
+## Everything free
+- Do not use vidIQ, ManyMotions, Composio, Firecrawl or any paid or credit-based service.
+- Picture, music and sound effects are made in code (`muktinath-reel/paper.py` and `render.py` toolkit).
+- Research uses the built-in web search only.
+
+## Format of each reel
+- 1080×1920, paper-cut stop-motion look (15 fps drawings on a 30 fps master), torn-paper wipes between scenes.
+- **Hindi voice + Hindi captions burned into the video**, timed to the pauses in the speech, cream paper strip, centre y≈1390.
+- Hook in the first 3 s, with big text on screen from frame 0.
+- Ending: a question to the viewer, then a comment prompt ("कमेंट में लिखिए — जय …"), then **"लाइक कीजिए, शेयर कीजिए, और चैनल को सब्सक्राइब ज़रूर कीजिए"**, with a follow/subscribe button on screen (from episode 3 on; Unakoti doesn't have it).
+- Aim for 60–75 s.
+- Present legends as legends ("मान्यता है…", "माना जाता है…"). Check dates and sizes against sources and list them in the upload kit.
+- Deliverables in the episode folder: `<Name>_Reel_Hindi.mp4`, and in `upload/`: cover_1080x1920.png, hi + en .srt, and UPLOAD_KIT.md (titles mixing Hindi with English keywords, description, hashtags, tags, pinned comment, Instagram caption).
+- Check before delivering: the file decodes in full, loudness is −14 LUFS with true peak −1.5 dBTP, and frames from every scene in the delivered file look right. Tell the user you cannot hear the audio.
+
+## Episodes done
+1. Muktinath (Nepal): vidIQ voice "Raju" (made before the free-only rule)
+2. Unakoti (Tripura): Priyamvada at normal speed, older longer pauses
+
+Ideas suggested to the user: Bijli Mahadev, Ramappa, Lepakshi, Tanot Mata, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
