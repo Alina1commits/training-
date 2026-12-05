@@ -24,6 +24,7 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 - Aim for 60–75 s.
 - Present legends as legends ("मान्यता है…", "माना जाता है…"). Check dates and sizes against sources and list them in the upload kit.
 - Deliverables in the episode folder: `<Name>_Reel_Hindi.mp4`, and in `upload/`: cover_1080x1920.png, hi + en .srt, and UPLOAD_KIT.md (titles mixing Hindi with English keywords, description, hashtags, tags, pinned comment, Instagram caption).
+- When giving the user the upload text, also paste it in chat as separate copy blocks, one per field: YouTube title (one, ending in #shorts), YouTube description, Hashtags, Tags, Pinned comment, Instagram caption. The user finds that easiest to copy.
 - Check before delivering: the file decodes in full, loudness is −14 LUFS with true peak −1.5 dBTP, and frames from every scene in the delivered file look right. Tell the user you cannot hear the audio.
 
 ## Episodes done
