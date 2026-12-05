@@ -14,16 +14,19 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from paper import (FONT_SANS, FONT_SERIF, H, W, Layer, add_shadow, chip, circle_pts, clamp, cloud_shapes, ease,
+from paper import (text_mask, FONT_SANS, FONT_SERIF, H, W, Layer, add_shadow, chip, circle_pts, clamp, cloud_shapes, ease,
                    ease_back, ease_out, flags_layer, hexc, lerp, make_layer, mountain_items, paper_text, paste, poplar, rect,
                    rot_pts, rough, sky_bands)
 
 FPS = 15          # stop-motion: drawings change on "twos" of a 30 fps master
-OFF = 0.6         # voiceover starts at 0.6 s
-DUR = 62.8
+HOOK_AT = 0.15    # hook voice (sped up 1.1x) starts here
+SHIFT = 4.85      # how far the main film moved to make room for the cold-open hook
+OFF = 0.6 + SHIFT # main narration starts at 5.45 s
+CTA_AT = 65.1     # call-to-action voice starts here
+DUR = 75.4
 
 # ------------------------------------------------------------------ timeline (video seconds)
-BOUNDS = [0.0, 8.4, 13.5, 19.45, 24.9, 33.9, 40.0, 43.9, 50.45, 60.1, DUR]
+BOUNDS = [0.0, 5.1] + [b + SHIFT for b in (8.4, 13.5, 19.45, 24.9, 33.9, 40.0, 43.9, 50.45, 60.1)] + [DUR]
 TR = 0.4  # torn-paper wipe length
 
 # captions: (voiceover start seconds, text)
@@ -56,10 +59,22 @@ CAPS_VO = [
     (57.0, 'जहाँ यात्रा ही प्रार्थना है।'),
 ]
 VO_END = 59.3
-CAPS = []
-for i, (s, txt) in enumerate(CAPS_VO):
-    e = CAPS_VO[i + 1][0] if i + 1 < len(CAPS_VO) else VO_END
-    CAPS.append((s + OFF, e + OFF - 0.02, txt))
+HOOK_CAPS = [(0.0, 'पानी के साथ जलती आग?'), (2.1, 'हिमालय के इस मंदिर में…'), (3.8, 'ये सच है!')]
+HOOK_END = 4.7
+CTA_CAPS = [(0.0, 'क्या आप कभी मुक्तिनाथ गए हैं?'), (2.45, 'कमेंट में लिखिए —'), (3.6, 'जय मुक्तिनाथ!'),
+            (5.05, 'और ऐसे ही पवित्र धामों की कहानियों के लिए,'), (8.05, 'चैनल को फ़ॉलो करें।')]
+CTA_END = 9.4
+
+
+def _timed(chunks, at, end):
+    out = []
+    for i, (s, txt) in enumerate(chunks):
+        e = chunks[i + 1][0] if i + 1 < len(chunks) else end
+        out.append((s + at, e + at - 0.02, txt))
+    return out
+
+
+CAPS = _timed(HOOK_CAPS, HOOK_AT, HOOK_END) + _timed(CAPS_VO, OFF, VO_END) + _timed(CTA_CAPS, CTA_AT, CTA_END)
 
 CAP_Y = 1390  # caption centre line (inside reel safe area)
 
@@ -79,8 +94,11 @@ def draw_caption(canvas, t):
             caption_layer(i).draw_center(canvas, W / 2, CAP_Y + dy, scale=sc)
 
 
+NO_POPS = False
+
+
 def pop(layer, canvas, cx, cy, age, dur=0.25, scale=1.0):
-    if age < 0:
+    if age < 0 or NO_POPS:
         return
     sc = scale * lerp(0.6, 1.0, ease_back(age / dur))
     layer.draw_center(canvas, cx, cy, scale=sc, alpha=clamp(age / 0.1))
@@ -473,6 +491,32 @@ def build_assets():
     A['e3'] = paper_text('पवित्र धाम', 150, '#e8892b', outline=('#6b1d10', 8))
     A['e4'] = chip('फ़ॉलो करें  |  शेयर करें', size=54, bg='#8c2f1b', fg='#f6ecd6', seed=48, tilt=-1)
 
+    # hook (cold open)
+    A['h1'] = paper_text('पानी के साथ', 128, '#f6ecd6', outline=('#2a1208', 9))
+    A['h2'] = paper_text('जलती आग?', 175, '#f39a3c', outline=('#4a1a0c', 10))
+    A['h_stamp'] = chip('सच है!', size=88, bg='#b3261e', fg='#f6ecd6', seed=120, tilt=-9, padx=30, pady=10)
+
+    # call-to-action end card
+    A['q1'] = paper_text('क्या आप कभी', 96, '#6b1d10', path=FONT_SANS, shadow=(3, 4, 3, 0.3))
+    A['q2'] = paper_text('मुक्तिनाथ गए हैं?', 104, '#e8892b', outline=('#6b1d10', 7))
+    A['c_label'] = chip('कमेंट में लिखिए', size=50, bg='#2b3358', fg='#f6ecd6', seed=121, tilt=-1.5)
+    bub = rough([(120, 0), (640, 0), (700, 30), (720, 90), (720, 190), (700, 230), (640, 250), (330, 250), (250, 330),
+                 (260, 250), (120, 250), (60, 230), (40, 190), (40, 90), (60, 30)], step=24, amp=1.5, seed=122)
+    A['bubble'] = make_layer(760, 340, [{'color': '#fbf3e0', 'shapes': [('poly', bub)]}], seed=123)
+    A['c_jay'] = paper_text('जय मुक्तिनाथ', 118, '#b3261e', path=FONT_SERIF, shadow=(3, 4, 3, 0.3))
+    A['next'] = chip('अगली कड़ी: एक और पवित्र धाम', size=48, bg='#d9a43b', fg='#2b1a0c', seed=124, tilt=1)
+    bell_icon = [('poly', [(60, 18), (84, 30), (94, 70), (104, 96), (16, 96), (26, 70), (36, 30)]),
+                 ('ellipse', (50, 96, 70, 114)), ('ellipse', (54, 6, 66, 22))]
+    ftxt = text_mask('फ़ॉलो करें', FONT_SANS, 72)
+    bw = ftxt.width + 220
+    A['follow'] = make_layer(bw, 150, [
+        {'color': '#b3261e', 'shapes': [('poly', rough([(30, 0), (bw - 30, 0), (bw, 30), (bw, 120), (bw - 30, 150), (30, 150), (0, 120), (0, 30)], step=24, amp=1.2, seed=125))]},
+        {'color': '#f7c35a', 'shapes': [('poly', [(x + 40, y + 16) for x, y in s[1]]) if s[0] == 'poly' else
+                                        ('ellipse', (s[1][0] + 40, s[1][1] + 16, s[1][2] + 40, s[1][3] + 16)) for s in bell_icon],
+         'shadow': (2, 3, 2, 0.3)},
+        {'color': '#fbf3e0', 'shapes': [('mask', ftxt, 170, (150 - ftxt.height) // 2)], 'shadow': None, 'grain': False},
+    ], seed=126)
+
 
 def ridge_simple(base, amp, seed):
     from paper import ridge_pts
@@ -498,8 +542,8 @@ def s1(t, D):
     A['s1_fg'].draw(c, -60, 1250 + 650 * p)
     lay, x0, y0 = flags_layer((-40, 150), (1120, 330), 110, t, n=16)
     lay.draw(c, x0, y0)
-    pop(A['chip_alt'], c, 540, 560, t - 1.65)
-    pop(A['t_mukti'], c, 540, 860, t - 7.55, dur=0.35)
+    pop(A['chip_alt'], c, 540, 560, t - 1.4)
+    pop(A['t_mukti'], c, 540, 860, t - 7.3, dur=0.35)
     return c
 
 
@@ -848,18 +892,51 @@ def s9(t, D):
     return c
 
 
-def s10(t, D):
+def s0(t, D):
+    """Cold-open hook: the fire beside water, with the question on screen from frame 0."""
     c = new_canvas()
-    A['s10_bg'].draw(c, 0, 0)
-    pop(A['e1'], c, 540, 560, t - 0.1)
-    A['temple'].draw_center(c, 540, 1500 - 0.3 * 450 - 120, scale=0.3) if t > 0 else None
-    pop(A['e2'], c, 540, 760, t - 0.35)
-    pop(A['e3'], c, 540, 930, t - 0.55, dur=0.35)
-    pop(A['e4'], c, 540, 1700, t - 0.9)
+    A['s6_bg'].draw(c, 0, 0)
+    flick = 0.85 + 0.15 * math.sin(t * 17) * math.sin(t * 7.3 + 1)
+    arr = np.asarray(c, np.float32)
+    c = Image.fromarray(np.uint8(np.clip(arr[..., :3] + A['glow'] * 0.65 * flick, 0, 255)), 'RGB').convert('RGBA')
+    fl = flame_layer(t, 1.35)
+    ref = fl.img.transpose(Image.FLIP_TOP_BOTTOM).resize((fl.img.width, int(fl.img.height * 0.4)))
+    ref.putalpha(ref.getchannel('A').point(lambda v: int(v * 0.35)))
+    paste(c, ref, 540 - ref.width / 2, 1150)
+    fl.draw_center(c, 540, 1150 - fl.h / 2 + 10)
+    for k, x in enumerate((200, 880)):
+        A['diya'].draw_center(c, x, 1100)
+        small = flame_layer(t + k * 3.1, 0.22, seed=k + 3)
+        small.draw_center(c, x, 1085 - small.h / 2)
+    br = 1 + 0.025 * math.sin(t * 5)
+    A['h1'].draw_center(c, 540, 300, scale=br)
+    A['h2'].draw_center(c, 540, 480, scale=br)
+    pop(A['h_stamp'], c, 790, 690, t - 3.95, dur=0.2, scale=1.0)
     return c
 
 
-SCENES = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]
+def s10(t, D):
+    """Call to action: question -> comment prompt -> follow."""
+    c = new_canvas()
+    A['s10_bg'].draw(c, 0, 0)
+    pop(A['q1'], c, 540, 440, t - 0.1)
+    pop(A['q2'], c, 540, 580, t - 0.3, dur=0.3)
+    fade = 1 - ease((t - 2.4) / 0.3)
+    if fade > 0:
+        A['temple'].draw_center(c, 540, 960, scale=0.42 * (0.9 + 0.1 * fade), alpha=fade)
+    pop(A['bubble'], c, 540, 960, t - 2.6, dur=0.3)
+    pop(A['c_label'], c, 540, 735, t - 2.55)
+    if t > 3.7:
+        sc = 1 + 0.04 * math.sin((t - 3.7) * 6) * math.exp(-(t - 3.7) * 0.8)
+        pop(A['c_jay'], c, 540, 945, t - 3.7, dur=0.3, scale=sc)
+    pop(A['next'], c, 540, 1185, t - 5.2)
+    if t > 5.2:
+        pulse = 1 + 0.05 * max(0.0, math.sin((t - 5.2) * 5))
+        pop(A['follow'], c, 540, 1585, t - 5.2, dur=0.3, scale=pulse)
+    return c
+
+
+SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]
 
 
 def scene_frame(k, t):
@@ -914,6 +991,21 @@ def render_index(i):
 
 def main():
     build_assets()
+    if sys.argv[1] == 'cover':
+        global NO_POPS
+        NO_POPS = True
+        c = s2(4.9, 5.1)
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(ov)
+        for y in range(0, 700):
+            dr.line([(0, y), (W, y)], fill=(20, 12, 8, int(150 * (1 - y / 700))))
+        c.alpha_composite(ov)
+        paper_text('मुक्तिनाथ', 210, '#f39a3c', outline=('#6b1d10', 11)).draw_center(c, 540, 300)
+        chip('MUKTINATH TEMPLE • NEPAL', size=54, bg='#2b3358', fg='#f6ecd6', path='/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf',
+             seed=130, tilt=-1.5).draw_center(c, 540, 480)
+        chip('पानी के साथ जलती आग!', size=66, bg='#b3261e', fg='#f6ecd6', seed=131, tilt=2).draw_center(c, 540, 1500)
+        c.convert('RGB').save(sys.argv[2])
+        return
     if sys.argv[1] == 'still':
         outdir = sys.argv[2]
         for ts in sys.argv[3:]:

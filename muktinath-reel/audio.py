@@ -9,8 +9,10 @@ import sys
 import numpy as np
 
 SR = 48000
-DUR = 62.8
-OFF = 0.6
+DUR = 75.4
+OFF = 0.6          # narration offset on the ORIGINAL timeline
+SHIFT = 4.85       # whole original timeline moved later for the cold-open hook
+HOOK_AT, CTA_AT = 0.15, 65.1
 N = int(SR * DUR)
 rng = np.random.default_rng(12)
 
@@ -153,12 +155,36 @@ for _ in range(220):
 cr = np.convolve(cr, np.ones(3) / 3, 'same')
 bed(33.8, 40.2, fire + cr * 0.8, 0.10)
 
+# move the original film's sound design later to make room for the hook
+s_ = t_idx(SHIFT)
+fx = np.concatenate([np.zeros(s_), fx[:-s_]])
+amb = np.concatenate([np.zeros(s_), amb[:-s_]])
+# hook: impact + bell on frame 0, fire bed, stamp on "ये सच है"
+boom_n = t_idx(2.5)
+tb = np.arange(boom_n) / SR
+boom = np.sin(2 * np.pi * 55 * tb * (1 - 0.3 * tb / 2.5)) * np.exp(-tb / 0.6)
+place(fx, boom * 0.45, 0.0)
+place(fx, bell(520, 4.0, 0.22), 0.02)
+bed(0.0, 5.2, fire + cr * 0.8, 0.09, 0.05)
+place(fx, tok(220, 0.35), 4.1)
+place(fx, whoosh(amp=0.18), 4.85)
+# CTA: bubble pop, 'जय मुक्तिनाथ' bell, follow-button ding
+place(fx, tok(700, 0.18), CTA_AT - 0.15 + 2.6)
+place(fx, bell(880, 2.5, 0.16), CTA_AT - 0.15 + 3.7)
+place(fx, bell(1320, 1.5, 0.14), CTA_AT - 0.15 + 5.2)
+
+
+def load(path):
+    b = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
+                       capture_output=True, check=True).stdout
+    return np.frombuffer(b, np.float32).astype(np.float64)
+
+
 # ------------------------------------------------------------- voice + ducking
-vo = subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[1], '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
-                    capture_output=True, check=True).stdout
-vo = np.frombuffer(vo, np.float32).astype(np.float64)
 voice = np.zeros(N)
-place(voice, vo, OFF)
+place(voice, load(sys.argv[1]), OFF + SHIFT)
+place(voice, load('audio/hook_fast.wav'), HOOK_AT)
+place(voice, load('audio/cta.mp3'), CTA_AT)
 a = np.abs(voice)
 win = int(0.25 * SR)
 envv = np.convolve(a, np.ones(win) / win, 'same')
