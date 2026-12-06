@@ -209,7 +209,7 @@ SHORT4_LINES = [
     "हर हर महादेव!",
 ]
 SHORT4_PLAN = [
-    (SC.pashupati, [0], dict(label=None, hook="पशुपतिनाथ\nनाम क्यों?"), None),
+    (SC.temple, [0], dict(label=None, hook="पशुपतिनाथ\nनाम क्यों?"), None),
     (SC.animals, [1], dict(card_text="पशुपति = सभी जीवों के स्वामी", card_sub="सभी"), None),
     (SC.hook_deer, [2], dict(), None),
     (SC.transform, [3], dict(deer_at=("c", "हिरण का रूप"), doe_at=("c", "और माता")), None),

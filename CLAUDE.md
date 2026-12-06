@@ -165,3 +165,7 @@ Each story gets its own folder and its own chat. Copy the structure of story 01;
 ## Story log
 - **01 Kedarnath and Pashupatinath** (`stories/01-kedarnath-pashupatinath/`): long video and 4 Shorts, voice hm_psi.
   Promised next video: **Pashupatinath's own deer (हिरण) katha**.
+- **02 Pashupatinath and the deer** (`stories/02-pashupatinath-hiran/`): long video (3:47, 12 chapters) and 4 Shorts
+  (40–42 s), voice **hf_beta** (female; `make.py` sets it). Source: Nepala Mahatmya + लोक कथा (Kamadhenu, Gokarna).
+  New sprites in `engine/paper.py` (deer2, figure for Shiva/Parvati/Brahma/Vishnu/Indra/cowherd, elephant, bird,
+  tree, kailash, lingam_round, horn_piece, milk_stream); `scenes.py` reuses story 01's helpers. No next video promised.

@@ -780,3 +780,11 @@ def linga_puja(W, H, d, S, devotees=False, label=None, label_at=0.5):
     s.sfx = [(0.2, "bell", 0.35)]
     s.caption_y = H * 0.82 if v else None
     return s
+
+
+def temple(W, H, d, S, hook=None, **kw):
+    """Story 01's Pashupatinath temple scene, with an optional big hook card for Shorts."""
+    s = pashupati(W, H, d, S, **kw)
+    if hook:
+        s.items.append(card(hook, 0.0, W / 2, H * 0.17, size=84 if V(W, H) else 72))
+    return s
