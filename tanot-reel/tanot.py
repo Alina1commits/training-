@@ -272,9 +272,9 @@ def build_assets():
     A['chip_longe'] = chip('लोंगेवाला की जीत', size=58, bg='#2e8b57', fg='#f6ecd6', seed=103, tilt=1.5)
     A['chip_stambh'] = chip('विजय स्तंभ', size=62, bg='#f6ecd6', fg='#6b1d10', seed=104, tilt=-1.5)
     A['chip_close'] = chip('सरहद पर खड़े जवानों की देवी', size=52, bg='#f6ecd6', fg='#6b1d10', seed=105, tilt=1)
-    A['q1'] = paper_text('क्या आप', 96, '#6b1d10', path=FONT_SANS, shadow=(3, 4, 3, 0.3))
-    A['q2'] = paper_text('तनोट माता के दर्शन', 92, '#e8892b', outline=('#6b1d10', 7))
-    A['q3'] = paper_text('करना चाहेंगे?', 92, '#e8892b', outline=('#6b1d10', 7))
+    A['q1'] = paper_text('जवानों के साथ', 100, '#6b1d10', path=FONT_SANS, shadow=(3, 4, 3, 0.3))
+    A['q2'] = paper_text('आरती करेंगे?', 104, '#e8892b', outline=('#6b1d10', 7))
+    A['chip_priest'] = chip('यहाँ के पुजारी', size=60, bg='#f6ecd6', fg='#6b1d10', seed=106, tilt=1.5)
     A['c_jay'] = paper_text('जय तनोट माता', 108, '#b3261e', path=FONT_SERIF, shadow=(3, 4, 3, 0.3))
     A['temple_cta'] = Layer(A['temple'].img.resize((A['temple'].img.width * 6 // 10, A['temple'].img.height * 6 // 10)), A['temple'].pad * 0.6)
 
@@ -304,18 +304,54 @@ def temple(c, cx=540, base=1240, scale=1.0, glow=0.0):
 
 
 # ------------------------------------------------------------------ scenes
-def s0(t, D):  # hook: shells rain, temple untouched
+def s0(t, D):  # "Tanot Mata!" then 1965: 3000 shells rain down
     c = new_canvas()
+    t65 = line_t('hook', 1)
+    t3k = cap_t('3000 गोले')
     desert(c, night=True)
-    c = temple(c, scale=0.9, glow=0.35 + 0.15 * math.sin(t * 5))
+    flash = 0.4 * max(0.0, math.sin(t * 13)) * clamp((t - t3k) / 0.3)
+    c = temple(c, scale=lerp(0.8, 0.9, ease(t / D)), glow=0.3 + flash)
     near_dune(c, night=True)
-    shells(c, t, -0.6, rate=2.2, n=14, mound=(48, 38, 66))
-    A['h1'].draw_center(c, 540, 250, scale=1 + 0.02 * math.sin(t * 4))
-    pop(A['h2'], c, 540, 420, t - cap_t('पर मंदिर'), dur=0.3)
+    if t > t3k - 0.4:
+        shells(c, t, t3k - 0.4, rate=2.4, n=40, mound=(48, 38, 66))
+    if t < t65 - 0.05:
+        A['t_title'].draw_center(c, 540, 360, scale=1 + 0.03 * math.sin(t * 8))
+    elif t < t3k:
+        pop(A['y1965'], c, 540, 330, t - t65, dur=0.3)
+        pop(A['chip_war'], c, 540, 500, t - t65 - 0.3)
+    else:
+        n = int(round(lerp(10, 3000, ease_out((t - t3k) / 2.0)), -1))
+        paper_text(f'{n:,}', 190, '#f6ecd6', path=FONT_SANS, outline=('#3b1408', 10)).draw_center(c, 540, 330)
+        pop(A['chip_war'], c, 540, 500, 1.0)
     return c
 
 
-def s1(t, D):  # where: Jaisalmer, the border
+def s1(t, D):  # ...but not one shell near the temple exploded
+    c = new_canvas()
+    desert(c, night=True)
+    t6 = cap_t('मंदिर के पास गिरा') - B[1]
+    c = temple(c, scale=0.86, glow=0.25 + 0.8 * ease((t - t6 - 0.6) / 0.5))
+    near_dune(c, night=True)
+    shells(c, t + 6, 0, rate=2.4, n=40, mound=(48, 38, 66))
+    pop(A['chip_lore'], c, 540, 300, t - 0.2)
+    pop(A['chip_dud'], c, 540, 440, t - t6 - 0.6, dur=0.3)
+    return c
+
+
+def s2(t, D):  # the museum of unexploded shells
+    c = new_canvas()
+    A['museum_bg'].draw(c, 0, 0)
+    c = uk.add_glow(c, A['g_diya'], 0.5)
+    A['shelf'].draw_center(c, 540, 1140)
+    for k in range(5):
+        x = 220 + k * 160
+        if t > 0.2 + 0.3 * k:
+            draw_shell(c, x, 1012, 180, 1.9)
+    pop(A['chip_museum'], c, 540, 400, t - (cap_t('संग्रहालय') - B[2]))
+    return c
+
+
+def s3(t, D):  # where: Jaisalmer, ~120 km, the border
     c = new_canvas()
     p = ease(t / D)
     desert(c, drift=p)
@@ -324,157 +360,144 @@ def s1(t, D):  # where: Jaisalmer, the border
     near_dune(c, drift=p)
     A['sign'].draw_center(c, 170, 1320)
     pop(A['chip_place'], c, 540, 300, t - 0.2)
-    pop(A['chip_border'], c, 540, 450, t - (cap_t('पाकिस्तान सीमा') - B[1]))
-    pop(A['t_title'], c, 540, 620, t - (cap_t('तनोट माता का') - B[1]), dur=0.35, scale=0.8)
+    pop(A['chip_border'], c, 540, 450, t - (cap_t('पाकिस्तान सीमा') - B[3]))
     return c
 
 
-def s2(t, D):  # king Tanu Rao builds it; form of Hinglaj Mata
+def s4(t, D):  # the priests here are... BSF jawans!
     c = new_canvas()
-    th = cap_t('हिंगलाज') - B[2]
-    desert(c, sky='sky_dawn')
-    c = temple(c, cx=760, scale=0.6, glow=0.0)
-    near_dune(c)
-    ka = ease_out(t / 0.6) * (1 - ease((t - th) / 0.5))
-    if ka > 0:
-        x = lerp(-200, 330, ka) - 540
-        A['king'].draw(c, x, 0)
-        A['crown'].draw_center(c, 540 + x, 1250 - 112 * 2.4 - 48 * 2.4 + 10)
-        pop(A['chip_king'], c, 540, 300, t - 0.3)
-        pop(A['chip_1200'], c, 540, 440, t - 0.6)
-    if t > th:
-        g = ease((t - th) / 0.6)
-        c = uk.add_glow(c, A['g_tri'], 0.9 * g)
-        A['trishul'].draw_center(c, 380, 860 + 60 * (1 - g), alpha=g)
-        pop(A['chip_hinglaj'], c, 540, 330, t - th - 0.2, dur=0.3)
-    return c
-
-
-def s3(t, D):  # 1965: shells fall, none explode
-    c = new_canvas()
-    t4 = cap_t('दुश्मन ने') - B[3]
-    t6 = cap_t('एक भी गोला') - B[3]
-    desert(c, night=True)
-    flash = 0.4 * max(0.0, math.sin(t * 13)) * clamp((t - t4) / 0.3) * (1 - clamp((t - t6) / 0.3))
-    c = temple(c, scale=0.82, glow=0.25 + flash + 0.8 * ease((t - t6) / 0.5))
-    if t > t4 - 0.4:
-        near_dune(c, night=True)
-        shells(c, t, t4 - 0.4, rate=2.4, n=40, mound=(48, 38, 66))
-    else:
-        near_dune(c, night=True)
-    if t < t4:
-        pop(A['y1965'], c, 540, 330, t - 0.1, dur=0.35)
-        pop(A['chip_war'], c, 540, 500, t - 0.5)
-    elif t < t6:
-        n = int(round(lerp(10, 3000, ease_out((t - t4) / 3.0)), -1))
-        paper_text(f'{n:,}', 190, '#f6ecd6', path=FONT_SANS, outline=('#3b1408', 10)).draw_center(c, 540, 300)
-        pop(A['chip_war'], c, 540, 470, 1.0)
-    else:
-        pop(A['chip_dud'], c, 540, 330, t - t6, dur=0.3)
-        pop(A['chip_lore'], c, 540, 470, t - t6 - 0.2)
-    return c
-
-
-def s4(t, D):  # the museum of unexploded shells
-    c = new_canvas()
-    A['museum_bg'].draw(c, 0, 0)
-    c = uk.add_glow(c, A['g_diya'], 0.5)
-    A['shelf'].draw_center(c, 540, 1140)
-    for k in range(5):
-        x = 220 + k * 160
-        if t > 0.2 + 0.15 * k:
-            draw_shell(c, x, 1012, 180, 1.9)
-    pop(A['chip_museum'], c, 540, 400, t - 0.3)
-    return c
-
-
-def s5(t, D):  # BSF takes care; jawans do the aarti
-    c = new_canvas()
-    ta = cap_t('आज भी यहाँ') - B[5]
+    tb = cap_t('बीएसएफ के जवान') - B[4]
     desert(c, sky='sky_dusk')
-    c = temple(c, cx=540, scale=0.72, glow=0.3 if t > ta else 0.0)
+    c = temple(c, cx=540, scale=0.72, glow=0.3)
     near_dune(c)
-    if t < ta:
-        sal = ease((t - 0.8) / 0.4)
-        (A['jawan_salute'] if sal > 0.5 else A['jawan']).draw_center(c, 270, 1290)
-        (A['jawan_salute'] if sal > 0.5 else A['jawan']).draw_center(c, 810, 1290)
-        pop(A['chip_bsf'], c, 540, 300, t - (cap_t('सीमा सुरक्षा') - B[5]) - 0.6, dur=0.3)
-        pop(A['chip_bsf2'], c, 540, 450, t - (cap_t('सीमा सुरक्षा') - B[5]))
-    else:
+    pop(A['chip_priest'], c, 540, 300, t - 0.2)
+    if t > tb - 0.1:
         ja = A['jawan_aarti']
-        sway = 28 * math.sin((t - ta) * 2.4)
-        ja.draw_center(c, 540 + sway * 0.3, 1290, scale=1.15)
-        fl = mk.flame_layer(t, 0.22, seed=4)
-        fl.draw_center(c, 540 + sway * 0.3, 1290 + (270 - 310) * 1.15 - fl.h / 2 + 6)
-        pop(A['chip_aarti'], c, 540, 330, t - ta - 0.3)
+        sway = 28 * math.sin((t - tb) * 2.4)
+        pop(ja, c, 540 + sway * 0.3, 1290, t - tb + 0.1, dur=0.25, scale=1.15)
+        if t > tb + 0.15:
+            fl = mk.flame_layer(t, 0.22, seed=4)
+            fl.draw_center(c, 540 + sway * 0.3, 1290 + (270 - 310) * 1.15 - fl.h / 2 + 6)
+        pop(A['chip_bsf'], c, 540, 450, t - tb, dur=0.3)
     return c
 
 
-def s6(t, D):  # 1971 Longewala; the victory pillar
+def s5(t, D):  # since the war, the Border Security Force looks after it
     c = new_canvas()
-    tst = cap_t('विजय स्तंभ') - B[6]
     desert(c, sky='sky_day')
-    if t < tst:
+    A['fence'].draw(c, -30, 990)
+    c = temple(c, cx=540, scale=0.66)
+    near_dune(c)
+    sal = ease((t - 0.8) / 0.4)
+    for x in (220, 860):
+        (A['jawan_salute'] if sal > 0.5 else A['jawan']).draw_center(c, x, 1300)
+    pop(A['chip_bsf2'], c, 540, 300, t - (cap_t('सीमा सुरक्षा बल') - B[5]))
+    pop(A['chip_aarti'], c, 540, 450, t - 2.2)
+    return c
+
+
+def s6(t, D):  # King Tanu Rao built it ~1200 years ago
+    c = new_canvas()
+    desert(c, sky='sky_dawn')
+    c = temple(c, cx=760, scale=lerp(0.3, 0.6, ease_out((t - 1.0) / 1.6)), glow=0.0)
+    near_dune(c)
+    ka = ease_out(t / 0.6)
+    x = lerp(-200, 330, ka) - 540
+    A['king'].draw(c, x, 0)
+    A['crown'].draw_center(c, 540 + x, 1250 - 112 * 2.4 - 48 * 2.4 + 10)
+    pop(A['chip_1200'], c, 540, 300, t - (cap_t('1200 साल') - B[6]))
+    pop(A['chip_king'], c, 540, 440, t - (cap_t('भाटी राजा') - B[6]))
+    return c
+
+
+def s7(t, D):  # a form of Hinglaj Mata
+    c = new_canvas()
+    desert(c, sky='sky_dusk')
+    c = temple(c, cx=540, scale=0.7, glow=0.4)
+    near_dune(c)
+    g = ease((t - 0.2) / 0.6)
+    c = uk.add_glow(c, A['g_tri'], 0.9 * g)
+    A['trishul'].draw_center(c, 540, 820 + 60 * (1 - g), alpha=g, scale=1.2)
+    uk.fireflies(c, t, n=14, seed=5, ymin=600, ymax=1200, col=(250, 220, 150))
+    pop(A['chip_hinglaj'], c, 540, 330, t - (cap_t('हिंगलाज') - B[7]), dur=0.3)
+    return c
+
+
+def s8(t, D):  # 1971 Longewala; the victory pillar
+    c = new_canvas()
+    tst = cap_t('विजय स्तंभ') - B[8]
+    desert(c, sky='sky_day')
+    if t < tst - 0.6:
         x = lerp(1300, 560, ease_out(t / 1.6))
         A['tank'].draw_center(c, x, 1180 + 3 * math.sin(t * 20))
         near_dune(c)
         pop(A['y1971'], c, 540, 320, t - 0.1, dur=0.35)
-        pop(A['chip_longe'], c, 540, 490, t - (cap_t('लोंगेवाला') - B[6]) - 0.4)
+        pop(A['chip_longe'], c, 540, 490, t - (cap_t('लोंगेवाला') - B[8]))
     else:
-        g = ease_out((t - tst) / 0.9)
+        g = ease_out((t - tst + 0.6) / 0.9)
         c = temple(c, cx=760, scale=0.55)
         st = A['stambh']
         img = st.img.crop((0, 0, st.img.width, int(st.pad + 900 * g + st.pad)))
         paste(c, img, 330 - st.img.width / 2, 1250 - 900 * g - st.pad)
         near_dune(c)
-        pop(A['chip_stambh'], c, 540, 330, t - tst - 0.4)
+        pop(A['chip_stambh'], c, 540, 330, t - tst)
     return c
 
 
-def s7(t, D):  # closing: temple at sunset, jawans saluting
-    c = new_canvas()
-    desert(c, sky='sky_dusk')
-    c = temple(c, scale=0.86, glow=0.55 + 0.1 * math.sin(t * 3))
-    near_dune(c)
-    for x in (200, 880):
-        A['jawan_salute'].draw_center(c, x, 1330, scale=0.8)
-    uk.fireflies(c, t, n=14, seed=5, ymin=600, ymax=1200, col=(250, 220, 150))
-    pop(A['t_title'], c, 540, 300, t - 0.1, dur=0.35)
-    pop(A['chip_close'], c, 540, 470, t - (cap_t('सरहद') - B[7]))
-    return c
-
-
-def s8(t, D):  # CTA
+def s9(t, D):  # CTA: will you do the aarti with the jawans?
     c = new_canvas()
     A['cta_bg'].draw(c, 0, 0)
-    pop(A['q1'], c, 540, 400, t - 0.1)
-    pop(A['q2'], c, 540, 520, t - 0.3, dur=0.3)
-    pop(A['q3'], c, 540, 630, t - 0.5, dur=0.3)
-    tb = line_t('cta', 1) - B[8]
-    fade = 1 - ease((t - tb + 0.2) / 0.3)
-    if fade > 0:
-        A['temple_cta'].draw_center(c, 540, 960, alpha=fade)
-    pop(A['bubble'], c, 540, 990, t - tb, dur=0.3)
-    pop(A['c_label'], c, 540, 765, t - tb)
-    tj = line_t('cta', 2) - B[8]
-    if t > tj:
-        sc = 1 + 0.04 * math.sin((t - tj) * 6) * math.exp(-(t - tj) * 0.8)
-        pop(A['c_jay'], c, 540, 975, t - tj, dur=0.3, scale=sc)
-    for key, sub, x in (('b_like', 'लाइक', 250), ('b_share', 'शेयर कीजिए', 540), ('b_follow', 'फ़ॉलो', 830)):
-        ts = cap_t(sub) - B[8]
-        if key == 'b_like':
-            ts += 1.4
+    pop(A['q1'], c, 540, 420, t - 0.05)
+    pop(A['q2'], c, 540, 560, t - 0.3, dur=0.3)
+    ja = A['jawan_aarti']
+    sway = 20 * math.sin(t * 2.4)
+    pop(ja, c, 540 + sway * 0.3, 1000, t - 0.5, dur=0.25, scale=0.7)
+    if t > 0.75:
+        fl = mk.flame_layer(t, 0.15, seed=4)
+        fl.draw_center(c, 540 + sway * 0.3, 1000 + (270 - 310) * 0.7 - fl.h / 2 + 4)
+    tb = line_t('cta', 1) - B[9]
+    pop(A['c_jay'], c, 540, 760, t - tb, dur=0.3, scale=0.8)
+    for key, x, dt in (('b_like', 250, 0.6), ('b_share', 540, 0.85), ('b_follow', 830, 1.1)):
+        ts = tb + dt
         pulse = 1 + 0.06 * max(0.0, math.sin((t - ts) * 6)) * math.exp(-max(0.0, t - ts) * 0.6)
-        pop(A[key], c, x, 1220, t - ts, dur=0.25, scale=pulse)
+        pop(A[key], c, x, 1200, t - ts, dur=0.25, scale=pulse)
     return c
 
 
-SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8]
+def cover_frame():
+    c = new_canvas()
+    desert(c, night=True)
+    c = temple(c, scale=0.9, glow=0.7)
+    near_dune(c, night=True)
+    shells(c, 6.0, 0, rate=2.4, n=40, mound=(48, 38, 66))
+    A['t_title'].draw_center(c, 540, 330)
+    chip('TANOT MATA  |  JAISALMER', size=50, bg='#2b3358', fg='#f6ecd6', path=LATIN, seed=130, tilt=-1.5).draw_center(c, 540, 500)
+    chip('3000 गोले… एक भी नहीं फटा!', size=66, bg='#b3261e', fg='#f6ecd6', seed=131, tilt=2).draw_center(c, 540, 1560)
+    return c
+
+
+SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9]
 assert len(SCENES) == len(B) - 1, (len(SCENES), B)
 
 
+def camera(img, k, u):
+    """Gentle continuous push-in (even scenes) / pull-out (odd scenes) with a small drift."""
+    z = 1.0 + 0.07 * (u if k % 2 == 0 else 1 - u)
+    if k == len(SCENES) - 1:
+        return img
+    w, h = W / z, H / z
+    cx = W / 2 + 25 * math.sin(k * 1.7) * (u - 0.5)
+    cy = H / 2 - 30 * (u - 0.5)
+    cx = min(max(cx, w / 2), W - w / 2)
+    cy = min(max(cy, h / 2), H - h / 2)
+    box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    return img.resize((W, H), Image.BICUBIC, box=box)
+
+
 def scene_frame(k, t):
-    return SCENES[k](max(0.0, t - B[k]), B[k + 1] - B[k])
+    D = B[k + 1] - B[k]
+    lt = max(0.0, t - B[k])
+    return camera(SCENES[k](lt, D), k, clamp(lt / D))
 
 
 def frame(t):

@@ -4,19 +4,14 @@ import json
 import tn_timeline as TL
 
 caps = TL.captions()
-EN = ["3,000 shells…", "yet nothing happened to the temple!",
-      "In Rajasthan, about 120 km from Jaisalmer,", "near the Pakistan border —", "the temple of Tanot Mata.",
-      "Legend says,", "about 1,200 years ago, the Bhati king Tanu Rao built this temple.",
-      "Tanot Mata is believed to be a form of Hinglaj Mata.",
-      "Then came the war of 1965.", "It is said,", "the enemy fired about three thousand shells at this area.",
-      "Hundreds of shells fell around the temple…", "but it is believed,", "not a single shell exploded!",
-      "Even today, many unexploded shells", "are kept in the temple museum.",
-      "After the war,", "the Border Security Force — the BSF —", "took over the care of the temple.",
-      "Even today, the puja and aarti here", "are performed by BSF jawans themselves.",
-      "In 1971,", "India won the nearby Battle of Longewala,", "and a victory pillar was built in the temple complex.",
-      "Tanot Mata —", "the goddess of the soldiers standing at the border.",
-      "Would you like to visit Tanot Mata?", "Write in the comments —", "Jai Tanot Mata!",
-      "If you liked the video, hit like,", "share it,", "and do follow!"]
+EN = ["Tanot Mata!", "1965…", "about 3000 shells rained down here…", "But it is believed,",
+      "not one shell that fell near the temple exploded!", "Even today, many unexploded shells,", "are kept here in a museum.",
+      "About 120 km from Jaisalmer,", "near the Pakistan border.", "And the priests here are…", "BSF jawans!",
+      "Since the war,", "the Border Security Force has looked after the temple.",
+      "It is believed,", "about 1200 years ago,", "Bhati king Tanu Rao built this temple.",
+      "Tanot Mata,", "is believed to be a form of Hinglaj Mata.",
+      "In 1971,", "the nearby battle of Longewala was won,", "and a victory pillar was built here.",
+      "Will you do the aarti with the jawans?", "Write Jai Tanot Mata,", "and follow!"]
 assert len(EN) == len(caps), (len(EN), len(caps), [c[2] for c in caps])
 
 

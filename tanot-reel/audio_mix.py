@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Free score + sound design for Tanot Mata, mixed under the Piper Hindi narration.
+"""Free score + sound design for Tanot Mata, mixed under the Kokoro Hindi narration (desert wind, nagara war drums, shell whistles, bugle).
 
 usage: audio_mix.py build/mix_raw.wav
 """
@@ -91,34 +91,10 @@ def cap(sub):
     return [c for c in TL.captions() if sub in c[2]][0][0]
 
 
-# ---- tanpura drone (Sa-Pa)
-SA = 138.6
-drone = np.zeros(N)
-pat = [SA * 0.75, SA, SA, SA * 0.5]
-k, tt = 0, 0.1
-while tt < DUR - 1:
-    place(drone, pluck(pat[k % 4]) * (0.9 if k % 4 == 3 else 0.7), tt)
-    k += 1
-    tt += 0.8
-drone /= np.abs(drone).max()
-de = np.ones(N)
-de[: ti(2)] = np.linspace(0.3, 1, ti(2))
-de[ti(DUR - 3):] = np.linspace(1, 0, N - ti(DUR - 3))
-drone *= de * 0.2
-
-# war drum (low, steady) under 1965 and 1971; dhol-like pulse at the aarti
-drum = np.zeros(N)
-for s0, s1, f in ((B[3], B[4], 70), (B[6], B[7], 80), (cap('आज भी यहाँ'), B[6], 120)):
-    tt = s0
-    while tt < s1:
-        n = ti(0.3)
-        t = np.arange(n) / SR
-        place(drum, np.sin(2 * np.pi * (f - 30 * t) * t) * np.exp(-t / 0.1) * 0.55, tt)
-        place(drum, np.sin(2 * np.pi * (f * 1.6 - 30 * t) * t) * np.exp(-t / 0.05) * 0.3, tt + 0.4)
-        tt += 0.8
-
 fx = np.zeros(N)
 amb = np.zeros(N)
+drum = np.zeros(N)
+drone = np.zeros(N)
 
 
 def bed(start, end, x, gain, fade=0.5):
@@ -130,18 +106,11 @@ def loop(x, n):
     return np.tile(x, n // len(x) + 1)[:n]
 
 
-wind = noise(ti(12), 80, 1500, -0.6)            # desert wind
+wind = noise(ti(12), 80, 1500, -0.6)            # desert wind throughout
 gust = 0.6 + 0.4 * np.sin(2 * np.pi * 0.15 * np.arange(ti(12)) / SR)
-wind = wind * gust
-bed(0, B[-1], loop(wind, ti(B[-1])), 0.09, 1.0)
-ct = np.arange(ti(12)) / SR
-cr = sum(np.sin(2 * np.pi * f * ct) * np.convolve((np.sin(2 * np.pi * r_ * ct + p) > 0.6).astype(float), np.ones(200) / 200, 'same')
-         for f, r_, p in ((4300, 14, 0), (4800, 17, 1.3)))
-cr /= np.abs(cr).max()
-for s0, s1 in ((0, B[1]), (B[3], B[4])):
-    bed(s0, s1 + 0.2, loop(cr, ti(s1 + 0.2 - s0)), 0.04, 0.2)
-rumble = noise(ti(13), 25, 160, -1.2)            # distant war rumble
-bed(B[3], B[4], rumble, 0.25, 0.6)
+bed(0, B[-1], loop(wind * gust, ti(B[-1])), 0.10, 1.0)
+rumble = noise(ti(10), 25, 160, -1.2)            # war rumble under the hook
+bed(0, B[2], rumble, 0.22, 0.4)
 
 
 def whistle(dur=0.85):
@@ -158,44 +127,70 @@ def thud():
     return y / np.abs(y).max()
 
 
-# shells as drawn in tanot.py: start = t0 + st/rate, land 0.85 s later (a dull thud, no blast)
+def nagara(start, end, beat, amp, roll_every=4):
+    """big kettle drum: boom on the beat, a short roll before every 4th"""
+    tt, k = start, 0
+    while tt < end:
+        n = ti(0.6)
+        t = np.arange(n) / SR
+        place(drum, np.sin(2 * np.pi * (70 - 20 * t) * t) * np.exp(-t / 0.18) * amp, tt)
+        if k % roll_every == roll_every - 1:
+            for j in range(4):
+                place(drum, np.sin(2 * np.pi * 140 * t[:ti(0.1)]) * np.exp(-t[:ti(0.1)] / 0.03) * amp * 0.4, tt + beat - 0.25 + 0.06 * j)
+        tt += beat
+        k += 1
+
+
+def bugle(notes, start, amp=0.2, step=0.32):
+    """brass call (bugle): odd-heavy harmonics, soft attack"""
+    for j, f in enumerate(notes):
+        dur = step * (2.2 if j == len(notes) - 1 else 0.95)
+        n = ti(dur)
+        t = np.arange(n) / SR
+        y = sum((0.8 ** h) * np.sin(2 * np.pi * f * h * t) for h in range(1, 8))
+        y *= np.minimum(t / 0.04, 1) * np.minimum((dur - t) / 0.08, 1).clip(0) * (1 + 0.01 * np.sin(2 * np.pi * 5 * t))
+        place(fx, amp * y / np.abs(y).max(), start + step * j)
+
+
+# shells falling in the hook (as drawn: start = t0 + st/rate, land 0.85 s later, a dull thud, no blast)
 SH = [0.35 + 0.31 * k + 0.07 * math.sin(k * 3.1) for k in range(40)]
-for t0, rate, n_ in ((-0.6, 2.2, 14), (cap('दुश्मन ने') - 0.4, 2.4, 40)):
-    for k in range(n_):
-        st = t0 + SH[k] / rate
-        if st < 0:
-            continue
-        g = 0.6 if k % 3 else 1.0
-        place(fx, whistle() * 0.1 * g, st)
-        place(fx, thud() * 0.22 * g, st + 0.85)
+t0 = cap('3000 गोले') - 0.4
+for k in range(40):
+    st = t0 + SH[k] / 2.4
+    if st + 0.85 > B[1]:
+        break
+    g = 0.6 if k % 3 else 1.0
+    place(fx, whistle() * 0.1 * g, st)
+    place(fx, thud() * 0.22 * g, st + 0.85)
+
+# war drums under 1965, quieter under the place, again (victory) at 1971
+nagara(TL.line('hook', 1)['start'], B[1], 0.5, 0.45)
+nagara(B[3], B[4], 0.8, 0.22)
+nagara(B[8], B[9] - 0.1, 0.45, 0.42)
 
 # ---- one-shots
 for b in B[1:-1]:
     place(fx, whoosh(amp=0.16), b - 0.25)
-place(fx, np.sin(2 * np.pi * 55 * np.arange(ti(2.2)) / SR) * np.exp(-np.arange(ti(2.2)) / SR / 0.5) * 0.45, 0.0)  # hook hit
-place(fx, bell(440, 4.0, 0.2), cap('पर मंदिर'))
-place(fx, bell(520, 4.5, 0.3), cap('तनोट माता का'))
-place(fx, tok(240, 0.25), cap('भाटी राजा') if any('भाटी राजा' in c[2] for c in TL.captions()) else B[2] + 1)
-place(fx, bell(660, 3.5, 0.28), cap('हिंगलाज'))
-place(fx, tok(150, 0.35), B[3] + 0.1)                                    # 1965
-place(fx, bell(392, 5.0, 0.32), cap('एक भी गोला'))                        # none exploded
-place(fx, tok(900, 0.08, 0.02), B[4] + 0.2)
+place(fx, np.sin(2 * np.pi * 55 * np.arange(ti(2.2)) / SR) * np.exp(-np.arange(ti(2.2)) / SR / 0.5) * 0.45, 0.0)  # name hit
+place(fx, bell(392, 5.0, 0.32), cap('मंदिर के पास गिरा') + 0.6)          # none exploded
 for k in range(5):
-    place(fx, tok(300 + 20 * k, 0.1, 0.04), B[4] + 0.2 + 0.15 * k)    # shells set on the shelf
-place(fx, tok(1200, 0.2, 0.03), cap('सीमा सुरक्षा') + 0.6)              # BSF stamp
-ta = cap('आज भी यहाँ')
-for k in range(int((B[6] - ta) / 0.5)):                                   # aarti hand-bell
-    place(fx, bell(1500, 0.8, 0.06), ta + 0.2 + 0.5 * k)
-n = ti(3.0); t = np.arange(n) / SR                                       # tank engine
+    place(fx, tok(300 + 20 * k, 0.1, 0.04), B[2] + 0.2 + 0.3 * k)      # shells set on the shelf
+tb = cap('बीएसएफ के जवान')
+bugle([392, 523, 659, 784], tb - 0.1, 0.18)                             # the BSF reveal
+for k in range(int((B[5] - tb) / 0.5)):                                 # aarti hand-bell
+    place(fx, bell(1500, 0.8, 0.06), tb + 0.3 + 0.5 * k)
+place(fx, tok(1200, 0.2, 0.03), cap('सीमा सुरक्षा बल') + 0.2)
+place(fx, tok(240, 0.25), cap('भाटी राजा'))
+place(fx, bell(520, 4.5, 0.26), B[6] + 0.3)
+place(fx, bell(660, 4.0, 0.3), cap('हिंगलाज'))
+n = ti(3.0); t = np.arange(n) / SR                                      # tank engine
 eng = noise(n, 40, 400, -1) * (0.7 + 0.3 * np.sin(2 * np.pi * 9 * t)) * np.minimum(1, t / 0.5) * np.minimum(1, (3 - t) / 0.8)
-place(fx, eng * 0.25, B[6] + 0.1)
-place(fx, bell(520, 5.0, 0.3), cap('विजय स्तंभ'))
-place(fx, bell(440, 5.5, 0.3), TL.line('main', 12)['start'])            # closing
-place(fx, tok(700, 0.18), TL.line('cta', 1)['start'])
-place(fx, bell(880, 2.5, 0.16), TL.line('cta', 2)['start'])
-for sub, f in (('लाइक', 1046), ('शेयर कीजिए', 1175), ('फ़ॉलो', 1318)):    # button pops
-    place(fx, tok(f, 0.2, 0.03), cap(sub) + (1.4 if sub == 'लाइक' else 0))
-place(fx, bell(1320, 1.5, 0.14), cap('फ़ॉलो') + 0.1)
+place(fx, eng * 0.25, B[8] + 0.1)
+bugle([523, 659, 784, 1046], cap('विजय स्तंभ'), 0.2)                     # victory call
+tc = TL.line('cta', 1)['start']
+place(fx, bell(1320, 1.5, 0.12), B[9] + 0.5)
+for dt, f in ((0.6, 1046), (0.85, 1175), (1.1, 1318)):                  # button pops
+    place(fx, tok(f, 0.2, 0.03), tc + dt)
 
 
 def load(path):

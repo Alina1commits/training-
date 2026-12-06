@@ -1,59 +1,69 @@
-# Upload kit: Tanot Mata reel (episode 4)
+# Upload kit: Tanot Mata reel (episode 4, remake)
 
 Files:
-- `../TanotMata_Reel_Hindi.mp4`: the reel (68.5 s, 9:16, male Hindi voice, Hindi captions burned in)
-- `cover_1080x1920.png`: the cover / thumbnail
-- `TanotMata_Reel.hi.srt`, `TanotMata_Reel.en.srt`: subtitles in Hindi and English
+- `../TanotMata_Reel_Hindi.mp4`: the reel (48.7 s, 9:16, male Hindi voice (Kokoro hm_omega, free for commercial use), Hindi captions burned in, channel watermark). The first 0.5 s is the title card, so you can pick it as the thumbnail.
+- `cover_1080x1920.png` (= `thumbnail_1080x1920.png`): the paper-cut title card / Instagram cover
+- `TanotMata_Reel.hi.srt`, `TanotMata_Reel.en.srt`: subtitles in Hindi and English (already shifted for the 0.5 s first frame)
 
 ## YouTube title
 ```
-3000 गोले… एक भी नहीं फटा! 🙏 Tanot Mata Temple Jaisalmer #shorts
+3000 गोले गिरे, एक भी नहीं फटा! 🇮🇳 Tanot Mata Temple Jaisalmer BSF #shorts
 ```
-Other options: `सरहद की देवी: Tanot Mata Mandir का चमत्कार #shorts` / `BSF जवान करते हैं आरती 🇮🇳 Tanot Mata Temple #shorts`
+Other options: `यहाँ पुजारी हैं BSF जवान! 🙏 Tanot Mata Mandir #shorts` / `1965 का चमत्कार? Tanot Mata Temple India Pakistan Border #shorts`
 
 ## YouTube description
 ```
-3000 गोले… पर मंदिर को कुछ नहीं हुआ! 🙏 जैसलमेर से लगभग 120 किलोमीटर दूर, भारत-पाक सीमा के पास तनोट माता का मंदिर।
-मान्यता है, 1965 के युद्ध में यहाँ गिरे गोलों में से एक भी नहीं फटा। आज भी बिना फटे गोले मंदिर के संग्रहालय में रखे हैं, और पूजा-आरती बीएसएफ के जवान करते हैं।
+तनोट माता! 🙏 1965… यहाँ लगभग 3000 गोले बरसे… पर मान्यता है, मंदिर के पास गिरा एक भी गोला नहीं फटा! आज भी कई बिना फटे गोले यहाँ संग्रहालय में रखे हैं।
+जैसलमेर (राजस्थान) से लगभग 120 किमी दूर, पाकिस्तान सीमा के पास। और यहाँ के पुजारी हैं — BSF के जवान! युद्ध के बाद से सीमा सुरक्षा बल ही मंदिर की देखभाल करता है।
+मान्यता है, लगभग 1200 साल पहले भाटी राजा तनु राव ने ये मंदिर बनवाया। तनोट माता को हिंगलाज माता का रूप माना जाता है। 1971 में पास ही लोंगेवाला की लड़ाई जीती गई, और यहाँ विजय स्तंभ बना।
 
-Tanot Mata Temple, Jaisalmer (Rajasthan): the border temple where, as the story goes, shells fired in the 1965 war did not explode. Cared for by the BSF; near the 1971 Longewala battlefield. A paper-cut animated story.
+Tanot Mata Temple, Jaisalmer (Rajasthan): near the India–Pakistan border, where it is believed none of the shells that fell near the temple in 1965 exploded. Today BSF jawans serve as its priests. A paper-cut animated story.
 
-👇 कमेंट में लिखिए "जय तनोट माता" — और बताइए अगला मंदिर कौन-सा देखें!
+👇 क्या आप जवानों के साथ आरती करेंगे? कमेंट में लिखिए "जय तनोट माता"!
 👍 लाइक कीजिए, शेयर कीजिए, और ऐसे ही पवित्र धामों के लिए फ़ॉलो / सब्सक्राइब ज़रूर कीजिए।
 
-Voice: Piper TTS (pratham), dataset AI4Bharat, CC BY-NC-SA 4.0
+Voice: Kokoro TTS (hm_omega), Apache 2.0
+
+© Dharma Darpan Kathayein | धर्म दर्पण कथाएँ
+यह वीडियो हमारी मूल रचना है। बिना अनुमति इसे डाउनलोड करके दोबारा अपलोड करना या किसी भी रूप में इस्तेमाल करना मना है — ऐसा करने पर कॉपीराइट रिपोर्ट की जाएगी।
+This video is our original work. Re-uploading or reusing it without permission is not allowed and will be reported for copyright.
+
+#TanotMata #Jaisalmer #तनोटमाता #BSF #Rajasthan #IndianArmy #Longewala #IndianTemples #MysteriousIndia #Shorts
 ```
 
-## Hashtags (put at the end of the description)
+## Hashtags (already at the end of the description)
 ```
-#TanotMata #Jaisalmer #तनोटमाता #BSF #Rajasthan #Longewala #IndianArmy #IndianTemples #JaiMataDi #Shorts
+#TanotMata #Jaisalmer #तनोटमाता #BSF #Rajasthan #IndianArmy #Longewala #IndianTemples #MysteriousIndia #Shorts
 ```
 
 ## Tags
 ```
-tanot mata, tanot mata temple, tanot mata mandir, tanot mata jaisalmer, tanot mata story, tanot mata 1965, tanot mata bomb, tanot mata miracle, bsf temple, longewala, jaisalmer temple, rajasthan temple, india pakistan border temple, hinglaj mata, तनोट माता, तनोट माता मंदिर, paper cut animation, hindi story
+tanot mata, tanot mata temple, tanot mata jaisalmer, tanot mata mandir, tanot mata story, tanot mata 1965, tanot mata bsf, unexploded shells temple, india pakistan border temple, longewala, jaisalmer temple, rajasthan temple, hinglaj mata, bsf priests, तनोट माता, तनोट माता मंदिर, paper cut animation, hindi story
 ```
 
 ## Pinned comment
 ```
-आप तनोट माता के दर्शन करने कब जाएँगे? 🙏 "जय तनोट माता" लिखिए!
-अगला मंदिर कौन-सा देखें — बिजली महादेव, रामप्पा या भोजेश्वर? 👇
+क्या आप BSF जवानों के साथ आरती करेंगे? 🙏 "जय तनोट माता" लिखिए! 🇮🇳
+अगला वीडियो: उनाकोटी — जहाँ मान्यता है, एक करोड़ में एक कम मूर्तियाँ हैं! 🗿
 ```
 
 ## Instagram caption
 ```
-3000 गोले… एक भी नहीं फटा! 🙏 ये है जैसलमेर का तनोट माता मंदिर 🇮🇳
-सरहद की देवी | बीएसएफ के जवान करते हैं आरती | 1965 और 1971 की यादें
-कमेंट में लिखिए "जय तनोट माता" 👇 लाइक, शेयर और फ़ॉलो ज़रूर करें!
-Voice: Piper TTS (pratham), AI4Bharat, CC BY-NC-SA 4.0
+तनोट माता! 🙏 1965 में 3000 गोले… और मान्यता है, मंदिर के पास एक भी नहीं फटा! 🇮🇳
+जैसलमेर | पाकिस्तान सीमा के पास | यहाँ के पुजारी हैं BSF जवान
+क्या आप जवानों के साथ आरती करेंगे? कमेंट में "जय तनोट माता" लिखिए 👇 और फ़ॉलो करें!
+Voice: Kokoro TTS, Apache 2.0
+© Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 
-#tanotmata #jaisalmer #bsf #rajasthan #longewala #indianarmy #indiantemples #reels #animation #papercut
+#tanotmata #jaisalmer #bsf #rajasthan #indianarmy #longewala #reels #animation #papercut
 ```
 
 ## Checklist when publishing
+- The video carries the channel watermark (top-left) and the description has the copyright notice.
+- Thumbnail: pick the first frame (the title card). Instagram: Edit cover → first frame, or upload `cover_1080x1920.png`.
 - Audience: "No, it's not made for kids". Comments on.
 - Upload both `.srt` files (Subtitles → Hindi, English). Video language: Hindi. Category: Travel & Events.
-- Keep the voice credit line in the description (the licence asks for it).
+- The voice is Kokoro (Apache 2.0): safe for monetization.
 
 ## Facts used (sources)
 - About 3,000 shells fired in the 1965 war; those that fell near the temple are said not to have exploded (local belief, so the narration says "कहा जाता है" / "मान्यता है"): [Wikipedia](https://en.wikipedia.org/wiki/Tanot_Mata_Temple), [Business Standard](https://www.business-standard.com/article/news-ani/tanotmata-oversees-border-security-in-jaisalmer-116102700666_1.html), [Asianet](https://newsable.asianetnews.com/india/this-temple-in-jaisalmer-was-bombed-3000-times-by-pakistan-but-saved-miraculously-anr-s7r8nf)
