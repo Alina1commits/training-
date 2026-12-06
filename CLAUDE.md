@@ -41,3 +41,26 @@ send them to the user to choose by ear.
 - The user provides their own thumbnail for long videos; add it to the first 7 seconds only
   when asked, and keep a version without it.
 - Present popular beliefs as "लोक मान्यता"; don't state unverified claims as fact.
+
+## How to make a new video (read this first in a new chat)
+Each story gets its own folder and its own chat. Copy the structure of story 01; don't rewrite the engine.
+
+1. **Setup (once per session):** `bash engine/setup.sh` (installs Kokoro in `/home/user/kokoro-venv`,
+   espeak-ng, ffmpeg) and `apt-get install fonts-noto-core` if Hindi fonts are missing. Use
+   `HF_HUB_DISABLE_XET=1` if the voice model download fails.
+2. **Research and script:** write `stories/NN-name/script.md` (Hindi narration for the long video plus 3–4 Shorts,
+   with sources). Mark folk beliefs as लोक मान्यता. Show the script to the user before rendering.
+3. **Scenes:** `stories/NN-name/scenes.py` builds paper-cut scenes from sprites in `engine/paper.py`
+   (see `stories/01-kedarnath-pashupatinath/scenes.py` for examples: maps, temples, people, bull, text cards).
+4. **Plan and render:** `stories/NN-name/make.py` holds `MAIN_LINES` / `MAIN_PLAN` and each Short's lines and plan
+   (copy story 01's `make.py`). Run `python3 make.py --stills main` for a contact sheet to check the look,
+   then `python3 make.py main`, `python3 make.py short2`, etc. Videos land in `out/` with the watermark and
+   quiet sound effects already applied (`SFX_SCALE = 0.12`). Chapter times are written to `out/main.json`.
+5. **Upload kit:** `stories/NN-name/upload.md` with titles, description (chapters, sources,
+   AI-voice note), tags, Shorts titles, schedule and the licence table (copy story 01's).
+6. Send the user stills or a short preview before the full render, and the finished files at the end.
+   Commit and push everything except files over 100 MB.
+
+## Story log
+- **01 Kedarnath and Pashupatinath** (`stories/01-kedarnath-pashupatinath/`): long video and 4 Shorts, voice hm_psi.
+  Promised next video: **Pashupatinath's own deer (हिरण) katha**.
