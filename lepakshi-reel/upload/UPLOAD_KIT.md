@@ -25,6 +25,10 @@ Lepakshi, Andhra Pradesh: the Veerabhadra temple with the famous hanging pillar,
 
 Voice: Piper TTS (pratham), dataset AI4Bharat, CC BY-NC-SA 4.0
 
+© Dharma Darpan Kathayein | धर्म दर्पण कथाएँ
+यह वीडियो हमारी मूल रचना है। बिना अनुमति इसे डाउनलोड करके दोबारा अपलोड करना या किसी भी रूप में इस्तेमाल करना मना है — ऐसा करने पर कॉपीराइट रिपोर्ट की जाएगी।
+This video is our original work. Re-uploading or reusing it without permission is not allowed and will be reported for copyright.
+
 #Lepakshi #HangingPillar #लेपाक्षी #Veerabhadra #AndhraPradesh #Jatayu #Nandi #IndianTemples #MysteriousIndia #Shorts
 ```
 
@@ -45,10 +49,12 @@ lepakshi, lepakshi temple, lepakshi hanging pillar, hanging pillar mystery, veer
 लटकता खंभा | जटायु की कथा | 27 फ़ुट का नंदी
 कमेंट में लिखिए "जय वीरभद्र" 👇 लाइक, शेयर और फ़ॉलो ज़रूर करें!
 Voice: Piper TTS (pratham), AI4Bharat, CC BY-NC-SA 4.0
+© Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 #lepakshi #hangingpillar #andhrapradesh #indiantemples #jatayu #nandi #reels #animation #papercut
 ```
 
 ## Checklist when publishing
+- The video carries the channel watermark (top-left) and the description has the copyright notice.
 - Upload both `.srt` files on YouTube (Subtitles → Hindi, English).
 - Set the video language to **Hindi**. Add a translated title and description in **English**.
 - Post the same file as an Instagram Reel and a Facebook Reel, with the cover image.

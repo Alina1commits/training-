@@ -23,6 +23,10 @@ Chausath Yogini Temple, Hirapur (Odisha): a 9th-century circular, roofless templ
 
 Voice: Piper TTS (pratham), dataset AI4Bharat, CC BY-NC-SA 4.0
 
+© Dharma Darpan Kathayein | धर्म दर्पण कथाएँ
+यह वीडियो हमारी मूल रचना है। बिना अनुमति इसे डाउनलोड करके दोबारा अपलोड करना या किसी भी रूप में इस्तेमाल करना मना है — ऐसा करने पर कॉपीराइट रिपोर्ट की जाएगी।
+This video is our original work. Re-uploading or reusing it without permission is not allowed and will be reported for copyright.
+
 #ChausathYogini #Hirapur #चौंसठयोगिनी #Odisha #Bhubaneswar #YoginiTemple #Shakti #MaaDurga #IndianTemples #Shorts
 ```
 
@@ -48,11 +52,13 @@ chausath yogini temple, chausath yogini temple hirapur, 64 yogini temple, hirapu
 9वीं सदी | खुला आसमान | रक्तबीज और 64 योगिनियों की कथा
 कमेंट में लिखिए "जय चौंसठ योगिनी माँ" 👇 लाइक, शेयर और फ़ॉलो ज़रूर करें!
 Voice: Piper TTS (pratham), AI4Bharat, CC BY-NC-SA 4.0
+© Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 
 #chausathyogini #hirapur #odisha #bhubaneswar #yoginitemple #shakti #reels #animation #papercut
 ```
 
 ## Checklist when publishing
+- The video carries the channel watermark (top-left) and the description has the copyright notice.
 - Thumbnail: pick the first frame (your image). Instagram: Edit cover → first frame, or upload `thumbnail_1080x1920.png`.
 - Audience: "No, it's not made for kids". Comments on.
 - Upload both `.srt` files (Subtitles → Hindi, English). Video language: Hindi. Category: Travel & Events.
