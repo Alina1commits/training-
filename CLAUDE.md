@@ -4,6 +4,9 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 (`muktinath-reel/`, `unakoti-reel/`, …). Follow these rules for every new episode unless the user says otherwise.
 
 ## Voice (the user only says "male" or "female")
+- **From episode 8 on, the voice must be licensed for COMMERCIAL use** (the channel will be monetized). Use Kokoro-82M (Apache 2.0; ONNX build via `pip install kokoro-onnx`, model + voices from `huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX`, kept in `voices/kokoro/`, gitignored). Hindi voices: female `hf_alpha` / `hf_beta`, male `hm_omega` / `hm_psi`. The user picks the exact voice from samples (pending). Indic Parler-TTS (ai4bharat, Apache 2.0) is the alternative once its licence file is checked.
+- Do NOT use for new reels: Piper pratham/priyamvada (CC BY-NC-SA), Meta MMS (NC), Coqui XTTS, edge-tts. The Piper notes below apply to the already-posted episodes 2–6 only; the user decided to leave those as they are.
+- Hirapur (ep 7) is to be re-voiced with the chosen commercial voice before posting; Lepakshi is already posted, leave it.
 - **female** → Piper `hi_IN-priyamvada-medium`, `--length-scale 0.85`
 - **male** → Piper `hi_IN-pratham-medium`, `--length-scale 0.88`
 - Use `--sentence-silence 0.15`. Keep the gaps between lines tight: about **0.15–0.4 s**, at most 0.6 s at a big story beat. The user finds long pauses laggy.
@@ -16,14 +19,32 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 - Picture, music and sound effects are made in code (`muktinath-reel/paper.py` and `render.py` toolkit).
 - Research uses the built-in web search only.
 
+## Variety (the user's standing rule: series, not template)
+YouTube demonetizes mass-produced, template-looking channels. For every new episode choose these yourself, from the research,
+so that **no two consecutive episodes share the same** hook type, story order, music/sound palette, ending question, or length:
+- **Hook type**: shocking fact / question ("क्या आप जानते हैं…?") / mystery ("यहाँ हर 12 साल…") / challenge / myth-vs-fact, etc. Punchy first second: something moves from frame 0.
+- **Story order**: legend first / place first / modern fact first / history first / ends on a twist.
+- **Music & sound**: fit the place (bells, dhol, damru, conch, sea, wind, rain, crowd, birds…); not the same drone bed every time.
+- **Ending question**: specific to the temple ("आप पैदल जाएँगे या केबल कार से?"), never the generic one twice in a row.
+- **Length**: 35–55 s, chosen by how much story the temple has. Short stories → ~35 s.
+- **Pacing**: something moves or changes every 2–3 s.
+- **CTA**: about 4 s total (one line, e.g. "कमेंट में लिखिए जय …, और फ़ॉलो कीजिए!") with the like/share/follow buttons.
+- Keep the brand constant: paper-cut style, captions, watermark, a short sign-off.
+- Log each episode's choices in the table below and check the previous row before choosing.
+
+| Ep | Temple | Hook type | Story order | Music / sound | Ending question | Length |
+|---|---|---|---|---|---|---|
+| 5 | Bijli Mahadev | shocking event (lightning breaks the Shivling) | event → place → legend → ritual | tanpura, damru, rain, thunder | "क्या आप बिजली महादेव गए हैं?" | 72 s |
+| 6 | Manakamana | belief claim ("हर मनोकामना पूरी होती है") | place → legend → old trek → cable car | tanpura, madal, bells, cable-car hum | "क्या आप मनकामना गए हैं?" | 72 s |
+| 7 | Chausath Yogini, Hirapur | shocking fact ("छत ही नहीं!") | place → history → architecture → legend → rediscovery | tanpura, dhol, crickets | "क्या आप हीरापुर गए हैं?" | 67 s |
+
 ## Format of each reel
 - 1080×1920, paper-cut stop-motion look (15 fps drawings on a 30 fps master), torn-paper wipes between scenes.
 - **Hindi voice + Hindi captions burned into the video**, timed to the pauses in the speech, cream paper strip, centre y≈1390.
 - Hook in the first 3 s, with big text on screen from frame 0.
-- Ending: a question to the viewer, then a comment prompt ("कमेंट में लिखिए — जय …"), then like, share and **follow** (episode 3 said "वीडियो अच्छा लगा तो लाइक कीजिए, शेयर कीजिए, और फ़ॉलो ज़रूर कीजिए!"), with like / share / follow buttons popping in on screen (from episode 3 on; Unakoti doesn't have it).
+- Ending (keep it to ~4 s, see Variety): a temple-specific question, then a comment prompt ("कमेंट में लिखिए — जय …"), then like, share and **follow** (episode 3 said "वीडियो अच्छा लगा तो लाइक कीजिए, शेयर कीजिए, और फ़ॉलो ज़रूर कीजिए!"), with like / share / follow buttons popping in on screen (from episode 3 on; Unakoti doesn't have it).
 - **Thumbnail first frame:** the user supplies a thumbnail image per temple. Wait for it before building a reel. Put it at the start of the reel, held 0.5 s, with `thumbnails/first_frame.py REEL_DIR IMAGE <Name>_Reel_Hindi.mp4`. That script also shifts the .srt files by 0.5 s and does the two-pass loudnorm; run `make_subs.py` first. Keep the image as `upload/thumbnail_source.*`.
 - **Watermark + copyright:** as the very last step, burn the channel watermark into the delivered mp4 with `thumbnails/watermark.py OUT.mp4 OUT.mp4` (top-left, semi-transparent; audio copied, so loudness is unchanged). Put the © notice (Hindi + English, see `hirapur-reel/upload/UPLOAD_KIT.md`) after the voice credit in the description, and a short © line in the Instagram caption.
-- Aim for 60–75 s.
 - Present legends as legends ("मान्यता है…", "माना जाता है…"). Check dates and sizes against sources and list them in the upload kit.
 - Deliverables in the episode folder: `<Name>_Reel_Hindi.mp4`, and in `upload/`: cover_1080x1920.png, hi + en .srt, and UPLOAD_KIT.md (titles mixing Hindi with English keywords, description, hashtags, tags, pinned comment, Instagram caption).
 - When giving the user the upload text, also paste it in chat as separate copy blocks, one per field: YouTube title (one, ending in #shorts), YouTube description, Hashtags, Tags, Pinned comment, Instagram caption. The user finds that easiest to copy.
