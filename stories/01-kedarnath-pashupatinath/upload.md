@@ -13,9 +13,7 @@ General settings for every upload:
 
 ## 1. Main video: `out/main.mp4` (16:9)
 
-**Thumbnail:** your own image (once YouTube verification is done). A spare paper-cut version is in `out/main-thumbnail.jpg`.
-
-**Note:** `main.mp4` is 112 MB, too big for GitHub, so it isn't saved there. Download it from the chat.
+**Thumbnail:** `out/youtube-thumbnail.jpg` (your image, 1280×720). The same image is shown in the first 7 seconds of the video.
 
 **Title (pick one):**
 1. केदारनाथ और पशुपतिनाथ का रहस्यमयी रिश्ता | पंच केदार की कथा | Kedarnath Pashupatinath Story

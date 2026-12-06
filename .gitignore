@@ -1,4 +1,3 @@
 engine/voices/*.onnx
 **/work/
 __pycache__/
-stories/*/out/main.mp4
