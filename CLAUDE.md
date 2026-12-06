@@ -41,6 +41,7 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 | 7R | Chausath Yogini, Hirapur (remake, male hm_omega) | question ("क्या आपने कभी ऐसा मंदिर देखा है… जिसकी कोई छत ही नहीं?") | legend first (Raktabija → Durga → 64 yoginis) → place → history → architecture → size | shankh (conch), dhol builds, ghanta bells, crickets, bell hum | "64 में से आप किस योगिनी का नाम जानते हैं?" | 48 s |
 | 5R | Bijli Mahadev (remake, female hf_beta) | name first ("बिजली महादेव!") + mystery ("मान्यता है, यहाँ लगभग हर 12 साल… बिजली") | event → ritual (butter) → "पर ऐसा क्यों?" → legend → place last | thunder, rain, damru rolls, storm sub-drone (no tanpura) | "आप इसे आस्था मानते हैं, या विज्ञान?" | 41 s |
 | 4R | Tanot Mata (remake, male hm_omega) | name first + shocking fact ("1965… 3000 गोले… एक भी नहीं फटा!") | modern fact (war) → museum → place → twist (BSF priests) → history (Tanu Rao, Hinglaj) → 1971 | desert wind, nagara war drums, shell whistles + thuds, bugle calls, aarti bell (no tanpura) | "जवानों के साथ आरती करेंगे?" | 49 s |
+| 8 | Gosaikunda (Nepal, female hf_beta) | name first + question ("क्या आप जानते हैं… शिव ने त्रिशूल से बनाया?") | legend first (halahal → neel throat → trishul strike) → place → impact (10,000+ from Nepal + India) → twist (Kumbheshwar link) | Om drone, icy wind, water, bells, heartbeat, damru flourish | "क्या आप इतनी ऊँचाई चढ़कर, यहाँ डुबकी लगाएँगे?" | 42 s |
 
 ## Format of each reel
 - 1080×1920, paper-cut stop-motion look (15 fps drawings on a 30 fps master), torn-paper wipes between scenes.
@@ -67,6 +68,7 @@ Done: Manakamana, Hirapur, Bijli, Tanot (no user thumbnails: paper-cut title car
 4. Tanot Mata (Jaisalmer): male, Pratham 0.88, 68.5 s; **remade** with Kokoro hm_omega, 48.7 s, war-first, BSF twist, title-card first frame
 5. Bijli Mahadev (Kullu): female, Priyamvada 0.85, 72.4 s; **remade** with Kokoro hf_beta, 40.8 s, mystery hook, title-card first frame
 6. Manakamana (Gorkha, Nepal): first made with Pratham (72.4 s); **remade** with Kokoro hf_beta, 39.7 s, new structure + camera moves (`camera()` in manakamana.py: slow push/pull on every scene)
+8. Gosaikunda (Rasuwa, Nepal): female hf_beta, 42.2 s. **New look: expressive Shiva character** (`shiva_img()` in gosaikunda.py: moods calm / drink / pain / fierce / smile, blinking, throat turning blue) on paper-cut backgrounds. Title-card first frame until the user sends a thumbnail.
 7. Chausath Yogini, Hirapur (Odisha): male, re-voiced with Kokoro hm_omega (commercial-use), 71.2 s, thumbnail first frame + watermark; **remade** 48.1 s, legend-first, question hook, conch/dhol/bells, camera moves
 
 Ideas suggested to the user: Ramappa, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
