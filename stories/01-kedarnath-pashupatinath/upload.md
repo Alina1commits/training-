@@ -13,7 +13,9 @@ General settings for every upload:
 
 ## 1. Main video: `out/main.mp4` (16:9)
 
-**Thumbnail:** `out/main-thumbnail.jpg`
+**Thumbnail:** your own image (once YouTube verification is done). A spare paper-cut version is in `out/main-thumbnail.jpg`.
+
+**Note:** `main.mp4` is 112 MB, too big for GitHub, so it isn't saved there. Download it from the chat.
 
 **Title (pick one):**
 1. केदारनाथ और पशुपतिनाथ का रहस्यमयी रिश्ता | पंच केदार की कथा | Kedarnath Pashupatinath Story
@@ -27,7 +29,17 @@ General settings for every upload:
 After the Mahabharata war, the Pandavas searched for Lord Shiva to be freed from their sins. Shiva hid in the form of a bull, but Bhima recognised him. This is the story of Kedarnath, the Panch Kedar, and the popular belief that links Kedarnath with Pashupatinath in Kathmandu.
 
 📌 अध्याय (Chapters)
-{CHAPTERS}
+0:00 परिचय
+0:29 महाभारत युद्ध के बाद
+0:47 महादेव की खोज
+1:00 काशी से गुप्तकाशी
+1:24 महादेव का बैल रूप
+1:40 भीम ने महादेव को कैसे पहचाना
+2:05 केदारनाथ का रहस्य
+2:49 पंच केदार
+3:12 पशुपतिनाथ और महादेव का शीश
+3:52 दोनों धामों का रिश्ता
+4:11 कथा का संदेश
 
 🙏 पशुपतिनाथ की अपनी हिरण वाली कथा, अगले वीडियो में।
 
