@@ -9,11 +9,26 @@ General settings for every upload:
 - **Altered or synthetic content:** YouTube asks for this label when realistic content could be mistaken for real people or events. These videos are clearly animated, so it's usually not required. If you're unsure, ticking "Yes" is the safe choice. The description already says the narration is an AI voice.
 - **Licence:** Standard YouTube Licence. The animation, music and sound are original and made in code, so there are no copyright claims to worry about.
 
+### Licences of everything used (keep this for your records)
+
+| Asset | Source | Licence | Commercial use |
+|---|---|---|---|
+| Hindi narration voice `hm_psi` | Kokoro-82M (hexgrad/Kokoro-82M) | Apache 2.0 | Yes |
+| Hindi captions and titles font | Noto Sans / Noto Serif Devanagari (Google) | SIL Open Font Licence 1.1 | Yes |
+| "©" symbol in the watermark | DejaVu Sans Bold | Bitstream Vera / DejaVu free licence | Yes |
+| Tanpura music, bells, whooshes, booms | Synthesised in code in this project (`engine/engine.py`) | Original | Yes |
+| All paper-cut art and animation | Drawn in code in this project (`engine/paper.py`, `scenes.py`) | Original | Yes |
+| Thumbnail image | Provided by you | Yours | Yes |
+
+No copyrighted music, images or paid tools were used.
+
 ---
 
 ## 1. Main video: `out/main.mp4` (16:9)
 
-**Thumbnail:** `out/youtube-thumbnail.jpg` (your image, 1280×720). The same image is shown in the first 7 seconds of the video.
+**Thumbnail:** `out/youtube-thumbnail.jpg` (your image, 1280×720).
+
+**Two versions of the video:** `out/main.mp4` (original, with the watermark) and `out/main-with-thumbnail.mp4` (your image shown in the first 7 seconds). Upload whichever you prefer.
 
 **Title (pick one):**
 1. केदारनाथ और पशुपतिनाथ का रहस्यमयी रिश्ता | पंच केदार की कथा | Kedarnath Pashupatinath Story
@@ -48,7 +63,7 @@ After the Mahabharata war, the Pandavas searched for Lord Shiva to be freed from
 - Uttarakhand Tourism: Panch Kedar
 - Wikipedia: Panch Kedar, Kedarnath Temple, Pashupatinath Temple
 
-🎙 Narration: AI voice | 🎨 Animation & music: original
+🎙 Narration: AI voice (Kokoro-82M, Apache 2.0) | 🎨 Animation, music & sound: original
 
 हर हर महादेव 🙏
 सब्सक्राइब करें: सनातन धर्म कथाएँ

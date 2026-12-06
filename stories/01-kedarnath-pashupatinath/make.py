@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "engine"))
 
 import scenes as SC  # noqa: E402
-from engine import FPS, Film, build_audio, narrate  # noqa: E402
+from engine import FPS, Film, build_audio, finish, narrate  # noqa: E402
 
 MAIN_LINES = [
     "हिमालय की बर्फ़ीली चोटियों में एक मंदिर है, जहाँ शिवलिंग गोल नहीं, बल्कि एक बैल की पीठ के कूबड़ जैसा है।",  # 0
@@ -278,6 +278,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"{name}.mp4")
     film.render(audio, out, work)
+    finish(os.path.join(work, "segs.txt"), audio, out, film.W, film.H, work)  # watermark + loudnorm
     info = dict(duration=round(film.dur, 1), chapters=[(fmt(t), c) for t, c in chapters])
     if name == "main":
         thumbnail(film, os.path.join(out_dir, "main-thumbnail.jpg"))

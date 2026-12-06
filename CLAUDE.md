@@ -23,7 +23,10 @@ NOT allowed (non-commercial or personal use only):
 - Microsoft Edge voices via edge-tts
 - Any paid or credit-based voice service
 
-Process: before generating a full voiceover, make 2–4 short sample clips with different voices and
+Chosen voices (by the user): **male `hm_psi`** (default narrator), **female `hf_beta`**.
+Engine: `engine/kokoro_tts.py` in the Python 3.12 venv `/home/user/kokoro-venv` (see `engine/setup.sh`); `VOICE=hf_beta` env var switches voice.
+
+Process for any new voice: before generating a full voiceover, make 2–4 short sample clips with different voices and
 send them to the user to choose by ear.
 
 ## Music, sound effects and images

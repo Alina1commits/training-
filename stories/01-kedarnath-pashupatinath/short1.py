@@ -218,6 +218,9 @@ def main():
     film = Film(W, H, scenes, captions=caps, caption_y=1470, caption_size=62)
     out = os.path.join(OUT, "short1-preview.mp4" if preview else "short1.mp4")
     film.render(audio, out, WORK, preview=preview)
+    if not preview:
+        from engine import finish
+        finish(os.path.join(WORK, "segs.txt"), audio, out, W, H, WORK)  # watermark + loudnorm
     print("done", out, round(film.dur, 1), "s")
 
 
