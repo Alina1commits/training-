@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__vidIQ",
+      "mcp__Firecrawl",
+      "mcp__MANY_MOTIONS",
+      "mcp__composio",
+      "mcp__AWS_MCP"
+    ]
+  }
+}
