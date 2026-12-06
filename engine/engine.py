@@ -21,7 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KOKORO_PY = os.environ.get("KOKORO_PY", "/home/user/kokoro-venv/bin/python")
 VOICE = os.environ.get("VOICE", "hm_psi")
 
-SHOT_LEN = 2.6  # seconds per camera shot inside a scene
+SHOT_LEN = 2.0  # seconds per camera shot inside a scene (user: new frame every 2 s)
 
 # ---------------------------------------------------------------- animation helpers
 

@@ -1,5 +1,15 @@
 # Channel rules: Sanatan Dharm Kathayein (YouTube, will be monetised)
 
+## ⭐ MOST IMPORTANT (decided with the user; never break these)
+1. **Voice:** only free voices licensed for COMMERCIAL use. Male narrator **Kokoro `hm_psi`** (default),
+   female **Kokoro `hf_beta`**. Speed 1.05 (not slow). Never Piper/Pratham, MMS, XTTS, edge-tts, vidIQ, ElevenLabs.
+2. **New frame every 2 seconds:** the picture must change about every 2 s (new scene or new shot:
+   wide / close-up / medium). `SHOT_LEN = 2.0` in `engine/engine.py` does this automatically.
+3. **Music never covers the narrator:** background music very low (music_gain 0.06, ducked under the voice,
+   about 14 dB below it); bells and sound effects very low (`sfx_scale` 0.05, bells × 0.3). The narration
+   must always be clearly heard. If in doubt, make the music quieter, never louder.
+4. **Everything free:** no paid tools or credits (vidIQ, Composio, Firecrawl, ManyMotions are blocked).
+
 These rules apply to every video, Short, thumbnail and asset made in this project.
 
 ## Cost
@@ -38,7 +48,7 @@ send them to the user to choose by ear.
 - Keep background music and sound effects very quiet so the narration is always clear: music_gain 0.06,
   `sfx_scale` 0.05, bells × 0.3 (the user found 0.16 / 0.12 still too loud).
 - Narration speed 1.05 with short pauses (the user found 0.9 too slow).
-- Change the shot every 2–3 seconds (`SHOT_LEN = 2.6` in the engine cuts between wide, close-up and medium
+- Change the shot about every 2 seconds (`SHOT_LEN = 2.0` in the engine cuts between wide, close-up and medium
   framings automatically). Also plan more, shorter scenes so the visuals keep changing.
 
 ## House style (agreed with the user)
@@ -66,7 +76,7 @@ send them to the user to choose by ear.
    (first chapter is `परिचय` at 0:00). Chapter times go automatically to `out/main.json` and into the
    description.
 3. Scenes change often: a new scene every one or two narration lines, plus automatic shot changes every
-   ~2.6 s (wide / close-up / medium). Title and end cards (scenes with `captions=False`) stay full frame;
+   ~2 s (wide / close-up / medium). Title and end cards (scenes with `captions=False`) stay full frame;
    scenes with their own choreographed camera set `s.shots = False`.
 4. Ending: moral, "हर हर महादेव", subscribe card with the channel name.
 
