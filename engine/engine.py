@@ -16,9 +16,10 @@ import paper as P
 FPS = 30
 SR = 44100
 HERE = os.path.dirname(os.path.abspath(__file__))
-VOICES = {
-    "pratham": os.path.join(HERE, "voices", "hi_IN-pratham-medium.onnx"),
-}
+# Voice: Kokoro-82M (hexgrad/Kokoro-82M, Apache 2.0, commercial use allowed).
+# Hindi voices: hf_alpha, hf_beta (female), hm_omega, hm_psi (male). Runs in its own Python 3.12 venv.
+KOKORO_PY = os.environ.get("KOKORO_PY", "/home/user/kokoro-venv/bin/python")
+VOICE = os.environ.get("VOICE", "hm_psi")
 
 # ---------------------------------------------------------------- animation helpers
 
@@ -149,24 +150,24 @@ def trim_silence(x, thr=0.01):
     return x[max(0, idx[0] - 200): idx[-1] + 2000]
 
 
-def narrate(lines, workdir, voice="pratham", length=1.15, lead=0.4, tail=1.6, gap=0.38):
+def narrate(lines, workdir, voice=None, speed=0.9, lead=0.4, tail=1.6, gap=0.38, lang="h"):
     """lines: list of strings. '...' inside a line becomes a dramatic pause.
     Returns (audio @SR, segments) where segments[i] = dict(text, start, end, chunks=[(text,start,end)])."""
+    import json
+    voice = voice or VOICE
     os.makedirs(workdir, exist_ok=True)
-    parts = []
+    pieces = [[p.strip() for p in line.split("...") if p.strip()] for line in lines]
+    items = [[pc, os.path.join(workdir, f"l{i:02d}_{j}.wav")] for i, ps in enumerate(pieces) for j, pc in enumerate(ps)]
+    jf = os.path.join(workdir, "tts_jobs.json")
+    json.dump(dict(voice=voice, speed=speed, lang=lang, items=items), open(jf, "w"), ensure_ascii=False)
+    subprocess.run([KOKORO_PY, os.path.join(HERE, "kokoro_tts.py"), jf], check=True, capture_output=True)
     t = lead
     audio = [np.zeros(int(lead * SR), np.float32)]
     segs = []
     for i, line in enumerate(lines):
-        pieces = [p.strip() for p in line.split("...") if p.strip()]
         seg = dict(text=line, start=t, chunks=[])
-        for j, piece in enumerate(pieces):
-            fn = os.path.join(workdir, f"l{i:02d}_{j}.wav")
-            if not os.path.exists(fn) or os.path.getmtime(fn) < 0:
-                pass
-            subprocess.run(["piper", "-m", VOICES[voice], "--length-scale", str(length), "-f", fn],
-                           input=piece.encode(), check=True, capture_output=True)
-            x, sr = read_wav(fn)
+        for j, piece in enumerate(pieces[i]):
+            x, sr = read_wav(os.path.join(workdir, f"l{i:02d}_{j}.wav"))
             x = trim_silence(x)
             x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x).astype(np.float32)
             d = len(x) / SR
@@ -180,7 +181,7 @@ def narrate(lines, workdir, voice="pratham", length=1.15, lead=0.4, tail=1.6, ga
                 ct += cd
             audio.append(x)
             t += d
-            pause = 0.75 if j < len(pieces) - 1 else gap
+            pause = 0.75 if j < len(pieces[i]) - 1 else gap
             audio.append(np.zeros(int(pause * SR), np.float32))
             t += pause
         seg["end"] = t
