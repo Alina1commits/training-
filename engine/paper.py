@@ -454,3 +454,200 @@ def text_plain(text, size=90, kind="serif", fill=(255, 215, 110), stroke=6, stro
     ImageDraw.Draw(img).text((pad - l, pad - t), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=stroke_fill)
     s = Spr(img, pad, r - l, b - t)
     return glow(s, glow_col, radius=26, strength=1.3) if glow_col else s
+
+
+# ---------------------------------------------------------------- temples, places & props (story 01)
+
+STONE = (150, 146, 140)
+GOLD = (228, 178, 64)
+
+
+def dot(r=4, color=(255, 255, 255)):
+    return build(2 * r, 2 * r, [cut(ell(r, r, r, r, 16), color, rough=0)], shadow=False, pad=4)
+
+
+def kedar_temple(seed=61):
+    s, s2, s3 = STONE, shade(STONE, 0.86), shade(STONE, 1.1)
+    c = [
+        cut(rect(0, 560, 560, 640), (176, 170, 162)),
+        cut(rect(200, 600, 360, 640), (196, 190, 182)),
+        cut(rect(130, 330, 430, 565), s),
+        cut([(110, 345), (450, 345), (402, 252), (158, 252)], s2),
+        cut([(162, 258), (398, 258), (360, 170), (200, 170)], s3),
+        cut([(204, 176), (356, 176), (320, 100), (240, 100)], s2),
+        cut([(244, 106), (316, 106), (280, 44)], s3),
+        cut(rect(276, 8, 284, 34), GOLD),
+        cut(ell(280, 34, 16, 12), GOLD),
+        cut(ell(280, 8, 7, 7), GOLD),
+        cut(rect(318, 0, 322, 104), (110, 80, 50)),
+        cut([(322, 2), (384, 18), (322, 34)], (240, 120, 30)),
+        cut([(40, 425), (520, 425), (476, 372), (84, 372)], s2),
+        cut(rect(80, 420, 480, 565), s3),
+        cut(rect(225, 448, 335, 565), (205, 160, 70)),
+        cut(rect(240, 462, 320, 565), (52, 34, 26)),
+        cut(ell(280, 462, 40, 22, 30, 180, 360), (52, 34, 26)),
+    ]
+    for x in (100, 170, 390, 460):
+        c.append(cut(rect(x - 8, 440, x + 8, 560), s2))
+    c.append(cut(rect(250, 430, 310, 442), (200, 40, 40)))  # bells / torana
+    return build(560, 640, c, seed=seed)
+
+
+def pashupati_temple(seed=62):
+    wood, gold, gd = (112, 52, 34), (222, 172, 58), (186, 136, 40)
+    c = [
+        cut(rect(10, 590, 630, 640), (206, 196, 176)),
+        cut(rect(60, 548, 580, 594), (190, 180, 160)),
+        cut(rect(150, 388, 490, 550), wood),
+    ]
+    for x in (200, 295, 390):
+        c.append(cut(rect(x, 432, x + 50, 550), gold))
+        c.append(cut(rect(x + 8, 446, x + 42, 550), gd))
+    c += [
+        cut([(36, 398), (604, 398), (506, 300), (134, 300)], gold),
+        cut([(36, 398), (14, 372), (60, 392)], gold),
+        cut([(604, 398), (626, 372), (580, 392)], gold),
+        cut(rect(64, 396, 576, 408), gd),
+        cut(rect(198, 232, 442, 304), wood),
+        cut(rect(214, 248, 426, 262), gold),
+        cut([(106, 244), (534, 244), (424, 150), (216, 150)], gold),
+        cut([(106, 244), (88, 222), (126, 240)], gold),
+        cut([(534, 244), (552, 222), (514, 240)], gold),
+        cut(rect(124, 242, 516, 252), gd),
+        cut([(296, 152), (344, 152), (334, 112), (306, 112)], gold),
+        cut(ell(320, 96, 15, 18), gold),
+        cut([(315, 82), (325, 82), (320, 36)], gold),
+    ]
+    for x in (60, 120, 520, 580):  # hanging bells under roof
+        c.append(cut(ell(x, 412, 6, 8), gd))
+    return build(640, 640, c, seed=seed)
+
+
+def lingam_kedar(seed=63):
+    rock, rock2 = (96, 92, 90), (78, 74, 74)
+    c = [
+        cut(ell(280, 372, 270, 44), (160, 150, 140)),
+        cut(ell(280, 364, 250, 34), (184, 176, 168)),
+        cut([(60, 362), (110, 290), (180, 200), (250, 128), (300, 112), (350, 160), (420, 250), (470, 300), (505, 362)], rock),
+        cut([(230, 200), (300, 120), (340, 170), (290, 230)], rock2),
+    ]
+    for k in range(3):
+        y = 214 + k * 16
+        c.append(cut([(232, y), (338, y - 4), (340, y + 6), (230, y + 10)], (238, 214, 168), rough=0.4))
+    c.append(cut(ell(286, 268, 11, 11), (200, 30, 30), rough=0.3))
+    rng = random.Random(seed)
+    for k in range(19):
+        u = k / 18
+        x = 80 + u * 410
+        y = 352 - 20 * math.sin(u * math.pi)
+        c.append(cut(ell(x, y, 15, 15, 20), (246, 140, 20) if k % 2 else (252, 196, 40), rough=1.2))
+    for k in range(6):
+        x = rng.uniform(120, 440)
+        c.append(cut(ell(x, 330 + rng.uniform(-10, 10), 16, 8), (70, 130, 50)))
+    return build(560, 420, c, seed=seed)
+
+
+def diya(seed=64):
+    s = build(70, 90, [cut(ell(35, 42, 12, 26), (255, 196, 60), rough=0.4),
+                       cut(ell(35, 50, 6, 14), (255, 244, 200), rough=0.3),
+                       cut([(4, 66), (66, 66), (54, 86), (16, 86)], (170, 80, 40))], seed=seed, sh_alpha=0.3)
+    return glow(s, (255, 170, 60), radius=26, strength=1.4)
+
+
+def deer(seed=65):
+    b, bl, dk = (176, 112, 60), (232, 200, 160), (70, 45, 30)
+    c = [
+        cut([(80, 120), (40, 150), (6, 186), (16, 192), (56, 160), (98, 132)], b),  # back legs
+        cut([(100, 118), (70, 160), (30, 206), (40, 210), (84, 168), (118, 126)], shade(b, 0.85)),
+        cut([(210, 116), (250, 150), (296, 160), (296, 170), (244, 162), (198, 128)], b),  # front legs
+        cut([(200, 114), (236, 160), (284, 188), (280, 196), (228, 170), (188, 126)], shade(b, 0.85)),
+        cut(ell(150, 108, 86, 32), b),
+        cut(ell(150, 124, 60, 14), bl),
+        cut([(206, 96), (232, 52), (252, 62), (232, 110)], b),
+        cut(ell(258, 48, 24, 14), b),
+        cut([(236, 40), (222, 26), (242, 34)], b),
+        cut(ell(68, 96, 10, 8), bl),
+        cut(ell(266, 44, 3, 3, 12), dk, rough=0),
+    ]
+    for p in ([(242, 38), (236, 6), (240, 4), (246, 36)], [(238, 20), (222, 8), (224, 4), (242, 16)], [(244, 12), (258, 0), (262, 4), (246, 16)]):
+        c.append(cut(p, dk, rough=0.3))
+    rng = random.Random(seed)
+    for _ in range(9):
+        c.append(cut(ell(rng.uniform(100, 210), rng.uniform(92, 112), 5, 4, 12), (245, 232, 210), rough=0.3))
+    return build(300, 220, c, seed=seed)
+
+
+def palace(seed=66):
+    sand, sd = (214, 160, 104), (186, 128, 80)
+    c = [cut(rect(0, 280, 900, 520), sand), cut(rect(0, 270, 900, 292), sd)]
+    for x in range(40, 900, 110):
+        c.append(cut(rect(x, 360, x + 60, 520), (92, 52, 40)))
+        c.append(cut(ell(x + 30, 362, 30, 30, 30, 180, 360), (92, 52, 40)))
+    c += [cut(rect(330, 170, 570, 290), sand), cut(ell(450, 176, 110, 100, 40, 180, 360), (240, 230, 210)),
+          cut(rect(446, 20, 454, 80), GOLD), cut([(454, 22), (510, 36), (454, 50)], (240, 120, 30))]
+    for x in (60, 840):
+        c += [cut(rect(x - 40, 200, x + 40, 290), sand), cut(ell(x, 204, 46, 40, 30, 180, 360), (240, 230, 210))]
+    return build(900, 520, c, seed=seed)
+
+
+def shikhara(h=360, color=(200, 130, 70), seed=67):
+    w = int(h * 0.5)
+    pts = []
+    for i in range(21):
+        u = i / 20
+        pts.append((w * 0.5 * (1 - u) ** 0.8 * (1 if True else 0), h - u * (h * 0.85)))
+    left = [(w / 2 - x, y) for x, y in pts]
+    right = [(w / 2 + x, y) for x, y in reversed(pts)]
+    c = [cut(left + [(w / 2, h * 0.12)] + right, color),
+         cut(rect(w / 2 - 4, 0, w / 2 + 4, h * 0.14), GOLD),
+         cut(ell(w / 2, h * 0.13, 12, 9), GOLD)]
+    for k in range(1, 6):
+        y = h - k * h * 0.14
+        hw = w * 0.5 * (1 - (h - y) / (h * 0.88)) ** 0.8
+        c.append(cut(rect(w / 2 - hw, y - 5, w / 2 + hw, y + 3), shade(color, 0.82), rough=0.4))
+    return build(w, h, c, seed=seed)
+
+
+def boat(seed=68, color=(60, 40, 30)):
+    return build(220, 60, [cut([(0, 10), (220, 10), (190, 56), (30, 56)], color), cut(rect(100, -30, 106, 12), color)], seed=seed, sh_alpha=0.3)
+
+
+def pin(color=(196, 36, 36), seed=69):
+    s = build(60, 86, [cut(ell(30, 30, 28, 28, 30), color), cut([(6, 44), (54, 44), (30, 86)], color),
+                       cut(ell(30, 30, 11, 11, 20), (250, 240, 220), rough=0.3)], seed=seed)
+    return s
+
+
+def scroll_rod(w=760, seed=70):
+    return build(w, 40, [cut(rect(20, 6, w - 20, 34), (120, 70, 30)), cut(ell(16, 20, 18, 22), GOLD), cut(ell(w - 16, 20, 18, 22), GOLD)], seed=seed)
+
+
+def rays(w=1400, h=1400, color=(255, 230, 160), n=14):
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    cx, cy = w / 2, h / 2
+    for k in range(n):
+        a0 = k * 2 * math.pi / n
+        a1 = a0 + math.pi / n * 0.6
+        d.polygon([(cx, cy), (cx + w * math.cos(a0), cy + h * math.sin(a0)), (cx + w * math.cos(a1), cy + h * math.sin(a1))], fill=color + (70,))
+    img = img.filter(ImageFilter.GaussianBlur(18))
+    return Spr(img, 0, w, h)
+
+
+def map_bg(w, h, seed=71, paper=(238, 224, 190), ink=(120, 80, 50)):
+    img = sky(w, h, paper, shade(paper, 0.93), seed=seed)
+    d = ImageDraw.Draw(img)
+    m = int(min(w, h) * 0.04)
+    for k in range(3):
+        d.rectangle((m + k * 6, m + k * 6, w - m - k * 6, h - m - k * 6), outline=ink + (160 - k * 40,), width=3 - k)
+    return img
+
+
+def mountain_icon(sz=60, seed=72):
+    return build(sz, int(sz * 0.7), [cut([(0, sz * 0.7), (sz * 0.5, 0), (sz, sz * 0.7)], (150, 120, 90)),
+                                      cut([(sz * 0.32, sz * 0.25), (sz * 0.5, 0), (sz * 0.68, sz * 0.25), (sz * 0.5, sz * 0.32)], (250, 248, 240))],
+                 seed=seed, sh_alpha=0.25, sh_off=(3, 4), sh_blur=4, pad=10)
+
+
+def rock_hump(seed=73, color=(30, 22, 20)):
+    return build(300, 170, [cut([(0, 170), (40, 110), (110, 30), (160, 0), (210, 50), (260, 120), (300, 170)], color)], seed=seed, shadow=False)

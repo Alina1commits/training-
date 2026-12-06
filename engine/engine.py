@@ -105,6 +105,7 @@ class Scene:
     def __init__(self, dur, bg, items, camera=None, captions=True, fade_in=0.4, caption_y=None):
         self.dur, self.bg, self.items, self.camera = dur, bg, items, camera
         self.caption_y = caption_y
+        self.sfx = []
         self.captions, self.fade_in = captions, fade_in
         self.start = 0.0
 
