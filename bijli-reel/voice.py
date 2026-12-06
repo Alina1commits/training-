@@ -1,29 +1,25 @@
 #!/usr/bin/env python3
-"""Free Hindi narration with Piper. Female voice: hi_IN-priyamvada-medium at length-scale 0.85."""
+"""Free, commercial-use Hindi narration: Kokoro hf_beta (female), see ../voices/kokoro_tts.py."""
 import json
-import subprocess
-import wave
+import os
+import sys
 
-MODEL = 'build/models/hi_IN-priyamvada-medium.onnx'
-SPEED = '0.85'
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'voices'))
+import kokoro_tts
+
 LINES = {
-    'hook': ['आसमान से बिजली गिरती है…', 'और शिवलिंग टुकड़े-टुकड़े हो जाता है!'],
+    'hook': ['मान्यता है, यहाँ लगभग हर बारह साल…', 'आसमान से बिजली, सीधे शिवलिंग पर गिरती है!'],
     'main': [
-        'हिमाचल प्रदेश के कुल्लू में, लगभग दो हज़ार चार सौ साठ मीटर की ऊँचाई पर — बिजली महादेव का मंदिर।',
-        'मान्यता है, कुलांत नाम का एक दैत्य, विशाल अजगर बनकर आया,',
-        'और ब्यास नदी को रोककर पूरी घाटी डुबोना चाहता था।',
-        'तब भगवान शिव ने उसका वध किया।',
-        'कहा जाता है, उसका शरीर पहाड़ बन गया — और इसी से नाम पड़ा, कुल्लू।',
-        'मंदिर के पास लगभग साठ फ़ुट ऊँचा, लकड़ी का एक स्तंभ है।',
-        'मान्यता है, लगभग हर बारह साल में, यहाँ आसमान से बिजली गिरती है,',
-        'और शिवलिंग टूटकर बिखर जाता है।',
-        'तब पुजारी मक्खन और सत्तू से टुकड़ों को जोड़ते हैं…',
-        'और शिवलिंग फिर से पहले जैसा हो जाता है!',
+        'और शिवलिंग, टुकड़े-टुकड़े हो जाता है।',
+        'फिर पुजारी, मक्खन और सत्तू से टुकड़ों को जोड़ते हैं…',
+        'और शिवलिंग फिर से, पहले जैसा हो जाता है!',
+        'पर ऐसा क्यों होता है?',
+        'कथा है, दैत्य कुलांत अजगर बनकर, पूरी घाटी डुबोना चाहता था।',
+        'महादेव ने उसका वध किया, और उसका शरीर पहाड़ बन गया।',
         'मान्यता है, घाटी को बचाने के लिए, महादेव बिजली का वार अपने ऊपर ले लेते हैं।',
-        'बिजली महादेव — जहाँ आस्था, बिजली से भी बड़ी है।',
+        'ये है कुल्लू का बिजली महादेव — लगभग दो हज़ार चार सौ साठ मीटर की ऊँचाई पर।',
     ],
-    'cta': ['क्या आप बिजली महादेव गए हैं?', 'कमेंट में लिखिए —', 'जय बिजली महादेव!',
-            'वीडियो अच्छा लगा तो लाइक कीजिए,', 'शेयर कीजिए,', 'और फ़ॉलो ज़रूर कीजिए!'],
+    'cta': ['आप इसे आस्था मानते हैं, या विज्ञान?', 'कमेंट कीजिए, और फ़ॉलो कीजिए!'],
 }
 
 out = {}
@@ -31,10 +27,7 @@ for part, lines in LINES.items():
     out[part] = []
     for i, text in enumerate(lines):
         fn = f'audio/{part}_{i:02d}.wav'
-        subprocess.run(['python3', '-m', 'piper', '-m', MODEL, '--length-scale', SPEED, '--sentence-silence', '0.15',
-                        '-f', fn], input=text.encode(), check=True, capture_output=True)
-        with wave.open(fn) as w:
-            dur = w.getnframes() / w.getframerate()
+        dur = kokoro_tts.synth(text, fn, 'female')
         out[part].append({'file': fn, 'text': text, 'dur': round(dur, 3)})
         print(part, i, round(dur, 2), text)
 json.dump(out, open('audio/lines.json', 'w'), ensure_ascii=False, indent=1)

@@ -8,11 +8,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.load(open(os.path.join(HERE, 'audio/lines.json'), encoding='utf-8'))
 
 # (part, index, gap before this line)
-ORDER = [('hook', 0, 0.12), ('hook', 1, 0.2),
-         ('main', 0, 0.5), ('main', 1, 0.4), ('main', 2, 0.25), ('main', 3, 0.45), ('main', 4, 0.3),
-         ('main', 5, 0.3), ('main', 6, 0.25), ('main', 7, 0.5), ('main', 8, 0.45), ('main', 9, 0.3),
-         ('main', 10, 0.45), ('main', 11, 0.5),
-         ('cta', 0, 0.6), ('cta', 1, 0.2), ('cta', 2, 0.15), ('cta', 3, 0.3), ('cta', 4, 0.12), ('cta', 5, 0.12)]
+ORDER = [('hook', 0, 0.1), ('hook', 1, 0.15),
+         ('main', 0, 0.2), ('main', 1, 0.25), ('main', 2, 0.2), ('main', 3, 0.4), ('main', 4, 0.3),
+         ('main', 5, 0.25), ('main', 6, 0.3), ('main', 7, 0.35),
+         ('cta', 0, 0.45), ('cta', 1, 0.15)]
 
 # caption text only (the voice says the words)
 CAP_FIX = [('दो हज़ार चार सौ साठ मीटर', '2,460 मीटर'), ('साठ फ़ुट', '60 फ़ुट'), ('बारह साल', '12 साल')]
@@ -31,7 +30,7 @@ for part, i, gap in ORDER:
     PLACED.append({'part': part, 'idx': i, 'start': round(t, 3), 'dur': d['dur'], 'text': d['text'],
                    'file': os.path.join(HERE, d['file'])})
     t += d['dur']
-DUR = round(t + 1.6, 2)
+DUR = round(t + 0.9, 2)
 
 
 def line(part, i):

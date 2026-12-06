@@ -54,7 +54,7 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 
 ## Remake of the posted reels (user's request)
 Redo every posted reel except Budhanilkantha with the Kokoro voices and the Variety rules, one at a time; the user re-uploads them.
-Done: Manakamana, Hirapur. Next: Bijli, then Tanot, Muktinath, Unakoti, Lepakshi, Stambheshwar (from scratch; made in another chat). Thumbnails needed from the user for all except Manakamana and Hirapur.
+Done: Manakamana, Hirapur. Next: Bijli, then Tanot, Unakoti, Lepakshi, Stambheshwar (from scratch; made in another chat). Muktinath: the user said keep it, do not remake. Thumbnails needed from the user for all remaining.
 
 ## Episodes done
 1. Muktinath (Nepal): vidIQ voice "Raju" (made before the free-only rule)
