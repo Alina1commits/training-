@@ -105,37 +105,38 @@ def cap(sub):
     return [c for c in TL.captions() if sub in c[2]][0][0]
 
 
-# ---- tanpura drone (Sa-Pa)
-SA = 146.8
-drone = np.zeros(N)
-pat = [SA * 0.75, SA, SA, SA * 0.5]
-k, tt = 0, 0.1
-while tt < DUR - 1:
-    place(drone, pluck(pat[k % 4]) * (0.9 if k % 4 == 3 else 0.7), tt)
+# ---- Nepali-folk-style plucked melody (pentatonic) instead of a drone
+NOTES = [293.7, 329.6, 392.0, 440.0, 493.9, 587.3]
+pat = [0, 2, 3, 2, 4, 3, 2, 1, 0, 2, 3, 5, 4, 3, 2, 0]
+mel = np.zeros(N)
+k, tt = 0, 0.2
+while tt < DUR - 0.8:
+    place(mel, pluck(NOTES[pat[k % len(pat)]], dur=1.6, decay=0.9990, bright=0.5) * 0.6, tt)
+    if k % 4 == 0:
+        place(mel, pluck(NOTES[0] / 2, dur=2.5) * 0.7, tt)
     k += 1
-    tt += 0.8
-drone /= np.abs(drone).max()
+    tt += 0.3
+mel /= np.abs(mel).max()
 de = np.ones(N)
-de[: ti(2)] = np.linspace(0.3, 1, ti(2))
-de[ti(DUR - 3):] = np.linspace(1, 0, N - ti(DUR - 3))
-drone *= de * 0.2
+de[ti(DUR - 1.5):] = np.linspace(1, 0, N - ti(DUR - 1.5))
+drone = mel * de * 0.16
 
-# madal-like soft drum under the legend
+# madal through the whole piece (faster in the hook)
 drum = np.zeros(N)
-tt = B[2]
-while tt < B[4]:
+tt = 0.0
+while tt < DUR - 1:
     n = ti(0.25)
     t = np.arange(n) / SR
+    step = 0.3 if tt < B[1] else 0.6
     place(drum, np.sin(2 * np.pi * (110 - 40 * t) * t) * np.exp(-t / 0.07) * 0.45, tt)
-    place(drum, np.sin(2 * np.pi * (180 - 40 * t) * t) * np.exp(-t / 0.04) * 0.3, tt + 0.4)
-    place(drum, np.sin(2 * np.pi * (180 - 40 * t) * t) * np.exp(-t / 0.04) * 0.2, tt + 0.6)
-    tt += 0.8
+    place(drum, np.sin(2 * np.pi * (190 - 40 * t) * t) * np.exp(-t / 0.035) * 0.3, tt + step / 2)
+    tt += step
 
 fx = np.zeros(N)
 amb = np.zeros(N)
 
 
-def bed(start, end, x, gain, fade=0.5):
+def bed(start, end, x, gain, fade=0.3):
     n = min(ti(end) - ti(start), len(x))
     place(amb, x[:n] * env(n, fade, fade) * gain, start)
 
@@ -153,56 +154,59 @@ for _ in range(24):
     f0 = rng.uniform(2500, 4200)
     birds[i:i + n] += np.sin(2 * np.pi * (f0 + 1800 * t / t[-1]) * t) * np.sin(np.pi * t / t[-1]) ** 2
 birds /= np.abs(birds).max()
-for s0, s1 in ((0, B[2]), (B[3], B[6])):
-    bed(s0, s1 + 0.2, loop(windn * 0.5 + birds * 0.5, ti(s1 + 0.2 - s0)), 0.08, 0.3)
-ct = np.arange(ti(12)) / SR
-cr = sum(np.sin(2 * np.pi * f * ct) * np.convolve((np.sin(2 * np.pi * r_ * ct + p) > 0.6).astype(float), np.ones(200) / 200, 'same')
-         for f, r_, p in ((4300, 14, 0), (4800, 17, 1.3)))
-bed(B[2], B[3], loop(cr / np.abs(cr).max(), ti(B[3] - B[2])), 0.05)                # palace night
-bed(B[6], B[7], loop(windn, ti(B[7] - B[6])), 0.12)                               # above the clouds
+bed(0, B[4], loop(windn * 0.5 + birds * 0.5, ti(B[4])), 0.08)
+bed(B[6], B[8], loop(windn * 0.5 + birds * 0.5, ti(B[8] - B[6])), 0.07)
 
-# temple bells in the hook (the four bells swing)
-for k, f in enumerate((660, 880, 740, 990)):
-    place(fx, bell(f, 3.0, 0.16), 0.15 + 0.55 * k)
-place(fx, bell(520, 4.0, 0.22), cap('जहाँ माना'))
-# plough: ox steps, then the stone hit and a soft trickle
-tm = cap('और उससे दूध')
-tt = B[3] + 0.2
+def cable_fx(s0, s1, gain=0.1):
+    n = ti(s1 - s0)
+    t = np.arange(n) / SR
+    hum = (np.sin(2 * np.pi * 90 * t) * 0.5 + noise(n, 100, 600, -0.6) * 0.5) * env(n, 0.3, 0.3)
+    place(fx, hum * gain, s0)
+    tt = s0 + 0.4
+    while tt < s1 - 0.3:
+        place(fx, tok(900, 0.1, 0.02), tt)
+        place(fx, tok(700, 0.08, 0.02), tt + 0.06)
+        tt += 1.2
+
+# hook: quick footsteps, then a whoosh into the cable car
+tt = 0.1
+while tt < TL.line('hook', 1)['start'] - 0.1:
+    place(fx, tok(150 + rng.uniform(-10, 10), 0.07, 0.03), tt)
+    tt += 0.18
+place(fx, whoosh(0.4, 0.2), TL.line('hook', 1)['start'] - 0.2)
+cable_fx(TL.line('hook', 1)['start'], B[1], 0.14)
+for k, f in enumerate((660, 880, 740, 990)):                               # temple bells
+    place(fx, bell(f, 3.0, 0.14), B[1] + 0.1 + 0.5 * k)
+tt = B[2] + 0.1                                                            # footsteps on the trail
+while tt < B[3] - 0.2:
+    place(fx, tok(140 + rng.uniform(-10, 10), 0.05, 0.03), tt)
+    tt += 0.36
+cable_fx(B[3], B[4])
+place(fx, tok(150, 0.3), cap('1998'))
+# twist: a deep gong
+n = ti(4)
+t = np.arange(n) / SR
+place(fx, (np.sin(2 * np.pi * 73 * t) + 0.5 * np.sin(2 * np.pi * 146 * t)) * np.exp(-t / 1.2) * 0.35, B[4] + 0.05)
+place(fx, bell(660, 3.5, 0.2), cap('रानी सती'))
+# plough: ox steps, the strike, the trickle
+tm = cap('और बहने लगा')
+tt = B[6] + 0.2
 while tt < tm - 0.6:
     place(fx, tok(160, 0.08, 0.05), tt)
     tt += 0.5
 place(fx, tok(300, 0.4, 0.03), tm - 0.6)
-place(fx, noise(ti(2.5), 800, 6000, -0.3) * env(ti(2.5), 0.3, 1.0) * 0.08, tm)
-place(fx, bell(392, 5.0, 0.25), tm + 0.1)
-for k in range(5):                                                       # temple rising
-    place(fx, tok(220 + 25 * k, 0.1, 0.04), cap('लखन थापा ने') + 0.2 * k)
-# climb: footsteps
-tt = B[4] + 0.1
-while tt < B[5] - 0.2:
-    place(fx, tok(140 + rng.uniform(-10, 10), 0.05, 0.03), tt)
-    tt += 0.36
-# cable car: motor hum + a clack as each gondola passes the towers
-n = ti(B[6] - B[5])
-t = np.arange(n) / SR
-hum = (np.sin(2 * np.pi * 90 * t) * 0.5 + noise(n, 100, 600, -0.6) * 0.5) * env(n, 0.6, 0.6)
-place(fx, hum * 0.10, B[5])
-for k in range(6):
-    place(fx, tok(900, 0.12, 0.02), B[5] + 0.8 + 1.6 * k)
-    place(fx, tok(700, 0.10, 0.02), B[5] + 0.86 + 1.6 * k)
+place(fx, noise(ti(2.0), 800, 6000, -0.3) * env(ti(2.0), 0.3, 0.8) * 0.08, tm)
+for k in range(5):                                                         # temple rising
+    place(fx, tok(220 + 25 * k, 0.1, 0.04), B[7] + 0.2 * k)
+place(fx, bell(520, 4.0, 0.25), B[7] + 1.0)
 
 # ---- one-shots
 for b in B[1:-1]:
-    place(fx, whoosh(amp=0.14), b - 0.25)
-place(fx, np.sin(2 * np.pi * 55 * np.arange(ti(2.2)) / SR) * np.exp(-np.arange(ti(2.2)) / SR / 0.5) * 0.3, 0.0)  # hook hit
-place(fx, bell(520, 4.5, 0.3), cap('मनकामना देवी'))
-place(fx, bell(660, 3.5, 0.22), cap('पर वचन'))
-place(fx, tok(150, 0.3), B[5] + 0.2)                                     # 1998
-place(fx, bell(520, 5.5, 0.3), TL.line('main', 10)['start'])             # closing
-place(fx, tok(700, 0.18), TL.line('cta', 1)['start'])
-place(fx, bell(880, 2.5, 0.16), TL.line('cta', 2)['start'])
-for sub, f in (('लाइक', 1046), ('शेयर कीजिए', 1175), ('फ़ॉलो', 1318)):    # button pops
-    place(fx, tok(f, 0.2, 0.03), cap(sub) + (1.4 if sub == 'लाइक' else 0))
-place(fx, bell(1320, 1.5, 0.14), cap('फ़ॉलो') + 0.1)
+    place(fx, whoosh(amp=0.12), b - 0.2)
+place(fx, np.sin(2 * np.pi * 55 * np.arange(ti(1.5)) / SR) * np.exp(-np.arange(ti(1.5)) / SR / 0.4) * 0.3, 0.0)  # hook hit
+for k, f in enumerate((1046, 1175, 1318)):                                 # button pops
+    place(fx, tok(f, 0.2, 0.03), TL.line('cta', 1)['start'] + 0.25 * k)
+place(fx, bell(1320, 1.5, 0.14), TL.line('cta', 1)['start'] + 0.6)
 
 
 def load(path):
@@ -218,7 +222,7 @@ for p in TL.PLACED:
 win = int(0.25 * SR)
 ev = np.convolve(np.abs(voice), np.ones(win) / win, 'same')
 ev = np.clip(ev / (ev.max() + 1e-9) * 4, 0, 1)
-music = (drone + drum * 0.5 + amb) * (1 - 0.55 * ev) + fx * (1 - 0.3 * ev)
+music = (drone + drum * 0.45 + amb) * (1 - 0.55 * ev) + fx * (1 - 0.3 * ev)
 d = int(0.012 * SR)
 L = voice + music
 R = voice.copy()

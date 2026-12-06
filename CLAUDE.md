@@ -36,6 +36,7 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 |---|---|---|---|---|---|---|
 | 5 | Bijli Mahadev | shocking event (lightning breaks the Shivling) | event → place → legend → ritual | tanpura, damru, rain, thunder | "क्या आप बिजली महादेव गए हैं?" | 72 s |
 | 6 | Manakamana | belief claim ("हर मनोकामना पूरी होती है") | place → legend → old trek → cable car | tanpura, madal, bells, cable-car hum | "क्या आप मनकामना गए हैं?" | 72 s |
+| 6R | Manakamana (remake, female hf_beta) | contrast fact ("3 घंटे की चढ़ाई… अब 10 मिनट!") | modern fact → twist ("असली कहानी… 17वीं सदी") → legend → temple | pentatonic pluck tune, madal, wind, cable-car hum, gong | "आप पैदल जाएँगे या केबल कार से?" | 40 s |
 | 7 | Chausath Yogini, Hirapur | shocking fact ("छत ही नहीं!") | place → history → architecture → legend → rediscovery | tanpura, dhol, crickets | "क्या आप हीरापुर गए हैं?" | 71 s |
 
 ## Format of each reel
@@ -50,13 +51,17 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 - When giving the user the upload text, also paste it in chat as separate copy blocks, one per field: YouTube title (one, ending in #shorts), YouTube description, Hashtags, Tags, Pinned comment, Instagram caption. The user finds that easiest to copy.
 - Check before delivering: the file decodes in full, loudness is −14 LUFS with true peak −1.5 dBTP, and frames from every scene in the delivered file look right. Tell the user you cannot hear the audio.
 
+## Remake of the posted reels (user's request)
+Redo every posted reel except Budhanilkantha with the Kokoro voices and the Variety rules, one at a time; the user re-uploads them.
+Done: Manakamana. Next: Hirapur, then Bijli, Tanot, Muktinath, Unakoti, Lepakshi, Stambheshwar (from scratch; made in another chat). Thumbnails needed from the user for all except Manakamana and Hirapur.
+
 ## Episodes done
 1. Muktinath (Nepal): vidIQ voice "Raju" (made before the free-only rule)
 2. Unakoti (Tripura): Priyamvada at normal speed, older longer pauses
 3. Lepakshi (Andhra Pradesh): male, Pratham 0.88, 56.6 s. Loudness: use two-pass loudnorm (one pass left true peak at -1.34)
 4. Tanot Mata (Jaisalmer): male, Pratham 0.88, 68.5 s
 5. Bijli Mahadev (Kullu): female, Priyamvada 0.85, 72.4 s
-6. Manakamana (Gorkha, Nepal): male, Pratham 0.88, 71.9 s (legend, old 3-hour trek, 1998 cable car); user thumbnail added as first frame (72.4 s)
+6. Manakamana (Gorkha, Nepal): first made with Pratham (72.4 s); **remade** with Kokoro hf_beta, 39.7 s, new structure + camera moves (`camera()` in manakamana.py: slow push/pull on every scene)
 7. Chausath Yogini, Hirapur (Odisha): male, re-voiced with Kokoro hm_omega (commercial-use), 71.2 s, thumbnail first frame + watermark
 
 Ideas suggested to the user: Ramappa, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.

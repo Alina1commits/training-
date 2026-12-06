@@ -191,8 +191,13 @@ def build_assets():
                             pad=0, ss=1, seed=69, shadow=(3, 5, 3, 0.35))
     A['gondola'] = [gondola_layer(c) for c in ('#c0392b', '#e7b62f', '#2f63a8')]
     A['station'] = station_layer()
-    A['h1'] = paper_text('हर मनोकामना…', 140, '#f6ecd6', outline=('#3b1408', 10))
-    A['h2'] = paper_text('पूरी होती है?', 120, '#f39a3c', outline=('#3b1408', 9))
+    A['h1'] = paper_text('3 घंटे की चढ़ाई…', 130, '#f6ecd6', outline=('#3b1408', 10))
+    A['h2'] = paper_text('अब 10 मिनट!', 170, '#f39a3c', outline=('#3b1408', 11))
+    A['y17'] = paper_text('17वीं सदी', 170, '#f6ecd6', outline=('#3b1408', 11))
+    A['chip_real'] = chip('असली कहानी…', size=60, bg='#b3261e', fg='#f6ecd6', seed=88, tilt=-2)
+    A['chip_walk'] = chip('पहले: पैदल, घाटी से', size=58, bg='#f6ecd6', fg='#6b1d10', seed=89, tilt=1.5)
+    A['o_walk'] = chip('पैदल', size=64, bg='#d9a43b', fg='#2b1a0c', seed=90, tilt=-2)
+    A['o_cable'] = chip('केबल कार', size=64, bg='#2f63a8', fg='#f6ecd6', seed=91, tilt=2)
     A['t_title'] = paper_text('मनकामना', 200, '#f39a3c', outline=('#3b1408', 11))
     A['chip_place'] = chip('गोरखा, नेपाल', size=60, bg='#f6ecd6', fg='#6b1d10', seed=71, tilt=1.5)
     A['chip_mean'] = chip('मन की कामना पूरी करने वाली देवी', size=50, bg='#b3261e', fg='#f6ecd6', seed=72, tilt=-1)
@@ -209,8 +214,8 @@ def build_assets():
     A['chip_first'] = chip('नेपाल की पहली केबल कार', size=56, bg='#b3261e', fg='#f6ecd6', seed=82, tilt=1.5)
     A['chip_dist'] = chip('लगभग 2.8 किमी  |  10 मिनट', size=56, bg='#f6ecd6', fg='#2b3358', seed=83, tilt=-1.5)
     A['chip_close'] = chip('जहाँ भक्ति, बादलों के ऊपर से गुज़रती है', size=46, bg='#f6ecd6', fg='#6b1d10', seed=84, tilt=1)
-    A['q1'] = paper_text('क्या आप', 96, '#6b1d10', path=FONT_SANS, shadow=(3, 4, 3, 0.3))
-    A['q2'] = paper_text('मनकामना गए हैं?', 104, '#e8892b', outline=('#6b1d10', 7))
+    A['q1'] = paper_text('आप कैसे जाएँगे?', 104, '#6b1d10', path=FONT_SANS, shadow=(3, 4, 3, 0.3))
+    A['q2'] = paper_text('पैदल या केबल कार?', 96, '#e8892b', outline=('#6b1d10', 7))
     A['c_jay'] = paper_text('जय माँ मनकामना', 100, '#b3261e', path=FONT_SERIF, shadow=(3, 4, 3, 0.3))
     A['temple_cta'] = Layer(A['temple'].img.resize((A['temple'].img.width * 55 // 100, A['temple'].img.height * 55 // 100)), A['temple'].pad * 0.55)
 
@@ -263,162 +268,154 @@ def cable(c, t, speed=0.09):
 
 
 # ------------------------------------------------------------------ scenes
-def s0(t, D):  # hook: temple at dawn, bells
-    c = new_canvas()
-    hills(c, sky='sky_dawn')
-    for k, cl in enumerate(A['clouds']):
-        cl.draw(c, -300 + 380 * k + 40 * t, 980 + 70 * (k % 2))
-    c = hilltop(c, base=1300, scale=0.95, glow=0.4 + 0.1 * math.sin(t * 4))
-    bells(c, t)
-    A['h1'].draw_center(c, 540, 330, scale=1 + 0.02 * math.sin(t * 4))
-    pop(A['h2'], c, 540, 490, t - cap_t('जहाँ माना'), dur=0.3)
-    return c
-
-
-def s1(t, D):  # Gorkha; the wish-fulfilling goddess
-    c = new_canvas()
-    p = ease(t / D)
-    hills(c, drift=p)
-    A['h_near'].draw(c, -60, 520)
-    for k, cl in enumerate(A['clouds'][:2]):
-        cl.draw(c, -200 + 600 * k + 30 * t, 1120 + 60 * k)
-    c = hilltop(c, base=1260, scale=lerp(0.75, 0.9, p))
-    pop(A['chip_place'], c, 540, 300, t - 0.3)
-    pop(A['t_title'], c, 540, 470, t - (cap_t('मनकामना देवी') - B[1]), dur=0.35, scale=0.85)
-    pop(A['chip_mean'], c, 540, 630, t - (cap_t('मन की कामना') - B[1]))
-    return c
-
-
-def s2(t, D):  # the queen's secret; the promise
-    c = new_canvas()
-    A['palace'].draw(c, 0, 0)
-    tk = cap_t('यह रहस्य') - B[2]
-    td = cap_t('राजा की मृत्यु') - B[2]
-    g = 0.3 + 0.5 * ease((t - 0.8) / 0.8)
-    if t > td:
-        g = 0.8 + 0.6 * ease((t - td - 1.0) / 1.5)
-    c = uk.add_glow(c, A['g_queen'], g)
-    if t < td + 0.3:
-        A['king'].draw(c, 0, 0)
-        A['crown'].draw_center(c, 300, 1250 - 112 * 2.4 - 48 * 2.4 + 10)
-        pop(A['n_king'], c, 300, 800, t - 0.6)
-    qa = 1.0 if t < td + 1.0 else 1 - ease((t - td - 1.0) / 1.6)
-    A['queen'].draw(c, 0, 0, alpha=qa)
-    pop(A['n_queen'], c, 540, 830, t - 0.9)
-    if t > tk - 0.2:
-        A['thapa'].draw(c, 0, 0)
-        pop(A['n_thapa'], c, 800, 820, t - tk)
-    pop(A['chip_17'], c, 540, 330, t - 0.2)
-    if tk < t < td:
-        pop(A['chip_secret'], c, 540, 470, t - tk - 0.3)
-    if t > td:
-        pop(A['chip_promise'], c, 540, 470, t - (cap_t('पर वचन') - B[2]))
-    return c
-
-
-def s3(t, D):  # the plough hits the stone; the temple is built
-    c = new_canvas()
-    tm = cap_t('और उससे दूध') - B[3]
-    tb = cap_t('लखन थापा ने') - B[3]
-    hills(c)
-    A['fields'].draw(c, -40, 1080)
-    if t < tb:
-        x = lerp(-100, 520, ease_out(t / max(0.5, tm - 0.6)))
-        hit = t > tm - 0.6
-        A['stone'].draw_center(c, 640, 1240)
-        if t > tm:
-            q = ease_out((t - tm) / 0.8)
-            c = uk.add_glow(c, A['g_stone'], 0.6 * q)
-            d = ImageDraw.Draw(c)
-            for k, (col, dx) in enumerate((((250, 248, 240, 255), -30), ((190, 30, 30, 255), 30))):
-                pts = [(640 + dx + 10 * math.sin(u * 8 + t * 6), 1240 + 120 * u * q) for u in np.linspace(0, 1, 12)]
-                d.line(pts, fill=col, width=18, joint='curve')
-                d.ellipse((640 + dx - 60 * q, 1350 * 1 + 120 * q - 80, 640 + dx + 60 * q, 1380 + 120 * q - 80), fill=col)
-            pop(A['chip_milk'], c, 540, 340, t - tm - 0.2, dur=0.3)
-        bob = 0 if hit else 4 * math.sin(t * 8)
-        A['ox'].draw_center(c, x - 10, 1180 + bob)
-        d = ImageDraw.Draw(c)
-        d.line([(x - 170, 1170), (x - 230, 1250)], fill=(107, 68, 40, 255), width=10)
-        walker(c, x - 280, 1280, 0.0 if hit else t * 8, True, 0.5)
-    else:
-        q = ease_out((t - tb) / 1.0)
-        c = uk.add_glow(c, A['g_stone'], 0.4)
-        A['temple'].draw_center(c, 540, 1240 - 350 * 0.8 + 260 * (1 - q), scale=0.8, alpha=q)
-        A['thapa'].draw(c, 120, 60)
-        pop(A['chip_priest'], c, 540, 340, t - (cap_t('पुजारी') - B[3]))
-    return c
-
-
-def s4(t, D):  # the old 3-hour climb
-    c = new_canvas()
+def trail_scene(c, t, n=5, temple=True):
     A['sky_day'].draw(c, 0, 0)
     A['h_mid'].draw(c, -60, -200)
     A['h_near'].draw(c, -60, 200)
     A['trail'].draw(c, 0, 0)
-    A['temple'].draw_center(c, 900, 520 - 350 * 0.45, scale=0.45)
+    if temple:
+        A['temple'].draw_center(c, 900, 520 - 350 * 0.45, scale=0.45)
     pts = trail_pts()
-    for k in range(5):
-        u = (t * 0.045 + k * 0.17) % 1 * 0.9
+    for k in range(n):
+        u = (t * 0.06 + k * 0.17) % 1 * 0.9
         x, y, right = along(pts, u)
-        walker(c, x, y + 6, t * 7 + k, right, 0.34)
-    pop(A['chip_3h'], c, 540, 330, t - 0.4)
-    return c
+        walker(c, x, y + 6, t * 8 + k, right, 0.34)
 
 
-def s5(t, D):  # the 1998 cable car
-    c = new_canvas()
+def cable_scene(c, t, speed=0.09):
     hills(c)
     A['h_near'].draw(c, -60, 520)
     hilltop(c, base=760, scale=0.42, cx=880)
     A['station'].draw_center(c, CAB_A[0] + 30, CAB_A[1] + 40)
     A['station'].draw_center(c, CAB_B[0] - 40, CAB_B[1] + 50, scale=0.7)
-    cable(c, t)
-    td = cap_t('लगभग पौने') - B[5]
-    if t < td:
-        pop(A['y1998'], c, 480, 330, t - 0.2, dur=0.35)
-        pop(A['chip_first'], c, 480, 500, t - (cap_t('नेपाल की पहली') - B[5]))
-    else:
-        pop(A['chip_dist'], c, 480, 330, t - td, dur=0.3)
-    return c
+    cable(c, t, speed)
 
 
-def s6(t, D):  # closing: above the clouds
+def s0(t, D):  # hook: 3-hour climb ... now 10 minutes
     c = new_canvas()
-    hills(c, sky='sky_dusk')
-    c = hilltop(c, base=900, scale=0.62, cx=760, glow=0.45)
-    for k, cl in enumerate(A['clouds']):
-        cl.draw(c, -260 + 400 * k + 35 * t, 1080 + 90 * (k % 2), scale=1.3)
-    u = clamp(0.35 + t * 0.06)
-    x, y = lerp(-60, 700, u), lerp(1500, 780, u)
-    d = ImageDraw.Draw(c)
-    d.line([(-60, 1486), (700, 766)], fill=(60, 60, 60, 255), width=4)
-    A['gondola'][0].draw(c, x - 60, y - 20, scale=1.4)
-    pop(A['t_title'], c, 540, 300, t - 0.1, dur=0.35)
-    pop(A['chip_close'], c, 540, 480, t - (cap_t('जहाँ भक्ति') - B[6]))
+    th = line_t('hook', 1)
+    if t < th - 0.05:
+        trail_scene(c, t * 2.5, n=7, temple=False)
+        A['h1'].draw_center(c, 540, 330, scale=1 + 0.03 * math.sin(t * 6))
+    else:
+        u = t - th
+        cable_scene(c, 3 + u, speed=0.25)
+        pop(A['h2'], c, 520, 330, u, dur=0.3, scale=1 + 0.04 * math.sin(u * 7))
     return c
 
 
-def s7(t, D):  # CTA
+def s1(t, D):  # the temple on the Gorkha hilltop
+    c = new_canvas()
+    p = ease(t / D)
+    hills(c, sky='sky_dawn', drift=p)
+    for k, cl in enumerate(A['clouds']):
+        cl.draw(c, -300 + 380 * k + 60 * t, 980 + 70 * (k % 2))
+    c = hilltop(c, base=1300, scale=lerp(0.8, 0.95, p), glow=0.4 + 0.1 * math.sin(t * 4))
+    bells(c, t)
+    pop(A['t_title'], c, 540, 330, t - 0.1, dur=0.35, scale=0.9)
+    pop(A['chip_place'], c, 540, 500, t - (cap_t('गोरखा की') - B[1]))
+    return c
+
+
+def s2(t, D):  # before: on foot from the valley
+    c = new_canvas()
+    trail_scene(c, t)
+    pop(A['chip_walk'], c, 450, 330, t - 0.2)
+    pop(A['chip_3h'], c, 450, 460, t - (cap_t('पैदल चढ़कर') - B[2]))
+    return c
+
+
+def s3(t, D):  # 1998: Nepal's first cable car
+    c = new_canvas()
+    cable_scene(c, t)
+    pop(A['y1998'], c, 480, 330, t - (cap_t('1998') - B[3]) + 0.4, dur=0.35)
+    pop(A['chip_first'], c, 480, 500, t - (cap_t('नेपाल की पहली') - B[3]))
+    if t > D - 1.2:
+        pop(A['chip_dist'], c, 480, 640, t - D + 1.2)
+    return c
+
+
+def s4(t, D):  # twist: the real story is from the 17th century
+    c = new_canvas()
+    A['palace'].draw(c, 0, 0)
+    k = ease(t / 0.6)
+    c = uk.add_glow(c, A['g_queen'], 0.5 * k)
+    c.alpha_composite(Image.new('RGBA', (W, H), (10, 6, 20, int(200 * (1 - k)))))
+    pop(A['chip_real'], c, 540, 330, t - 0.1)
+    pop(A['y17'], c, 540, 520, t - (cap_t('17वीं सदी') - B[4]), dur=0.35, scale=1 + 0.03 * math.sin(t * 6))
+    return c
+
+
+def s5(t, D):  # the queen's secret, Lakhan Thapa, the promise
+    c = new_canvas()
+    A['palace'].draw(c, 0, 0)
+    tk = cap_t('सिर्फ़ उनके') - B[5]
+    tp = cap_t('रानी सती') - B[5]
+    g = 0.4 + 0.5 * ease(t / 0.8)
+    if t > tp:
+        g = 0.9 + 0.6 * ease((t - tp - 0.8) / 1.2)
+    c = uk.add_glow(c, A['g_queen'], g)
+    qa = 1.0 if t < tp + 0.8 else 1 - ease((t - tp - 0.8) / 1.4)
+    A['queen'].draw(c, 0, 0, alpha=qa)
+    pop(A['n_queen'], c, 540, 830, t - 0.2)
+    pop(A['chip_secret'], c, 540, 330, t - (cap_t('रानी की दिव्य') - B[5]))
+    if t > tk - 0.2:
+        A['thapa'].draw(c, 0, 0)
+        pop(A['n_thapa'], c, 800, 820, t - tk)
+    if t > tp:
+        pop(A['chip_promise'], c, 540, 470, t - tp - 0.3)
+    return c
+
+
+def s6(t, D):  # the plough strikes the stone: milk and blood
+    c = new_canvas()
+    tm = cap_t('और बहने लगा') - B[6]
+    hills(c)
+    A['fields'].draw(c, -40, 1080)
+    x = lerp(-100, 520, ease_out(t / max(0.5, tm - 0.6)))
+    hit = t > tm - 0.6
+    A['stone'].draw_center(c, 640, 1240)
+    if t > tm - 0.2:
+        q = ease_out((t - tm + 0.2) / 0.8)
+        c = uk.add_glow(c, A['g_stone'], 0.6 * q)
+        d = ImageDraw.Draw(c)
+        for col, dx in (((250, 248, 240, 255), -30), ((190, 30, 30, 255), 30)):
+            pts = [(640 + dx + 10 * math.sin(u * 8 + t * 6), 1240 + 120 * u * q) for u in np.linspace(0, 1, 12)]
+            d.line(pts, fill=col, width=18, joint='curve')
+        pop(A['chip_milk'], c, 540, 340, t - tm, dur=0.3)
+    bob = 0 if hit else 4 * math.sin(t * 8)
+    A['ox'].draw_center(c, x - 10, 1180 + bob)
+    d = ImageDraw.Draw(c)
+    d.line([(x - 170, 1170), (x - 230, 1250)], fill=(107, 68, 40, 255), width=10)
+    walker(c, x - 280, 1280, 0.0 if hit else t * 8, True, 0.5)
+    return c
+
+
+def s7(t, D):  # the temple rises; Thapa's descendants are the priests
+    c = new_canvas()
+    hills(c)
+    A['fields'].draw(c, -40, 1080)
+    q = ease_out(t / 0.9)
+    c = uk.add_glow(c, A['g_stone'], 0.45)
+    A['temple'].draw_center(c, 540, 1240 - 350 * 0.8 + 260 * (1 - q), scale=0.8, alpha=q)
+    A['thapa'].draw(c, 120, 60)
+    pop(A['chip_priest'], c, 540, 340, t - (cap_t('और आज भी') - B[7]))
+    return c
+
+
+def s8(t, D):  # CTA: on foot or by cable car?
     c = new_canvas()
     A['cta_bg'].draw(c, 0, 0)
-    pop(A['q1'], c, 540, 440, t - 0.1)
-    pop(A['q2'], c, 540, 570, t - 0.3, dur=0.3)
-    tb = line_t('cta', 1) - B[7]
-    fade = 1 - ease((t - tb + 0.2) / 0.3)
-    if fade > 0:
-        A['temple_cta'].draw_center(c, 540, 980, alpha=fade)
-    pop(A['bubble'], c, 540, 960, t - tb, dur=0.3)
-    pop(A['c_label'], c, 540, 735, t - tb)
-    tj = line_t('cta', 2) - B[7]
-    if t > tj:
-        sc = 1 + 0.04 * math.sin((t - tj) * 6) * math.exp(-(t - tj) * 0.8)
-        pop(A['c_jay'], c, 540, 945, t - tj, dur=0.3, scale=sc)
-    for key, sub, x in (('b_like', 'लाइक', 250), ('b_share', 'शेयर कीजिए', 540), ('b_follow', 'फ़ॉलो', 830)):
-        ts = cap_t(sub) - B[7]
-        if key == 'b_like':
-            ts += 1.4
+    pop(A['q1'], c, 540, 430, t - 0.05)
+    pop(A['q2'], c, 540, 560, t - 0.25, dur=0.3)
+    pop(A['o_walk'], c, 330, 800, t - 0.6, dur=0.25, scale=1 + 0.05 * math.sin(t * 6))
+    pop(A['o_cable'], c, 750, 800, t - 0.8, dur=0.25, scale=1 + 0.05 * math.sin(t * 6 + 1))
+    tb = line_t('cta', 1) - B[8]
+    pop(A['c_label'], c, 540, 960, t - tb)
+    for key, x, dt in (('b_like', 250, 0.0), ('b_share', 540, 0.25), ('b_follow', 830, 0.5)):
+        ts = tb + dt
         pulse = 1 + 0.06 * max(0.0, math.sin((t - ts) * 6)) * math.exp(-max(0.0, t - ts) * 0.6)
-        pop(A[key], c, x, 1200, t - ts, dur=0.25, scale=pulse)
+        pop(A[key], c, x, 1180, t - ts, dur=0.25, scale=pulse)
     return c
 
 
@@ -437,12 +434,28 @@ def cover_frame():
     return c
 
 
-SCENES = [s0, s1, s2, s3, s4, s5, s6, s7]
+SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8]
 assert len(SCENES) == len(B) - 1, (len(SCENES), B)
 
 
+def camera(img, k, u):
+    """Gentle continuous push-in (even scenes) / pull-out (odd scenes) with a small drift."""
+    z = 1.0 + 0.07 * (u if k % 2 == 0 else 1 - u)
+    if k == len(SCENES) - 1:
+        return img
+    w, h = W / z, H / z
+    cx = W / 2 + 25 * math.sin(k * 1.7) * (u - 0.5)
+    cy = H / 2 - 30 * (u - 0.5)
+    cx = min(max(cx, w / 2), W - w / 2)
+    cy = min(max(cy, h / 2), H - h / 2)
+    box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    return img.resize((W, H), Image.BICUBIC, box=box)
+
+
 def scene_frame(k, t):
-    return SCENES[k](max(0.0, t - B[k]), B[k + 1] - B[k])
+    D = B[k + 1] - B[k]
+    lt = max(0.0, t - B[k])
+    return camera(SCENES[k](lt, D), k, clamp(lt / D))
 
 
 def frame(t):

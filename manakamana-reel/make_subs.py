@@ -4,20 +4,16 @@ import json
 import mk_timeline as TL
 
 caps = TL.captions()
-EN = ["A temple in Nepal…", "where, it is believed,", "every wish comes true!",
-      "In Gorkha district of Nepal,", "on top of a hill —", "the temple of Goddess Manakamana.",
-      "Manakamana means —", "the goddess who fulfils the wishes of the heart.",
-      "The story goes, in the 17th century,", "the queen of King Ram Shah of Gorkha had divine powers.",
-      "Only her devotee Lakhan Thapa knew this secret.", "After the king died,", "the queen became sati —",
-      "but promised that she would return.",
-      "Some time later,", "a farmer's plough struck a stone…", "and milk and blood began to flow from it!",
-      "Lakhan Thapa built a temple right there —", "and even today the priests here", "are his descendants.",
-      "In the past, to reach here,", "devotees from the valley below", "made a steep climb of about 3 hours.",
-      "Then, in 1998,", "Nepal's first commercial cable car started here.",
-      "A journey of about 2.8 kilometres —", "now in only about 10 minutes!",
-      "Manakamana — where devotion", "passes above the clouds.",
-      "Have you been to Manakamana?", "Write in the comments —", "Jai Maa Manakamana!",
-      "If you liked the video, hit like,", "share it,", "and do follow!"]
+EN = ["A steep 3-hour climb…", "now in just 10 minutes!",
+      "This is Nepal's Manakamana temple —", "on a hilltop in Gorkha.",
+      "In the past, devotees from the valley below", "climbed up on foot.",
+      "Then in 1998 came —", "Nepal's first cable car.",
+      "But the real story of this temple…", "goes back to the 17th century.",
+      "The story goes,", "the secret of the queen's divine powers,", "was known only to her devotee Lakhan Thapa.",
+      "The queen became sati, but made a promise —", "I will return.",
+      "Then a farmer's plough struck a stone…", "and milk and blood began to flow!",
+      "This temple was built right there —", "and even today the priests", "are Thapa's descendants.",
+      "Would you go on foot or by cable car?", "Comment,", "and do follow!"]
 assert len(EN) == len(caps), (len(EN), len(caps), [c[2] for c in caps])
 
 

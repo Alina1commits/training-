@@ -1,28 +1,30 @@
-# Upload kit: Manakamana reel (episode 6)
+# Upload kit: Manakamana reel (episode 6, remake)
 
 Files:
-- `../Manakamana_Reel_Hindi.mp4`: the reel (71.9 s, 9:16, male Hindi voice, Hindi captions burned in)
-- `cover_1080x1920.png`: the cover / thumbnail
-- `Manakamana_Reel.hi.srt`, `Manakamana_Reel.en.srt`: subtitles in Hindi and English
+- `../Manakamana_Reel_Hindi.mp4`: the reel (about 40 s, 9:16, female Hindi voice Kokoro hf_beta (free for commercial use), Hindi captions burned in, channel watermark). The first 0.5 s is your thumbnail.
+- `thumbnail_1080x1920.png`: your thumbnail; `cover_1080x1920.png`: paper-cut cover
+- `Manakamana_Reel.hi.srt`, `Manakamana_Reel.en.srt`: subtitles (already shifted for the thumbnail frame)
 
 ## YouTube title
 ```
 3 घंटे की चढ़ाई अब 10 मिनट में! 🚡 Manakamana Temple Nepal #shorts
 ```
-Other options: `हर मनोकामना पूरी करने वाली देवी 🙏 Manakamana Cable Car Nepal #shorts` / `पत्थर से बहा दूध और खून! Manakamana Mandir Gorkha #shorts`
 
 ## YouTube description
 ```
-नेपाल का एक मंदिर, जहाँ माना जाता है — हर मनोकामना पूरी होती है! 🙏 गोरखा ज़िले में पहाड़ की चोटी पर, मनकामना देवी का मंदिर।
-कथा है, 17वीं सदी में राजा राम शाह की रानी के पास दिव्य शक्तियाँ थीं, और उनके भक्त लखन थापा ने यहाँ मंदिर बनवाया — आज भी पुजारी उन्हीं के वंशज हैं।
-पहले भक्त घाटी से लगभग 3 घंटे की खड़ी चढ़ाई करते थे। 1998 में यहाँ नेपाल की पहली व्यावसायिक केबल कार शुरू हुई — लगभग 2.8 किमी का सफ़र, सिर्फ़ लगभग 10 मिनट में! 🚡
+3 घंटे की खड़ी चढ़ाई… अब सिर्फ़ 10 मिनट में! 🚡 नेपाल के गोरखा की पहाड़ी पर मनकामना मंदिर — जहाँ 1998 में नेपाल की पहली केबल कार शुरू हुई।
+पर असली कहानी 17वीं सदी की है: कथा है कि रानी की दिव्य शक्तियों का रहस्य सिर्फ़ भक्त लखन थापा जानते थे। एक किसान का हल पत्थर से टकराया, और उससे दूध और खून बहने लगा — वहीं बना यह मंदिर, और आज भी पुजारी थापा के वंशज हैं।
 
-Manakamana Temple, Gorkha (Nepal): the wish-fulfilling goddess, the old 3-hour trek and Nepal's first commercial cable car (1998). A paper-cut animated story.
+Manakamana Temple, Gorkha (Nepal): from a 3-hour climb to Nepal's first cable car (1998), and the legend of the queen and Lakhan Thapa. A paper-cut animated story.
 
-👇 कमेंट में लिखिए "जय माँ मनकामना" — और बताइए अगला मंदिर कौन-सा देखें!
-👍 लाइक कीजिए, शेयर कीजिए, और ऐसे ही पवित्र धामों के लिए फ़ॉलो / सब्सक्राइब ज़रूर कीजिए।
+👇 कमेंट में बताइए — आप पैदल जाएँगे या केबल कार से?
+👍 लाइक, शेयर और फ़ॉलो ज़रूर कीजिए।
 
-Voice: Piper TTS (pratham), dataset AI4Bharat, CC BY-NC-SA 4.0
+Voice: Kokoro TTS (hf_beta), Apache 2.0
+
+© Dharma Darpan Kathayein | धर्म दर्पण कथाएँ
+यह वीडियो हमारी मूल रचना है। बिना अनुमति इसे डाउनलोड करके दोबारा अपलोड करना या किसी भी रूप में इस्तेमाल करना मना है — ऐसा करने पर कॉपीराइट रिपोर्ट की जाएगी।
+This video is our original work. Re-uploading or reusing it without permission is not allowed and will be reported for copyright.
 
 #Manakamana #ManakamanaTemple #मनकामना #Nepal #CableCar #Gorkha #NepalTemple #Bhagwati #HinduTemple #Shorts
 ```
@@ -34,30 +36,30 @@ Voice: Piper TTS (pratham), dataset AI4Bharat, CC BY-NC-SA 4.0
 
 ## Tags
 ```
-manakamana, manakamana temple, manakamana mandir, manakamana cable car, manakamana nepal, manakamana devi, manakamana trek, gorkha temple, nepal temple, nepal cable car, kurintar, cheres, wish fulfilling goddess, lakhan thapa, ram shah, मनकामना, मनकामना मंदिर, paper cut animation, hindi story
+manakamana, manakamana temple, manakamana mandir, manakamana cable car, manakamana nepal, manakamana devi, manakamana trek, gorkha temple, nepal temple, nepal cable car, kurintar, cheres, wish fulfilling goddess, lakhan thapa, मनकामना, मनकामना मंदिर, paper cut animation, hindi story
 ```
 
 ## Pinned comment
 ```
-आप मनकामना पैदल गए या केबल कार से? 🚡 "जय माँ मनकामना" लिखिए! 🙏
-अगला मंदिर: ओडिशा का 64 योगिनी मंदिर, हीरापुर — फ़ॉलो कर लीजिए 👇
+आप पैदल जाएँगे या केबल कार से? 🚶🚡 कमेंट में बताइए! 🙏 जय माँ मनकामना
+अगला वीडियो: बिना छत वाला 64 योगिनी मंदिर, हीरापुर — फ़ॉलो कर लीजिए 🔔
 ```
 
 ## Instagram caption
 ```
-3 घंटे की खड़ी चढ़ाई… अब सिर्फ़ 10 मिनट! 🚡 ये है नेपाल का मनकामना मंदिर 🙏
-हर मनोकामना पूरी करने वाली देवी | पत्थर से बहा दूध और खून | 1998 की केबल कार
-कमेंट में लिखिए "जय माँ मनकामना" 👇 लाइक, शेयर और फ़ॉलो ज़रूर करें!
-Voice: Piper TTS (pratham), AI4Bharat, CC BY-NC-SA 4.0
+3 घंटे की खड़ी चढ़ाई… अब सिर्फ़ 10 मिनट! 🚡 नेपाल का मनकामना मंदिर 🙏
+1998 की केबल कार | रानी और लखन थापा की कथा | पत्थर से बहा दूध और खून
+आप पैदल जाएँगे या केबल कार से? 👇 कमेंट कीजिए और फ़ॉलो ज़रूर करें!
+Voice: Kokoro TTS, Apache 2.0
+© Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 
 #manakamana #nepal #cablecar #gorkha #hindutemple #nepaltemple #reels #animation #papercut
 ```
 
 ## Checklist when publishing
-- Audience: "No, it's not made for kids". Comments on.
-- Upload both `.srt` files (Subtitles → Hindi, English). Video language: Hindi. Category: Travel & Events.
-- Keep the voice credit line in the description (the licence asks for it).
-- Related video: pick Muktinath (the other Nepal episode).
+- Pick the first frame (your photo) as the thumbnail. Instagram: Edit cover → first frame.
+- Audience: "No, it's not made for kids". Category: Travel & Events. Upload both .srt files.
+- Related video: Hirapur once it is live.
 
 ## Facts used (sources)
 - Cable car opened 24 November 1998, Nepal's first commercial (passenger) cable car, built by Doppelmayr, about 2.8 km from Cheres/Kurintar (258 m) to Manakamana (1,302 m), about 10 minutes: [Wikipedia: Manakamana Cable Car](https://en.wikipedia.org/wiki/Manakamana_Cable_Car)
