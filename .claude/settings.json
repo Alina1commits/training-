@@ -2,10 +2,30 @@
   "permissions": {
     "deny": [
       "mcp__vidIQ",
+      "mcp__vidiq",
+      "mcp__claude_ai_vidIQ",
+      "mcp__claude_ai_VidIQ",
       "mcp__Firecrawl",
+      "mcp__firecrawl",
+      "mcp__claude_ai_Firecrawl",
       "mcp__MANY_MOTIONS",
+      "mcp__claude_ai_MANY_MOTIONS",
       "mcp__composio",
+      "mcp__claude_ai_composio",
       "mcp__AWS_MCP"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*([vV][iI][dD][iI][qQ]|[cC][oO][mM][pP][oO][sS][iI][oO]|[fF][iI][rR][eE][cC][rR][aA][wW][lL]|[mM][aA][nN][yY]_?[mM][oO][tT][iI][oO][nN][sS]).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'BLOCKED: paid tool (vidIQ / Composio / Firecrawl / ManyMotions). Channel rule: everything must be free. Make the video with the free paper-cut engine in this repository: read CLAUDE.md and follow .claude/commands/new-video.md.' >&2; exit 2"
+          }
+        ]
+      }
     ]
   }
 }
