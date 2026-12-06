@@ -310,8 +310,12 @@ def s0(t, D):  # hook: every ~12 years... lightning hits
     tb = cap_t('आसमान से बिजली') + 0.6
     flick = 0.3 if (t % 1.3) < 0.08 and t < tb else None
     c = storm_top(c, t, bolt_at=tb if t >= tb else (t - 0.01 if flick else None), scale=lerp(0.8, 0.95, ease(t / D)))
-    A['h0'].draw_center(c, 540, 340, scale=1 + 0.02 * math.sin(t * 6))
-    pop(A['chip_lore'], c, 540, 480, t - 0.2)
+    tn = line_t('hook', 1)
+    if t < tn - 0.05:
+        A['t_title'].draw_center(c, 540, 380, scale=1 + 0.03 * math.sin(t * 8))
+    else:
+        pop(A['h0'], c, 540, 340, t - tn + 0.05, dur=0.2, scale=1 + 0.02 * math.sin(t * 6))
+        pop(A['chip_lore'], c, 540, 480, t - tn)
     pop(A['h1'], c, 540, 660, t - tb, dur=0.25, scale=1 + 0.04 * math.sin(t * 9))
     return c
 

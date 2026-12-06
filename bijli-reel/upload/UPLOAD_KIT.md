@@ -1,7 +1,7 @@
 # Upload kit: Bijli Mahadev reel (episode 5, remake)
 
 Files:
-- `../BijliMahadev_Reel_Hindi.mp4`: the reel (39.5 s, 9:16, female Hindi voice (Kokoro hf_beta, free for commercial use), Hindi captions burned in, channel watermark). The first 0.5 s is the title card, so you can pick it as the thumbnail.
+- `../BijliMahadev_Reel_Hindi.mp4`: the reel (40.8 s, 9:16, female Hindi voice (Kokoro hf_beta, free for commercial use), Hindi captions burned in, channel watermark). The first 0.5 s is the title card, so you can pick it as the thumbnail.
 - `cover_1080x1920.png` (= `thumbnail_1080x1920.png`): the paper-cut title card / Instagram cover
 - `BijliMahadev_Reel.hi.srt`, `BijliMahadev_Reel.en.srt`: subtitles in Hindi and English (already shifted for the 0.5 s first frame)
 

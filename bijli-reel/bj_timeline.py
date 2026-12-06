@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.load(open(os.path.join(HERE, 'audio/lines.json'), encoding='utf-8'))
 
 # (part, index, gap before this line)
-ORDER = [('hook', 0, 0.1), ('hook', 1, 0.15),
+ORDER = [('hook', 0, 0.05), ('hook', 1, 0.2), ('hook', 2, 0.15),
          ('main', 0, 0.2), ('main', 1, 0.25), ('main', 2, 0.2), ('main', 3, 0.4), ('main', 4, 0.3),
          ('main', 5, 0.25), ('main', 6, 0.3), ('main', 7, 0.35),
          ('cta', 0, 0.45), ('cta', 1, 0.15)]

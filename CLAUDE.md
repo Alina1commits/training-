@@ -39,14 +39,15 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 | 6R | Manakamana (remake, female hf_beta) | contrast fact ("3 घंटे की चढ़ाई… अब 10 मिनट!") | modern fact → twist ("असली कहानी… 17वीं सदी") → legend → temple | pentatonic pluck tune, madal, wind, cable-car hum, gong | "आप पैदल जाएँगे या केबल कार से?" | 40 s |
 | 7 | Chausath Yogini, Hirapur | shocking fact ("छत ही नहीं!") | place → history → architecture → legend → rediscovery | tanpura, dhol, crickets | "क्या आप हीरापुर गए हैं?" | 71 s |
 | 7R | Chausath Yogini, Hirapur (remake, male hm_omega) | question ("क्या आपने कभी ऐसा मंदिर देखा है… जिसकी कोई छत ही नहीं?") | legend first (Raktabija → Durga → 64 yoginis) → place → history → architecture → size | shankh (conch), dhol builds, ghanta bells, crickets, bell hum | "64 में से आप किस योगिनी का नाम जानते हैं?" | 48 s |
-| 5R | Bijli Mahadev (remake, female hf_beta) | mystery ("मान्यता है, यहाँ लगभग हर 12 साल… बिजली") | event → ritual (butter) → "पर ऐसा क्यों?" → legend → place last | thunder, rain, damru rolls, storm sub-drone (no tanpura) | "आप इसे आस्था मानते हैं, या विज्ञान?" | 40 s |
+| 5R | Bijli Mahadev (remake, female hf_beta) | name first ("बिजली महादेव!") + mystery ("मान्यता है, यहाँ लगभग हर 12 साल… बिजली") | event → ritual (butter) → "पर ऐसा क्यों?" → legend → place last | thunder, rain, damru rolls, storm sub-drone (no tanpura) | "आप इसे आस्था मानते हैं, या विज्ञान?" | 41 s |
 
 ## Format of each reel
 - 1080×1920, paper-cut stop-motion look (15 fps drawings on a 30 fps master), torn-paper wipes between scenes.
 - **Hindi voice + Hindi captions burned into the video**, timed to the pauses in the speech, cream paper strip, centre y≈1390.
 - Hook in the first 3 s, with big text on screen from frame 0.
+- **The voice says the temple's name first** (the user's rule): the first spoken line is the name, e.g. "बिजली महादेव!", shown big on screen, then the hook.
 - Ending (keep it to ~4 s, see Variety): a temple-specific question, then a comment prompt ("कमेंट में लिखिए — जय …"), then like, share and **follow** (episode 3 said "वीडियो अच्छा लगा तो लाइक कीजिए, शेयर कीजिए, और फ़ॉलो ज़रूर कीजिए!"), with like / share / follow buttons popping in on screen (from episode 3 on; Unakoti doesn't have it).
-- **Thumbnail first frame:** the user supplies a thumbnail image per temple. Wait for it before building a reel. Put it at the start of the reel, held 0.5 s, with `thumbnails/first_frame.py REEL_DIR IMAGE <Name>_Reel_Hindi.mp4`. That script also shifts the .srt files by 0.5 s and does the two-pass loudnorm; run `make_subs.py` first. Keep the image as `upload/thumbnail_source.*`.
+- **Thumbnail first frame:** the user supplies a thumbnail image per temple. Wait for it before building a reel. For the remaining remakes (Tanot, Unakoti, Lepakshi, Stambheshwar) the user has NO thumbnail: make a paper-cut title card (`<x>.py cover upload/cover_1080x1920.png`, copy to `upload/thumbnail_source.png`) and use it as the first frame. Put it at the start of the reel, held 0.5 s, with `thumbnails/first_frame.py REEL_DIR IMAGE <Name>_Reel_Hindi.mp4`. That script also shifts the .srt files by 0.5 s and does the two-pass loudnorm; run `make_subs.py` first. Keep the image as `upload/thumbnail_source.*`.
 - **Watermark + copyright:** as the very last step, burn the channel watermark into the delivered mp4 with `thumbnails/watermark.py OUT.mp4 OUT.mp4` (top-left, semi-transparent; audio copied, so loudness is unchanged). Put the © notice (Hindi + English, see `hirapur-reel/upload/UPLOAD_KIT.md`) after the voice credit in the description, and a short © line in the Instagram caption.
 - Present legends as legends ("मान्यता है…", "माना जाता है…"). Check dates and sizes against sources and list them in the upload kit.
 - Deliverables in the episode folder: `<Name>_Reel_Hindi.mp4`, and in `upload/`: cover_1080x1920.png, hi + en .srt, and UPLOAD_KIT.md (titles mixing Hindi with English keywords, description, hashtags, tags, pinned comment, Instagram caption).
@@ -62,7 +63,7 @@ Done: Manakamana, Hirapur, Bijli (no user thumbnail: paper-cut title card used a
 2. Unakoti (Tripura): Priyamvada at normal speed, older longer pauses
 3. Lepakshi (Andhra Pradesh): male, Pratham 0.88, 56.6 s. Loudness: use two-pass loudnorm (one pass left true peak at -1.34)
 4. Tanot Mata (Jaisalmer): male, Pratham 0.88, 68.5 s
-5. Bijli Mahadev (Kullu): female, Priyamvada 0.85, 72.4 s; **remade** with Kokoro hf_beta, 39.5 s, mystery hook, title-card first frame
+5. Bijli Mahadev (Kullu): female, Priyamvada 0.85, 72.4 s; **remade** with Kokoro hf_beta, 40.8 s, mystery hook, title-card first frame
 6. Manakamana (Gorkha, Nepal): first made with Pratham (72.4 s); **remade** with Kokoro hf_beta, 39.7 s, new structure + camera moves (`camera()` in manakamana.py: slow push/pull on every scene)
 7. Chausath Yogini, Hirapur (Odisha): male, re-voiced with Kokoro hm_omega (commercial-use), 71.2 s, thumbnail first frame + watermark; **remade** 48.1 s, legend-first, question hook, conch/dhol/bells, camera moves
 

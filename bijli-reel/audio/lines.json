@@ -2,11 +2,16 @@
  "hook": [
   {
    "file": "audio/hook_00.wav",
+   "text": "बिजली महादेव!",
+   "dur": 1.074
+  },
+  {
+   "file": "audio/hook_01.wav",
    "text": "मान्यता है, यहाँ लगभग हर बारह साल…",
    "dur": 2.354
   },
   {
-   "file": "audio/hook_01.wav",
+   "file": "audio/hook_02.wav",
    "text": "आसमान से बिजली, सीधे शिवलिंग पर गिरती है!",
    "dur": 2.717
   }

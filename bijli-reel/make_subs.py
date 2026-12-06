@@ -4,7 +4,7 @@ import json
 import bj_timeline as TL
 
 caps = TL.captions()
-EN = ["It is believed,", "here, about every 12 years…", "lightning from the sky,", "strikes right on the Shivling!",
+EN = ["Bijli Mahadev!", "It is believed,", "here, about every 12 years…", "lightning from the sky,", "strikes right on the Shivling!",
       "And the Shivling,", "breaks into pieces.", "Then the priest,", "joins the pieces with butter and sattu…",
       "and the Shivling,", "becomes whole again!", "But why does this happen?",
       "The legend says,", "the demon Kulant, as a giant python,", "wanted to drown the whole valley.",
