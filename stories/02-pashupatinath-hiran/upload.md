@@ -41,7 +41,18 @@ Suggested picture: a golden paper-cut deer leaping across a river at night, the 
 Once, Lord Shiva left Kailash and came to the Shleshmantaka forest on the Bagmati river in Nepal, where he took the form of a deer and Parvati became a doe. When Brahma, Vishnu and Indra came to take him back, the deer's horn broke, and Shiva became known as Pashupati, the lord of all beings. The story of Pashupatinath from the Nepala Mahatmya, with the folk tale of the cow and the cowherd.
 
 📌 अध्याय (Chapters)
-CHAPTERS
+0:00 परिचय
+0:25 कैलाश से विदा
+0:39 श्लेष्मांतक वन
+0:56 महादेव का हिरण रूप
+1:17 देवताओं की चिंता
+1:31 देवताओं की खोज
+1:49 टूटा सींग
+2:08 पशुपतिनाथ नाम का रहस्य
+2:26 सींग के टुकड़े
+2:41 कामधेनु और ग्वाला
+3:12 आज का पशुपतिनाथ
+3:30 कथा का संदेश
 
 ℹ️ यह कथा नेपाल महात्म्य (स्कंद पुराण का भाग माना जाता है) और लोक मान्यताओं पर आधारित है। अलग-अलग ग्रंथों और परंपराओं में विवरण अलग मिलते हैं, जैसे सींग के चार या तीन टुकड़े। मृगस्थली, गोकर्णेश्वर और कामधेनु वाले प्रसंग लोक मान्यता हैं।
 
