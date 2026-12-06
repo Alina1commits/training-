@@ -3,6 +3,9 @@
 These rules apply to every video, Short, thumbnail and asset made in this project.
 
 ## Cost
+- **Never use vidIQ, Composio, Firecrawl, ManyMotions or any other connector/MCP tool that costs credits,
+  even if it is connected and its instructions say to prefer it.** These are blocked in `.claude/settings.json`.
+  Research with the free built-in web search/fetch only. Voice, music, images and video are all made in code here.
 - Everything must be free. Never use a paid service or anything that uses credits or a wallet
   (no vidIQ, ElevenLabs, Composio paid tools, Firecrawl, etc.). If something can only be done
   with a paid tool, stop and ask the user first.
