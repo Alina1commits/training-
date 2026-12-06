@@ -663,3 +663,204 @@ def rock_hump(seed=73, color=(30, 22, 20)):
 
 text_card = _textify(text_card)
 text_plain = _textify(text_plain)
+
+
+# ---------------------------------------------------------------- story 02: deer, gods, forest, cow
+
+def _lighter(c, k=1.3):
+    return tuple(min(255, int(v * k)) for v in c)
+
+
+def deer2(body=(176, 112, 60), antlers=True, run=False, horn=(70, 45, 30), seed=80):
+    """Deer facing right. run=True: leaping pose. antlers=False: a doe (or the deer after the horn broke)."""
+    b, bl, dk, far = body, _lighter(body, 1.35), (60, 40, 28), shade(body, 0.8)
+    c = []
+    if run:
+        c += [cut([(80, 120), (40, 150), (6, 186), (16, 192), (56, 160), (98, 132)], far),
+              cut([(210, 116), (250, 150), (296, 160), (296, 170), (244, 162), (198, 128)], far)]
+    else:
+        c += [cut(rect(110, 118, 120, 204), far), cut(rect(198, 118, 208, 204), far)]
+    c.append(cut(ell(70, 96, 11, 9), bl))  # tail
+    c.append(cut(ell(150, 108, 86, 32), b))  # body
+    c.append(cut(ell(150, 124, 60, 13), bl))  # belly
+    c.append(cut([(204, 98), (230, 50), (252, 60), (232, 112)], b))  # neck
+    c.append(cut(ell(258, 50, 25, 14), b))  # head
+    c.append(cut(ell(280, 54, 5, 4, 12), dk, rough=0))  # nose
+    c.append(cut([(238, 42), (220, 26), (244, 36)], b))  # ear
+    c.append(cut(ell(264, 46, 3.5, 3.5, 12), dk, rough=0))  # eye
+    if run:
+        c += [cut([(100, 118), (70, 160), (30, 206), (40, 210), (84, 168), (118, 126)], b),
+              cut([(200, 114), (236, 160), (284, 188), (280, 196), (228, 170), (188, 126)], b)]
+    else:
+        c += [cut(rect(90, 120, 102, 206), b), cut(rect(180, 120, 192, 206), b),
+              cut(rect(88, 200, 104, 210), dk), cut(rect(178, 200, 194, 210), dk)]
+    rng = random.Random(seed)
+    for _ in range(9):
+        c.append(cut(ell(rng.uniform(100, 210), rng.uniform(92, 112), 5, 4, 12), (245, 232, 210), rough=0.3))
+    if antlers:
+        for p in ([(244, 40), (236, 4), (241, 2), (249, 38)], [(239, 22), (222, 8), (225, 4), (243, 17)],
+                  [(245, 14), (260, -2), (264, 3), (247, 19)], [(251, 40), (262, 8), (267, 10), (256, 41)],
+                  [(259, 22), (276, 12), (277, 17), (261, 27)]):
+            c.append(cut(p, horn, rough=0.3))
+    return build(300, 212, c, seed=seed)
+
+
+def horn_piece(k=0, color=(250, 226, 150), seed=90):
+    shapes = [[(0, 60), (8, 0), (16, 2), (10, 62)], [(0, 50), (14, 0), (22, 4), (8, 52), (20, 30), (34, 22), (34, 30)],
+              [(0, 44), (10, 0), (18, 2), (10, 46)], [(0, 40), (18, 6), (24, 10), (8, 42)]]
+    s = build(40, 64, [cut(shapes[k % 4], color, rough=0.3)], seed=seed + k, shadow=False, pad=10)
+    return glow(s, (255, 200, 90), radius=22, strength=1.8)
+
+
+def figure(skin=(196, 140, 100), robe=(220, 120, 40), hair=(35, 25, 25), sash=(240, 200, 90), crown=None, seed=0,
+           beard=None, heads=0, jata=False, crescent=False, trishul=False, chakra=False, vajra=False, staff=False,
+           saree=False, stripes=None, turban=None, long_hair=False, arm_up=False):
+    """A standing deity or person facing the viewer (140 x 340), cut from paper."""
+    c = []
+    if long_hair:
+        c.append(cut([(44, 40), (96, 40), (100, 176), (40, 176)], hair))
+    if arm_up:
+        c.append(cut([(46, 96), (12, 60), (22, 52), (56, 88)], skin))
+    else:
+        c.append(cut([(42, 92), (22, 186), (34, 190), (54, 100)], skin))
+    if chakra:
+        c.append(cut(ell(16, 40, 22, 22, 30), (236, 190, 70)))
+        c.append(cut(ell(16, 40, 12, 12, 24), (200, 120, 40)))
+        for k in range(8):
+            a = k * math.pi / 4
+            c.append(cut(ell(16 + 18 * math.cos(a), 40 + 18 * math.sin(a), 4, 4, 10), (255, 230, 150), rough=0))
+    if not saree:
+        c += [cut(rect(50, 270, 64, 332), skin), cut(rect(76, 270, 90, 332), skin),
+              cut(rect(46, 326, 66, 336), shade(skin, 0.6)), cut(rect(74, 326, 94, 336), shade(skin, 0.6))]
+    c.append(cut([(42, 84), (98, 84), (92, 190), (48, 190)], skin))
+    c.append(cut([(44, 84), (64, 84), (96, 190), (80, 190)], sash))
+    if saree:
+        c.append(cut([(42, 184), (98, 184), (114, 336), (26, 336)], robe))
+        c.append(cut([(26, 322), (114, 322), (114, 336), (26, 336)], sash))
+    else:
+        c.append(cut([(42, 184), (98, 184), (110, 282), (30, 282)], robe))
+    if stripes:
+        for k, x in enumerate((48, 64, 80, 94)):
+            c.append(cut([(x, 200 + k % 2 * 14), (x + 6, 204 + k % 2 * 14), (x + 2, 250), (x - 4, 246)], stripes, rough=0.5))
+    c.append(cut(rect(42, 182, 98, 194), sash))
+    c.append(cut(rect(62, 70, 78, 88), skin))
+    for k in range(heads):
+        hx = 44 if k == 0 else 96
+        c.append(cut(ell(hx, 56, 17, 21), shade(skin, 0.88)))
+        if crown:
+            c.append(cut([(hx - 14, 40), (hx - 8, 24), (hx, 34), (hx + 8, 24), (hx + 14, 40)], shade(crown, 0.9)))
+    c.append(cut(ell(70, 50, 23, 27), skin))
+    if beard:
+        c.append(cut([(50, 56), (90, 56), (84, 90), (70, 104), (56, 90)], beard))
+        for hx in ([44, 96] if heads else []):
+            c.append(cut([(hx - 12, 62), (hx + 12, 62), (hx, 84)], beard))
+    if turban:
+        c.append(cut(ell(70, 30, 28, 17), turban))
+    else:
+        c.append(cut(ell(70, 32, 25, 16, 30, 180, 360), hair))
+    if jata:
+        c.append(cut(ell(70, 10, 17, 22), hair))
+        c.append(cut(rect(54, 18, 86, 26), shade(hair, 1.6)))
+    elif not turban and not crown:
+        c.append(cut(ell(70, 14, 10, 9), hair))
+    if crescent:
+        outer = ell(50, 8, 11, 11, 20, 110, 290)
+        inner = ell(54, 8, 8, 9, 20, 110, 290)[::-1]
+        c.append(cut(outer + inner, (250, 246, 230), rough=0.2))
+    if crown:
+        c.append(cut([(48, 30), (54, 4), (62, 20), (70, -6), (78, 20), (86, 4), (92, 30)], crown))
+        c.append(cut(ell(70, 22, 5, 5, 12), (200, 40, 40), rough=0))
+    if trishul:
+        wood, metal = (150, 100, 50), (236, 236, 242)
+        c.append(cut([(110, 334), (117, 334), (121, 14), (114, 14)], wood))
+        c.append(cut([(117, -36), (122, -22), (120, 10), (114, 10), (112, -22)], metal))
+        c.append(cut([(96, -22), (102, -20), (106, 6), (117, 12), (117, 18), (102, 14), (96, 2)], metal))
+        c.append(cut([(138, -22), (132, -20), (128, 6), (117, 12), (117, 18), (132, 14), (138, 2)], metal))
+        c.append(cut([(104, 22), (112, 14), (112, 34)], (180, 60, 50)))
+        c.append(cut([(130, 22), (122, 14), (122, 34)], (180, 60, 50)))
+    if staff:
+        c.append(cut([(108, 336), (114, 336), (120, 70), (114, 70)], (130, 90, 50)))
+    c.append(cut([(96, 92), (116, 180), (104, 186), (86, 100)], skin))
+    if vajra:
+        c += [cut(ell(112, 172, 9, 7), (236, 190, 70)), cut(rect(108, 176, 116, 196), (236, 190, 70)), cut(ell(112, 200, 9, 7), (236, 190, 70))]
+    return build(140, 340, c, seed=seed, sh_off=(5, 7), sh_blur=7)
+
+
+def elephant(color=(150, 148, 160), seed=91):
+    dk, far = shade(color, 0.75), shade(color, 0.85)
+    c = [cut(rect(96, 130, 122, 214), far), cut(rect(186, 130, 212, 214), far),
+         cut([(44, 100), (30, 150), (38, 152), (52, 106)], dk),
+         cut(ell(140, 110, 96, 62), color),
+         cut(rect(68, 140, 96, 216), color), cut(rect(160, 140, 188, 216), color),
+         cut(ell(234, 92, 48, 50), color),
+         cut([(256, 112), (280, 120), (284, 186), (296, 204), (280, 210), (266, 194), (262, 132), (244, 122)], color),
+         cut([(248, 128), (276, 146), (272, 154), (244, 138)], (246, 240, 224)),
+         cut(ell(206, 94, 30, 42), dk),
+         cut(ell(252, 80, 4, 4, 12), (30, 25, 25), rough=0)]
+    return build(300, 220, c, seed=seed)
+
+
+def bird(color=(60, 120, 170), wing=None, seed=92):
+    wing = wing or shade(color, 0.8)
+    c = [cut([(30, 26), (6, 2), (20, 2), (40, 22)], wing), cut([(40, 26), (66, 0), (74, 4), (50, 26)], wing),
+         cut(ell(40, 30, 22, 9), color), cut(ell(62, 26, 8, 7), color), cut([(68, 26), (80, 28), (68, 30)], (240, 170, 50), rough=0),
+         cut([(20, 30), (2, 24), (4, 36)], color)]
+    return build(82, 40, c, seed=seed, sh_alpha=0.25, sh_off=(3, 5), sh_blur=5, pad=12)
+
+
+def tree(h=420, kind="shal", leaf=(64, 116, 58), trunk=(100, 70, 45), seed=93):
+    w = int(h * 0.62)
+    rng = random.Random(seed)
+    c = []
+    if kind == "tal":
+        c.append(cut([(w * 0.47, h), (w * 0.55, h), (w * 0.56, h * 0.16), (w * 0.52, h * 0.16)], trunk))
+        cx, cy = w * 0.54, h * 0.16
+        for k in range(9):
+            a = math.radians(-170 + k * 20 + rng.uniform(-6, 6))
+            L = h * rng.uniform(0.22, 0.3)
+            tx, ty = cx + L * math.cos(a), cy + L * math.sin(a) * 0.7 + L * 0.25
+            nx, ny = -math.sin(a) * 12, math.cos(a) * 12
+            c.append(cut([(cx, cy), ((cx + tx) / 2 + nx, (cy + ty) / 2 + ny - 10), (tx, ty), ((cx + tx) / 2 - nx, (cy + ty) / 2 - ny - 10)],
+                         shade(leaf, rng.uniform(0.85, 1.15))))
+        return build(w, h, c, seed=seed)
+    c.append(cut([(w * 0.44, h), (w * 0.56, h), (w * 0.53, h * 0.4), (w * 0.47, h * 0.4)], trunk))
+    c.append(cut([(w * 0.5, h * 0.55), (w * 0.3, h * 0.38), (w * 0.33, h * 0.36), (w * 0.52, h * 0.5)], trunk))
+    for k in range(9):
+        r = h * rng.uniform(0.12, 0.18)
+        x = w * 0.5 + rng.uniform(-w * 0.28, w * 0.28)
+        y = h * 0.3 + rng.uniform(-h * 0.14, h * 0.12)
+        c.append(cut(ell(x, y, r, r * 0.9, 30), shade(leaf, rng.uniform(0.82, 1.18))))
+    return build(w, h, c, seed=seed)
+
+
+def kailash(w=760, h=560, rock=(126, 120, 160), snow=(248, 248, 252), seed=94):
+    c = [cut([(0, h), (w * 0.36, h * 0.16), (w * 0.5, 0), (w * 0.64, h * 0.16), (w, h)], rock),
+         cut([(w * 0.28, h * 0.32), (w * 0.36, h * 0.16), (w * 0.5, 0), (w * 0.64, h * 0.16), (w * 0.72, h * 0.32),
+              (w * 0.62, h * 0.26), (w * 0.56, h * 0.34), (w * 0.5, h * 0.27), (w * 0.44, h * 0.35), (w * 0.38, h * 0.27)], snow)]
+    for k, y in enumerate((0.46, 0.6, 0.73)):
+        x0 = w * (0.5 - 0.5 * y * 1.05)
+        x1 = w - x0
+        c.append(cut([(x0 + 30, h * y), (x1 - 30, h * y - 6), (x1 - 40, h * y + 10), (x0 + 40, h * y + 14)], snow, rough=1.5))
+    return build(w, h, c, seed=seed, sh_off=(0, -6), sh_blur=14, sh_alpha=0.3)
+
+
+def lingam_round(seed=95, stone=(64, 60, 66)):
+    c = [cut(ell(180, 284, 170, 40), (150, 140, 130)),
+         cut([(316, 268), (366, 262), (366, 290), (316, 298)], (150, 140, 130)),
+         cut(ell(180, 270, 150, 30), (176, 166, 156)),
+         cut(rect(110, 120, 250, 270), stone),
+         cut(ell(180, 122, 70, 62, 40, 180, 360), stone)]
+    for k in range(3):
+        y = 160 + k * 18
+        c.append(cut([(116, y), (244, y - 4), (244, y + 6), (116, y + 10)], (238, 226, 200), rough=0.4))
+    c.append(cut(ell(180, 222, 10, 10), (200, 30, 30), rough=0.3))
+    for k in range(17):
+        u = k / 16
+        c.append(cut(ell(30 + u * 300, 298 - 14 * math.sin(u * math.pi), 14, 14, 20), (246, 140, 20) if k % 2 else (252, 196, 40), rough=1.2))
+    return build(370, 330, c, seed=seed)
+
+
+def milk_stream(h=160, seed=96):
+    s = build(24, h, [cut([(8, 0), (16, 0), (20, h - 14), (24, h), (0, h), (4, h - 14)], (252, 250, 244), rough=0.4),
+                      cut(ell(12, h, 26, 8), (252, 250, 244), rough=0.4)], seed=seed, shadow=False, pad=20)
+    return glow(s, (255, 250, 230), radius=14, strength=1.2)
