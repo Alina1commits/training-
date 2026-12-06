@@ -253,12 +253,29 @@ def thumbnail(film, out):
     img.convert("RGB").save(out, quality=92)
 
 
+SFX_SCALE = 0.12  # bells and effects kept very low so the narration is always clear
+
+
+def audio_only(name):
+    """Rebuild only the sound and put it on the already rendered picture (no re-render)."""
+    import subprocess
+    film, voice, sfx, chapters, work = assemble(name)
+    audio, _ = build_audio(voice, sfx, work, sfx_scale=SFX_SCALE)
+    out = os.path.join(HERE, "out", f"{name}.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(work, "segs.txt"), "-i", audio,
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
+    print("done", out)
+
+
 def main():
     name = sys.argv[1]
+    if "--audio-only" in sys.argv:
+        return audio_only(name)
     if "--stills" in sys.argv:
         return stills(name)
     film, voice, sfx, chapters, work = assemble(name)
-    audio, _ = build_audio(voice, sfx, work)
+    audio, _ = build_audio(voice, sfx, work, sfx_scale=SFX_SCALE)
     out_dir = os.path.join(HERE, "out")
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"{name}.mp4")

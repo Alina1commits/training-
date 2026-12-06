@@ -207,7 +207,15 @@ def main():
     voice, segs = narrate(LINES, WORK)
     total = len(voice) / 44100
     scenes, sfx = build_scenes(segs, total)
-    audio, dur = build_audio(voice, sfx, WORK)
+    audio, dur = build_audio(voice, sfx, WORK, sfx_scale=0.12)
+    if "--audio-only" in sys.argv:
+        import subprocess
+        out = os.path.join(OUT, "short1.mp4")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(WORK, "segs.txt"), "-i", audio,
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
+        print("done", out)
+        return
     caps = [c for s in segs for c in s["chunks"]]
     film = Film(W, H, scenes, captions=caps, caption_y=1470, caption_size=62)
     out = os.path.join(OUT, "short1-preview.mp4" if preview else "short1.mp4")

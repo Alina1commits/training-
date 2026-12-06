@@ -272,7 +272,7 @@ SFX = {"bell": lambda: bell(560), "bell_hi": lambda: bell(880, 3.0) * 0.6, "boom
        "shimmer": shimmer}
 
 
-def build_audio(voice, events, workdir, music_gain=0.16):
+def build_audio(voice, events, workdir, music_gain=0.16, sfx_scale=1.0):
     """voice: mono float @SR. events: list of (time, sfx_name, gain)."""
     raw = os.path.join(workdir, "voice_raw.wav")
     fx = os.path.join(workdir, "voice_fx.wav")
@@ -299,7 +299,7 @@ def build_audio(voice, events, workdir, music_gain=0.16):
         if i >= n:
             continue
         e = min(n, i + len(s))
-        mix[i:e] += s[: e - i] * g
+        mix[i:e] += s[: e - i] * g * sfx_scale * (0.5 if name.startswith('bell') else 1.0)
     mix /= max(1.0, np.abs(mix).max() / 0.95)
     out = os.path.join(workdir, "mix.wav")
     write_wav(out, mix)
