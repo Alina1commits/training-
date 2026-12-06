@@ -1,7 +1,7 @@
 # Upload kit: Chausath Yogini Temple, Hirapur reel (episode 7)
 
 Files:
-- `../ChausathYogini_Hirapur_Reel_Hindi.mp4`: the reel (67.5 s, 9:16, male Hindi voice, Hindi captions burned in). The first 0.5 s is your thumbnail image, so you can pick it as the thumbnail.
+- `../ChausathYogini_Hirapur_Reel_Hindi.mp4`: the reel (71.2 s, 9:16, male Hindi voice (Kokoro hm_omega, free for commercial use), Hindi captions burned in). The first 0.5 s is your thumbnail image, so you can pick it as the thumbnail.
 - `thumbnail_1080x1920.png`: your thumbnail (also usable as the Instagram cover); `cover_1080x1920.png`: the paper-cut cover
 - `ChausathYogini_Hirapur_Reel.hi.srt`, `ChausathYogini_Hirapur_Reel.en.srt`: subtitles in Hindi and English (already shifted for the 0.5 s first frame)
 
@@ -21,7 +21,7 @@ Chausath Yogini Temple, Hirapur (Odisha): a 9th-century circular, roofless templ
 👇 कमेंट में लिखिए "जय चौंसठ योगिनी माँ" — और बताइए अगला मंदिर कौन-सा देखें!
 👍 लाइक कीजिए, शेयर कीजिए, और ऐसे ही पवित्र धामों के लिए फ़ॉलो / सब्सक्राइब ज़रूर कीजिए।
 
-Voice: Piper TTS (pratham), dataset AI4Bharat, CC BY-NC-SA 4.0
+Voice: Kokoro TTS (hm_omega), Apache 2.0
 
 © Dharma Darpan Kathayein | धर्म दर्पण कथाएँ
 यह वीडियो हमारी मूल रचना है। बिना अनुमति इसे डाउनलोड करके दोबारा अपलोड करना या किसी भी रूप में इस्तेमाल करना मना है — ऐसा करने पर कॉपीराइट रिपोर्ट की जाएगी।
@@ -51,7 +51,7 @@ chausath yogini temple, chausath yogini temple hirapur, 64 yogini temple, hirapu
 एक मंदिर जिसकी कोई छत नहीं… और अंदर 64 योगिनियाँ! 🔱 ये है ओडिशा का चौंसठ योगिनी मंदिर, हीरापुर 🙏
 9वीं सदी | खुला आसमान | रक्तबीज और 64 योगिनियों की कथा
 कमेंट में लिखिए "जय चौंसठ योगिनी माँ" 👇 लाइक, शेयर और फ़ॉलो ज़रूर करें!
-Voice: Piper TTS (pratham), AI4Bharat, CC BY-NC-SA 4.0
+Voice: Kokoro TTS, Apache 2.0
 © Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 
 #chausathyogini #hirapur #odisha #bhubaneswar #yoginitemple #shakti #reels #animation #papercut
@@ -62,7 +62,7 @@ Voice: Piper TTS (pratham), AI4Bharat, CC BY-NC-SA 4.0
 - Thumbnail: pick the first frame (your image). Instagram: Edit cover → first frame, or upload `thumbnail_1080x1920.png`.
 - Audience: "No, it's not made for kids". Comments on.
 - Upload both `.srt` files (Subtitles → Hindi, English). Video language: Hindi. Category: Travel & Events.
-- Keep the voice credit line in the description (the licence asks for it).
+- The voice is Kokoro (Apache 2.0): safe for monetization. The credit line is optional but kept.
 
 ## Facts used (sources)
 - About 20 km from Bhubaneswar; 9th century (Wikipedia gives 864 CE); attributed to Queen Hiradevi of the Bhauma-Kara dynasty; also called the Mahamaya temple: [Wikipedia](https://en.wikipedia.org/wiki/Chausath_Yogini_Temple,_Hirapur), [Yogini temples (Wikipedia)](https://en.wikipedia.org/wiki/Yogini_temples)

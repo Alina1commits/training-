@@ -1,0 +1,58 @@
+---
+name: new-shorts
+description: Make a new temple Short for the "Dharma Darpan Kathayein" channel end to end — research, Hindi script, paper-cut animation, free commercial-use voice, music, captions, thumbnail first frame, watermark, checks and the upload kit. Use when the user says /new-shorts, "make new short", "new reel", or names a temple to make next.
+---
+
+# /new-shorts — make the next temple Short
+
+The user gives a temple (and "male" or "female"). Everything else you decide yourself, following `CLAUDE.md`
+(the series rules — read it first, every time) and the steps below. Work in a new folder `<temple>-reel/`,
+copying the structure of the latest episode (currently `hirapur-reel/`: `voice.py`, `<x>_timeline.py`,
+`<x>.py` scenes, `audio_mix.py`, `make_subs.py`, `upload/`, `README.md`).
+
+## 0. Ask only what you must
+- Voice: if the user did not say male/female, ask. male → Kokoro `hm_omega`, female → Kokoro `hf_beta`
+  (`voices/kokoro_tts.py`, free, Apache 2.0, safe for monetization). Never Piper / MMS / XTTS / edge-tts / paid tools.
+- Thumbnail: the user supplies a thumbnail image for every temple. If they have not sent it, ask for it and
+  **do not render the final reel until it arrives** (research, script and voice can go ahead).
+
+## 1. Research (built-in web search only; no Firecrawl, vidIQ, Composio or other paid tools)
+- Location, dates, sizes, builder, legends, rituals, one surprising modern fact.
+- Cross-check numbers against 2+ sources; note disagreements. Present legends as legends ("मान्यता है…", "कथा है…").
+- Keep the source URLs for the upload kit.
+
+## 2. Choose the variety (see CLAUDE.md "Variety" table)
+- Read the last row of the episode log. Pick a **different** hook type, story order, music/sound palette,
+  ending question and length than the previous episode.
+- Length 35–55 s, chosen by how much story the temple has. Something changes on screen every 2–3 s.
+- CTA about 4 s: one temple-specific question + "कमेंट में लिखिए जय …, और फ़ॉलो कीजिए!" with like/share/follow buttons.
+
+## 3. Script and voice
+- Hindi lines in `voice.py`, generated with `kokoro_tts.synth(text, wav, gender)`. Numbers spoken as words;
+  captions show digits via `CAP_FIX` in the timeline.
+- Tight gaps between lines (0.15–0.4 s, max 0.6 s at a big beat). Check the total length against the target.
+
+## 4. Picture
+- 1080×1920 paper-cut stop-motion (15 fps drawings on a 30 fps master), torn-paper wipes, using the toolkit
+  (`muktinath-reel/paper.py`, `render.py`, and helpers from `unakoti-reel`, `lepakshi-reel`, `hirapur-reel`).
+- Draw new pieces for this temple's real look and story; do not reuse the last episode's scene list.
+- Big hook text from frame 0, captions on the cream strip at y≈1390, keep the top-left corner clear for the watermark.
+- Render stills of every scene and look at them before the full render; fix overlaps (chips vs captions, titles).
+
+## 5. Sound
+- `audio_mix.py`: music and effects made in code that fit the place, ducked under the voice. No outside music.
+
+## 6. Finish (in this order)
+1. Full render → `build/picture.mp4`; mix → `build/mix_raw.wav`; `python3 make_subs.py` (EN list must match caption count).
+2. `python3 ../thumbnails/first_frame.py . upload/thumbnail_source.<ext> <Name>_Reel_Hindi.mp4`
+   (0.5 s thumbnail first frame, two-pass loudnorm, shifts the .srt files).
+3. `python3 ../thumbnails/watermark.py <Name>_Reel_Hindi.mp4 <Name>_Reel_Hindi.mp4`.
+4. Check: full decode, −14 LUFS and true peak ≤ −1.5 dBTP, and a contact sheet of frames from every scene of the
+   delivered file. Say that you cannot hear the audio.
+5. `upload/`: cover_1080x1920.png, thumbnail, hi + en .srt, `UPLOAD_KIT.md` (title mixing Hindi + English keywords
+   ending in #shorts, description with hashtags at the end + voice credit `Voice: Kokoro TTS (<voice>), Apache 2.0`
+   + the © notice, tags, pinned comment teasing the next video, Instagram caption with a short © line, sources).
+6. Add the episode to CLAUDE.md (Episodes done + Variety log row). Commit and push to the session's branch.
+7. Send the mp4, thumbnail and .srt files, then paste the upload text in chat as **separate copy blocks**:
+   YouTube title, YouTube description, Hashtags, Tags, Pinned comment, Instagram caption.
+   Remind: Travel & Events, "not made for kids", pick the first frame as thumbnail, set the Related video.

@@ -1,6 +1,6 @@
 # चौंसठ योगिनी, हीरापुर: paper-cut reel (episode 7)
 
-A 67.5 s vertical reel (1080×1920) about the Chausath Yogini Temple, Hirapur (Odisha): the roofless circular temple, Queen Hiradevi, the Raktabija legend and the 1953 rediscovery. The first 0.5 s is the user's thumbnail image. Male Hindi voice, Hindi captions burned in, same paper-cut style as `../muktinath-reel`. **Everything is free.** The voice is Piper `hi_IN-pratham-medium` at `--length-scale 0.88` (open source, runs locally); picture, music and sound effects are made in code.
+A 71.2 s vertical reel (1080×1920) about the Chausath Yogini Temple, Hirapur (Odisha): the roofless circular temple, Queen Hiradevi, the Raktabija legend and the 1953 rediscovery. The first 0.5 s is the user's thumbnail image. Male Hindi voice, Hindi captions burned in, same paper-cut style as `../muktinath-reel`. **Everything is free.** The voice is Kokoro `hm_omega` (Apache 2.0, free for commercial use; ../voices/kokoro_tts.py); picture, music and sound effects are made in code.
 
 | File | What it is |
 |---|---|

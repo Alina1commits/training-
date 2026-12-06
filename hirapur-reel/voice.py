@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Free Hindi narration with Piper. Male voice: hi_IN-pratham-medium at length-scale 0.88."""
+"""Free, commercial-use Hindi narration: Kokoro hm_omega (male), see ../voices/kokoro_tts.py."""
 import json
-import subprocess
-import wave
+import os
+import sys
 
-MODEL = 'build/models/hi_IN-pratham-medium.onnx'
-SPEED = '0.88'
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'voices'))
+import kokoro_tts
+
 LINES = {
     'hook': ['एक मंदिर… जिसकी कोई छत ही नहीं!', 'और अंदर — चौंसठ योगिनियाँ!'],
     'main': [
@@ -29,10 +30,7 @@ for part, lines in LINES.items():
     out[part] = []
     for i, text in enumerate(lines):
         fn = f'audio/{part}_{i:02d}.wav'
-        subprocess.run(['python3', '-m', 'piper', '-m', MODEL, '--length-scale', SPEED, '--sentence-silence', '0.15',
-                        '-f', fn], input=text.encode(), check=True, capture_output=True)
-        with wave.open(fn) as w:
-            dur = w.getnframes() / w.getframerate()
+        dur = kokoro_tts.synth(text, fn, 'male')
         out[part].append({'file': fn, 'text': text, 'dur': round(dur, 3)})
         print(part, i, round(dur, 2), text)
 json.dump(out, open('audio/lines.json', 'w'), ensure_ascii=False, indent=1)

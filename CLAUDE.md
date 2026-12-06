@@ -4,7 +4,7 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 (`muktinath-reel/`, `unakoti-reel/`, …). Follow these rules for every new episode unless the user says otherwise.
 
 ## Voice (the user only says "male" or "female")
-- **From episode 8 on, the voice must be licensed for COMMERCIAL use** (the channel will be monetized). Use Kokoro-82M (Apache 2.0; ONNX build via `pip install kokoro-onnx`, model + voices from `huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX`, kept in `voices/kokoro/`, gitignored). Hindi voices: female `hf_alpha` / `hf_beta`, male `hm_omega` / `hm_psi`. The user picks the exact voice from samples (pending). Indic Parler-TTS (ai4bharat, Apache 2.0) is the alternative once its licence file is checked.
+- **From episode 8 on, the voice must be licensed for COMMERCIAL use** (the channel will be monetized). Use Kokoro-82M (Apache 2.0; ONNX build via `pip install kokoro-onnx`, model + voices from `huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX`, kept in `voices/kokoro/`, gitignored). **The user chose: male → `hm_omega`, female → `hf_beta`** (speed 1.2), via `voices/kokoro_tts.py` (`synth(text, wav, gender)`). Description credit: `Voice: Kokoro TTS (hm_omega / hf_beta), Apache 2.0`. Indic Parler-TTS (ai4bharat, Apache 2.0) is the alternative once its licence file is checked.
 - Do NOT use for new reels: Piper pratham/priyamvada (CC BY-NC-SA), Meta MMS (NC), Coqui XTTS, edge-tts. The Piper notes below apply to the already-posted episodes 2–6 only; the user decided to leave those as they are.
 - Hirapur (ep 7) is to be re-voiced with the chosen commercial voice before posting; Lepakshi is already posted, leave it.
 - **female** → Piper `hi_IN-priyamvada-medium`, `--length-scale 0.85`
@@ -36,7 +36,7 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 |---|---|---|---|---|---|---|
 | 5 | Bijli Mahadev | shocking event (lightning breaks the Shivling) | event → place → legend → ritual | tanpura, damru, rain, thunder | "क्या आप बिजली महादेव गए हैं?" | 72 s |
 | 6 | Manakamana | belief claim ("हर मनोकामना पूरी होती है") | place → legend → old trek → cable car | tanpura, madal, bells, cable-car hum | "क्या आप मनकामना गए हैं?" | 72 s |
-| 7 | Chausath Yogini, Hirapur | shocking fact ("छत ही नहीं!") | place → history → architecture → legend → rediscovery | tanpura, dhol, crickets | "क्या आप हीरापुर गए हैं?" | 67 s |
+| 7 | Chausath Yogini, Hirapur | shocking fact ("छत ही नहीं!") | place → history → architecture → legend → rediscovery | tanpura, dhol, crickets | "क्या आप हीरापुर गए हैं?" | 71 s |
 
 ## Format of each reel
 - 1080×1920, paper-cut stop-motion look (15 fps drawings on a 30 fps master), torn-paper wipes between scenes.
@@ -57,6 +57,6 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 4. Tanot Mata (Jaisalmer): male, Pratham 0.88, 68.5 s
 5. Bijli Mahadev (Kullu): female, Priyamvada 0.85, 72.4 s
 6. Manakamana (Gorkha, Nepal): male, Pratham 0.88, 71.9 s (legend, old 3-hour trek, 1998 cable car); user thumbnail added as first frame (72.4 s)
-7. Chausath Yogini, Hirapur (Odisha): male, Pratham 0.88, 67.5 s with the user's thumbnail as first frame
+7. Chausath Yogini, Hirapur (Odisha): male, re-voiced with Kokoro hm_omega (commercial-use), 71.2 s, thumbnail first frame + watermark
 
 Ideas suggested to the user: Ramappa, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
