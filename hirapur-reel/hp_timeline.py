@@ -8,14 +8,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.load(open(os.path.join(HERE, 'audio/lines.json'), encoding='utf-8'))
 
 # (part, index, gap before this line)
-ORDER = [('hook', 0, 0.12), ('hook', 1, 0.25),
-         ('main', 0, 0.5), ('main', 1, 0.4), ('main', 2, 0.45), ('main', 3, 0.3), ('main', 4, 0.5),
-         ('main', 5, 0.35), ('main', 6, 0.25), ('main', 7, 0.55), ('main', 8, 0.35), ('main', 9, 0.5),
-         ('cta', 0, 0.6), ('cta', 1, 0.2), ('cta', 2, 0.15), ('cta', 3, 0.3), ('cta', 4, 0.12), ('cta', 5, 0.12)]
+ORDER = [('hook', 0, 0.1), ('hook', 1, 0.15),
+         ('main', 0, 0.4), ('main', 1, 0.25), ('main', 2, 0.35), ('main', 3, 0.2), ('main', 4, 0.45),
+         ('main', 5, 0.3), ('main', 6, 0.3), ('main', 7, 0.3),
+         ('cta', 0, 0.45), ('cta', 1, 0.15)]
 
 # caption text only (the voice says the words)
 CAP_FIX = [('बीस किलोमीटर', '20 किलोमीटर'), ('नौवीं सदी', '9वीं सदी'), ('उन्नीस सौ तिरपन', '1953'),
-           ('पच्चीस फ़ुट', '25 फ़ुट'), ('चौंसठ योगिनियाँ', '64 योगिनियाँ'), ('चौंसठ योगिनियों', '64 योगिनियों')]
+           ('पच्चीस फ़ुट', '25 फ़ुट'), ('चौंसठ योगिनियाँ', '64 योगिनियाँ'), ('चौंसठ योगिनियों', '64 योगिनियों'), ('चौंसठ में से', '64 में से')]
 
 
 def fix(c):
@@ -32,7 +32,7 @@ for part, i, gap in ORDER:
     PLACED.append({'part': part, 'idx': i, 'start': round(t, 3), 'dur': d['dur'], 'text': d['text'],
                    'file': os.path.join(HERE, d['file'])})
     t += d['dur']
-DUR = round(t + 1.6, 2)
+DUR = round(t + 0.9, 2)
 
 
 def line(part, i):
@@ -85,8 +85,8 @@ def captions():
 
 
 def scene_bounds():
-    s = lambda part, i: line(part, i)['start'] - 0.3
-    b = [0.0, s('main', 0), s('main', 1), s('main', 2), s('main', 4), s('main', 5), s('main', 7), s('main', 9), s('cta', 0), DUR]
+    s = lambda part, i: line(part, i)['start'] - 0.2
+    b = [0.0] + [s('main', i) for i in range(8)] + [s('cta', 0), DUR]
     return [round(x, 2) for x in b]
 
 

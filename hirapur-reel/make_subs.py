@@ -4,18 +4,15 @@ import json
 import hp_timeline as TL
 
 caps = TL.captions()
-EN = ["A temple…", "that has no roof at all!", "And inside — 64 yoginis!",
-      "In Odisha,", "about 20 kilometres from Bhubaneswar,", "in Hirapur village —", "is the Chausath Yogini Temple.",
-      "It is believed,", "that in the 9th century,", "Queen Hiradevi of the Bhauma-Kara dynasty built it.",
-      "This temple is round,", "and completely open on top —", "right under the sky.",
-      "In the inner wall,", "there are yogini statues carved in black stone.",
-      "The story goes —", "from every drop of the demon Raktabija's blood,", "a new demon was born.",
-      "Then Goddess Durga", "took the form of 64 yoginis…", "and the yoginis drank his blood,", "before it could even touch the ground!",
-      "In 1953,", "Kedarnath Mahapatra brought this temple", "to the world's attention.",
-      "It is one of the smallest yogini temples in India —", "only about 25 feet across.",
-      "Hirapur — where Shakti", "dwells under the open sky.",
-      "Have you been to Hirapur?", "Write in the comments —", "Jai Chausath Yogini Maa!",
-      "If you liked the video, hit like,", "share it,", "and do follow!"]
+EN = ["Have you ever seen a temple…", "that has no roof at all?",
+      "The story begins,", "with the demon Raktabija.", "The legend says,", "from every drop of his blood,",
+      "a new demon was born.", "Then Goddess Durga,", "took the form of 64 yoginis…",
+      "and the yoginis drank his blood,", "before it could touch the ground!",
+      "The temple of those very 64 yoginis —", "is in Hirapur, Odisha,", "near Bhubaneswar.",
+      "It is believed,", "Queen Hiradevi built it in the 9th century.",
+      "A round wall, open sky above,", "and yoginis of black stone inside.",
+      "Only about 25 feet across —", "one of the smallest yogini temples in India.",
+      "Of the 64,", "which yogini's name do you know?", "Comment, and follow!"]
 assert len(EN) == len(caps), (len(EN), len(caps), [c[2] for c in caps])
 
 

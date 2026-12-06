@@ -38,6 +38,7 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 | 6 | Manakamana | belief claim ("हर मनोकामना पूरी होती है") | place → legend → old trek → cable car | tanpura, madal, bells, cable-car hum | "क्या आप मनकामना गए हैं?" | 72 s |
 | 6R | Manakamana (remake, female hf_beta) | contrast fact ("3 घंटे की चढ़ाई… अब 10 मिनट!") | modern fact → twist ("असली कहानी… 17वीं सदी") → legend → temple | pentatonic pluck tune, madal, wind, cable-car hum, gong | "आप पैदल जाएँगे या केबल कार से?" | 40 s |
 | 7 | Chausath Yogini, Hirapur | shocking fact ("छत ही नहीं!") | place → history → architecture → legend → rediscovery | tanpura, dhol, crickets | "क्या आप हीरापुर गए हैं?" | 71 s |
+| 7R | Chausath Yogini, Hirapur (remake, male hm_omega) | question ("क्या आपने कभी ऐसा मंदिर देखा है… जिसकी कोई छत ही नहीं?") | legend first (Raktabija → Durga → 64 yoginis) → place → history → architecture → size | shankh (conch), dhol builds, ghanta bells, crickets, bell hum | "64 में से आप किस योगिनी का नाम जानते हैं?" | 48 s |
 
 ## Format of each reel
 - 1080×1920, paper-cut stop-motion look (15 fps drawings on a 30 fps master), torn-paper wipes between scenes.
@@ -53,7 +54,7 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 
 ## Remake of the posted reels (user's request)
 Redo every posted reel except Budhanilkantha with the Kokoro voices and the Variety rules, one at a time; the user re-uploads them.
-Done: Manakamana. Next: Hirapur, then Bijli, Tanot, Muktinath, Unakoti, Lepakshi, Stambheshwar (from scratch; made in another chat). Thumbnails needed from the user for all except Manakamana and Hirapur.
+Done: Manakamana, Hirapur. Next: Bijli, then Tanot, Muktinath, Unakoti, Lepakshi, Stambheshwar (from scratch; made in another chat). Thumbnails needed from the user for all except Manakamana and Hirapur.
 
 ## Episodes done
 1. Muktinath (Nepal): vidIQ voice "Raju" (made before the free-only rule)
@@ -62,6 +63,6 @@ Done: Manakamana. Next: Hirapur, then Bijli, Tanot, Muktinath, Unakoti, Lepakshi
 4. Tanot Mata (Jaisalmer): male, Pratham 0.88, 68.5 s
 5. Bijli Mahadev (Kullu): female, Priyamvada 0.85, 72.4 s
 6. Manakamana (Gorkha, Nepal): first made with Pratham (72.4 s); **remade** with Kokoro hf_beta, 39.7 s, new structure + camera moves (`camera()` in manakamana.py: slow push/pull on every scene)
-7. Chausath Yogini, Hirapur (Odisha): male, re-voiced with Kokoro hm_omega (commercial-use), 71.2 s, thumbnail first frame + watermark
+7. Chausath Yogini, Hirapur (Odisha): male, re-voiced with Kokoro hm_omega (commercial-use), 71.2 s, thumbnail first frame + watermark; **remade** 48.1 s, legend-first, question hook, conch/dhol/bells, camera moves
 
 Ideas suggested to the user: Ramappa, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.

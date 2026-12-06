@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Free score + sound design for Chausath Yogini, Hirapur, mixed under the Piper Hindi narration.
+"""Free score + sound design for Chausath Yogini, Hirapur, mixed under the Kokoro Hindi narration (shankh, dhol, ghanta, crickets).
 
 usage: audio_mix.py build/mix_raw.wav
 """
@@ -86,34 +86,33 @@ def cap(sub):
 
 import math
 
-# ---- tanpura drone (Sa-Pa), lower and darker for the yoginis
-SA = 138.6
-drone = np.zeros(N)
-pat = [SA * 0.75, SA, SA, SA * 0.5]
-k, tt = 0, 0.1
-while tt < DUR - 1:
-    place(drone, pluck(pat[k % 4]) * (0.9 if k % 4 == 3 else 0.7), tt)
-    k += 1
-    tt += 0.8
-drone /= np.abs(drone).max()
-de = np.ones(N)
-de[: ti(2)] = np.linspace(0.3, 1, ti(2))
-de[ti(DUR - 3):] = np.linspace(1, 0, N - ti(DUR - 3))
-drone *= de * 0.2
 
-# dhol-like drum through the legend (Raktabija + Durga)
-drum = np.zeros(N)
-tt = B[4]
-while tt < B[6]:
-    n = ti(0.25)
+def shankh(dur=2.6, f0=233.0, amp=1.0):
+    """conch: buzzy horn tone, slow swell, slight rise and vibrato"""
+    n = ti(dur)
     t = np.arange(n) / SR
-    place(drum, np.sin(2 * np.pi * (95 - 40 * t) * t) * np.exp(-t / 0.08) * 0.55, tt)
-    place(drum, np.sin(2 * np.pi * (170 - 40 * t) * t) * np.exp(-t / 0.04) * 0.3, tt + 0.3)
-    place(drum, np.sin(2 * np.pi * (170 - 40 * t) * t) * np.exp(-t / 0.04) * 0.25, tt + 0.45)
-    tt += 0.6
+    f = f0 * (1 + 0.03 * np.minimum(t / 0.6, 1)) * (1 + 0.006 * np.sin(2 * np.pi * 5.2 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = sum((0.9 ** h) * np.sin(h * ph) for h in range(1, 14))
+    y += 0.08 * noise(n, 300, 3000) * np.sin(np.pi * np.linspace(0, 1, n))
+    e = np.minimum(t / 0.5, 1) * np.minimum((dur - t) / 0.6, 1)
+    return amp * y * np.clip(e, 0, 1) / np.abs(y).max()
+
+
+def dhol_hit(low=True, amp=1.0):
+    n = ti(0.35)
+    t = np.arange(n) / SR
+    if low:
+        y = np.sin(2 * np.pi * (110 - 55 * np.minimum(t / 0.1, 1)) * t) * np.exp(-t / 0.12)
+    else:
+        y = 0.6 * np.sin(2 * np.pi * 420 * t) * np.exp(-t / 0.03) + 0.5 * noise(n, 1500, 7000) * np.exp(-t / 0.01)
+    return amp * y / np.abs(y).max()
+
 
 fx = np.zeros(N)
 amb = np.zeros(N)
+drum = np.zeros(N)
+music_bed = np.zeros(N)
 
 
 def bed(start, end, x, gain, fade=0.5):
@@ -125,67 +124,68 @@ def loop(x, n):
     return np.tile(x, n // len(x) + 1)[:n]
 
 
-windn = noise(ti(12), 80, 1000, -0.8)
-birds = np.zeros(ti(12))
-for _ in range(24):
-    i = rng.integers(0, len(birds) - ti(0.3))
-    n = ti(rng.uniform(0.06, 0.14))
-    t = np.arange(n) / SR
-    f0 = rng.uniform(2500, 4200)
-    birds[i:i + n] += np.sin(2 * np.pi * (f0 + 1800 * t / t[-1]) * t) * np.sin(np.pi * t / t[-1]) ** 2
-birds /= np.abs(birds).max()
+def dhol_run(start, end, bpm, amp):
+    beat = 60.0 / bpm
+    tt, k = start, 0
+    while tt < end:
+        pat = k % 8
+        if pat in (0, 3, 6):
+            place(drum, dhol_hit(True, amp), tt)
+        if pat in (2, 4, 5, 7):
+            place(drum, dhol_hit(False, amp * 0.6), tt)
+        tt += beat / 2
+        k += 1
+
+
+# crickets (night hook + temple scenes)
 ct = np.arange(ti(12)) / SR
 cr = sum(np.sin(2 * np.pi * f * ct) * np.convolve((np.sin(2 * np.pi * r_ * ct + p) > 0.6).astype(float), np.ones(200) / 200, 'same')
          for f, r_, p in ((4300, 14, 0), (4800, 17, 1.3)))
 cr /= np.abs(cr).max()
-bed(0, B[1] + 0.2, loop(cr, ti(B[1] + 0.2)), 0.05, 0.2)                                  # night crickets
-for s0, s1 in ((B[1], B[2]), (B[3], B[4]), (B[6], B[7])):                                  # day: wind + birds
-    bed(s0, s1 + 0.2, loop(windn * 0.5 + birds * 0.5, ti(s1 + 0.2 - s0)), 0.08, 0.3)
-bed(B[2], B[3], loop(windn, ti(B[3] - B[2])), 0.05)                                         # palace
-bed(B[4], B[5], loop(noise(ti(6), 60, 400, -1.0), ti(B[5] - B[4])), 0.10)                   # dark rumble
-bed(B[7], B[8], loop(cr, ti(B[8] - B[7])), 0.05)                                           # closing night
+windn = noise(ti(12), 80, 1000, -0.8)
+bed(0, B[1] + 0.2, loop(cr, ti(B[1] + 0.2)), 0.06, 0.2)
+bed(B[5], B[9], loop(cr * 0.6 + windn * 0.4, ti(B[9] - B[5])), 0.06, 0.4)
+bed(B[1], B[3], loop(noise(ti(6), 50, 300, -1.0), ti(B[3] - B[1])), 0.12)        # demon rumble
 
-# hook: low hit and a bell
-place(fx, np.sin(2 * np.pi * 55 * np.arange(ti(2.2)) / SR) * np.exp(-np.arange(ti(2.2)) / SR / 0.5) * 0.3, 0.0)
-place(fx, bell(520, 4.0, 0.22), cap('और अंदर'))
-place(fx, bell(660, 4.0, 0.22), cap('चौंसठ योगिनी मंदिर'))
-place(fx, bell(440, 4.0, 0.2), cap('9वीं सदी'))
-# the 64 yoginis appearing on the plan: soft ticks
-tp = cap('अंदर की दीवार')
-for k in range(16):
-    place(fx, tok(900 + 30 * (k % 5), 0.05, 0.015), tp + 2.6 * k / 16)
-# Raktabija: drops land and a demon pops up
-t0 = cap('दैत्य रक्तबीज')
-place(fx, np.sin(2 * np.pi * 45 * np.arange(ti(1.5)) / SR) * np.exp(-np.arange(ti(1.5)) / SR / 0.4) * 0.35, t0)
-for dt in (1.0, 1.6, 2.2, 2.8, 3.4, 4.0):
-    place(fx, tok(240, 0.2, 0.03), t0 + dt)
-    place(fx, tok(120, 0.18, 0.06), t0 + dt + 0.03)
-# Durga: big bell, yoginis appearing
-place(fx, bell(392, 6.0, 0.32), B[5] + 0.1)
+# hook: conch blast from frame 0, low hit on "छत ही नहीं"
+place(fx, shankh(2.8, 233, 0.32), 0.0)
+place(fx, np.sin(2 * np.pi * 50 * np.arange(ti(1.6)) / SR) * np.exp(-np.arange(ti(1.6)) / SR / 0.4) * 0.35, B[0] + TL.line('hook', 1)['start'])
+
+# legend: dhol builds, faster at Durga, peaks at the catch
+dhol_run(B[1], B[3], 96, 0.35)
+dhol_run(B[3], B[5] - 0.2, 132, 0.45)
+for dt in (0.0, 0.6, 1.2, 1.8, 2.4, 3.0):                                          # drops -> clones
+    place(fx, tok(220, 0.18, 0.03), B[2] + 0.4 + dt * 0.6 + 0.6)
+place(fx, shankh(3.2, 311, 0.3), B[3] + 0.05)                                       # Durga appears
+place(fx, bell(392, 5.0, 0.28), B[3] + 0.1)
 for k in range(8):
-    place(fx, tok(1046 + 60 * k, 0.07, 0.02), B[5] + 0.5 + 0.22 * k)
-tc = cap('और योगिनियों ने')
-for k in range(8):
-    place(fx, bell(1320, 0.8, 0.06), tc + 1.0 + 0.35 * k)
-# 1953: footsteps, then a stamp
-t53 = B[6]
-tt = t53 + 0.1
-while tt < cap('यह भारत के') - 0.6:
-    place(fx, tok(150 + rng.uniform(-10, 10), 0.05, 0.03), tt)
-    tt += 0.36
-place(fx, tok(150, 0.3), t53 + 0.2)
-place(fx, whoosh(0.4, 0.12), cap('यह भारत के'))
-place(fx, tok(800, 0.15, 0.02), cap('25 फ़ुट'))
+    place(fx, tok(1046 + 60 * k, 0.07, 0.02), B[3] + 0.6 + 0.25 * k)
+place(fx, np.sin(2 * np.pi * 45 * np.arange(ti(1.5)) / SR) * np.exp(-np.arange(ti(1.5)) / SR / 0.4) * 0.35, B[5] - 0.1)
+
+# temple half: ghanta bells, calm
+for t_, f_ in ((B[5] + 0.3, 520), (B[6] + 0.2, 440), (B[7] + 0.2, 660), (B[8] + 0.2, 587)):
+    place(fx, bell(f_, 4.5, 0.24), t_)
+for k in range(32):                                                                  # 64 dots appearing
+    place(fx, tok(900 + 30 * (k % 5), 0.04, 0.012), B[7] + 1.0 + 2.4 * k / 32)
+place(fx, whoosh(0.5, 0.12), B[8] + 0.05)                                            # measuring arrow
+place(fx, tok(800, 0.15, 0.02), B[8] + 0.35)
+# soft temple drone (two bells' hum) under the temple half
+hn = ti(B[9] - B[5])
+ht = np.arange(hn) / SR
+hum = (np.sin(2 * np.pi * 130.8 * ht) + 0.5 * np.sin(2 * np.pi * 196 * ht)) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.25 * ht))
+place(music_bed, hum * env(hn, 1.0, 1.0) * 0.05, B[5])
 
 # ---- one-shots
 for b in B[1:-1]:
     place(fx, whoosh(amp=0.14), b - 0.25)
-place(fx, bell(520, 5.5, 0.3), TL.line('main', 9)['start'])             # closing
-place(fx, tok(700, 0.18), TL.line('cta', 1)['start'])
-place(fx, bell(880, 2.5, 0.16), TL.line('cta', 2)['start'])
-for sub, f in (('लाइक', 1046), ('शेयर कीजिए', 1175), ('फ़ॉलो', 1318)):    # button pops
-    place(fx, tok(f, 0.2, 0.03), cap(sub) + (1.4 if sub == 'लाइक' else 0))
-place(fx, bell(1320, 1.5, 0.14), cap('फ़ॉलो') + 0.1)
+tq = B[9]
+place(fx, shankh(1.8, 262, 0.2), tq + 0.05)                                          # CTA
+dhol_run(tq + 0.2, DUR - 0.3, 120, 0.2)
+tb = TL.line('cta', 1)['start']
+for dt, f in ((0.0, 1046), (0.25, 1175), (0.5, 1318)):                               # button pops
+    place(fx, tok(f, 0.2, 0.03), tb + dt)
+place(fx, bell(1320, 1.5, 0.14), tb + 0.6)
+drone = music_bed
 
 
 def load(path):
