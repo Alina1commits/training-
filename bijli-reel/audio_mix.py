@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Free score + sound design for Bijli Mahadev, mixed under the Piper Hindi narration.
+"""Free score + sound design for Bijli Mahadev, mixed under the Kokoro Hindi narration (thunder, rain, damru).
 
 usage: audio_mix.py build/mix_raw.wav
 """
@@ -91,41 +91,10 @@ def cap(sub):
     return [c for c in TL.captions() if sub in c[2]][0][0]
 
 
-import math
-
-
-def cap(sub):
-    return [c for c in TL.captions() if sub in c[2]][0][0]
-
-
-# ---- tanpura drone (Sa-Pa)
-SA = 130.8
-drone = np.zeros(N)
-pat = [SA * 0.75, SA, SA, SA * 0.5]
-k, tt = 0, 0.1
-while tt < DUR - 1:
-    place(drone, pluck(pat[k % 4]) * (0.9 if k % 4 == 3 else 0.7), tt)
-    k += 1
-    tt += 0.8
-drone /= np.abs(drone).max()
-de = np.ones(N)
-de[: ti(2)] = np.linspace(0.3, 1, ti(2))
-de[ti(DUR - 3):] = np.linspace(1, 0, N - ti(DUR - 3))
-drone *= de * 0.2
-
-# damru-like pulse under the Kulant story and the closing
-drum = np.zeros(N)
-for s0, s1 in ((B[2], B[3]), (B[7], B[8])):
-    tt = s0
-    while tt < s1:
-        n = ti(0.25)
-        t = np.arange(n) / SR
-        place(drum, np.sin(2 * np.pi * (90 - 40 * t) * t) * np.exp(-t / 0.08) * 0.5, tt)
-        place(drum, np.sin(2 * np.pi * (120 - 40 * t) * t) * np.exp(-t / 0.06) * 0.35, tt + 0.2)
-        tt += 0.8
-
 fx = np.zeros(N)
 amb = np.zeros(N)
+drum = np.zeros(N)
+drone = np.zeros(N)
 
 
 def bed(start, end, x, gain, fade=0.5):
@@ -137,34 +106,11 @@ def loop(x, n):
     return np.tile(x, n // len(x) + 1)[:n]
 
 
-rainn = noise(ti(12), 1500, 12000, -0.2)
-windn = noise(ti(12), 80, 900, -0.8)
-birds = np.zeros(ti(12))
-for _ in range(20):
-    i = rng.integers(0, len(birds) - ti(0.3))
-    n = ti(rng.uniform(0.06, 0.14))
-    t = np.arange(n) / SR
-    f0 = rng.uniform(2500, 4200)
-    birds[i:i + n] += np.sin(2 * np.pi * (f0 + 1800 * t / t[-1]) * t) * np.sin(np.pi * t / t[-1]) ** 2
-birds /= np.abs(birds).max()
-for s0, s1 in ((0, B[1]), (B[4], cap('और शिवलिंग टूटकर')), (B[6], B[7])):          # storm
-    bed(s0, s1 + 0.2, loop(rainn * 0.6 + windn * 0.5, ti(s1 + 0.2 - s0)), 0.10, 0.3)
-for s0, s1 in ((B[1], B[2]), (B[3], B[4]), (B[7], B[8])):                         # mountain day
-    bed(s0 - 0.2, s1 + 0.2, loop(windn * 0.5 + birds * 0.5, ti(s1 + 0.4 - s0)), 0.08)
-bed(B[2], cap('उसका शरीर'), loop(windn, ti(cap('उसका शरीर') - B[2])), 0.10)
-bed(cap('और ब्यास नदी'), cap('उसका शरीर'), noise(ti(9), 100, 3000, -0.6), 0.10)   # rising water
-
-
 def thunder(amp=0.5):
     n = ti(3.5)
     t = np.arange(n) / SR
     y = noise(n, 300, 10000, -0.2) * np.exp(-t / 0.09) + noise(n, 25, 220, -1.2) * np.exp(-t / 1.1) * 0.9
     return amp * y / np.abs(y).max()
-
-
-def hiss(dur=1.6):
-    n = ti(dur)
-    return noise(n, 3000, 9000, 0.0) * np.sin(np.pi * np.linspace(0, 1, n)) ** 2
 
 
 def crack():
@@ -176,40 +122,84 @@ def crack():
     return y / np.abs(y).max()
 
 
+def damru_hit(f=330, amp=1.0):
+    n = ti(0.12)
+    t = np.arange(n) / SR
+    y = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.035) + 0.6 * noise(n, 1500, 8000) * np.exp(-t / 0.006)
+    return amp * y / np.abs(y).max()
+
+
+def damru_roll(start, end, amp, rate=9.0):
+    """the damru's double-sided rattle: fast alternating hits, accent every 4"""
+    tt, k = start, 0
+    while tt < end:
+        place(drum, damru_hit(330 if k % 2 else 410, amp * (1.0 if k % 4 == 0 else 0.55)), tt)
+        tt += 1.0 / rate
+        k += 1
+
+
+# rain + wind bed for the storm scenes, wind + birds at dawn
+rainn = noise(ti(12), 1500, 12000, -0.2)
+windn = noise(ti(12), 80, 900, -0.8)
+birds = np.zeros(ti(12))
+for _ in range(20):
+    i = rng.integers(0, len(birds) - ti(0.3))
+    n = ti(rng.uniform(0.06, 0.14))
+    t = np.arange(n) / SR
+    f0 = rng.uniform(2500, 4200)
+    birds[i:i + n] += np.sin(2 * np.pi * (f0 + 1800 * t / t[-1]) * t) * np.sin(np.pi * t / t[-1]) ** 2
+birds /= np.abs(birds).max()
+for s0, s1 in ((0, B[2]), (B[3], B[7])):
+    bed(s0, s1 + 0.2, loop(rainn * 0.6 + windn * 0.5, ti(s1 + 0.2 - s0)), 0.11, 0.3)
+bed(B[2] - 0.2, B[3] + 0.2, loop(windn, ti(B[3] + 0.4 - B[2])), 0.05)                 # inside: quiet
+bed(B[7] - 0.2, B[8] + 0.2, loop(windn * 0.5 + birds * 0.6, ti(B[8] + 0.4 - B[7])), 0.08)  # dawn
+bed(cap('पूरी घाटी') - 0.3, B[5] + 1.0, noise(ti(6), 100, 3000, -0.6), 0.10)             # rising water
+
+# low drone of the storm (no tanpura this time): a slow sub swell
+dn = np.arange(N) / SR
+drone = (np.sin(2 * np.pi * 55 * dn) + 0.4 * np.sin(2 * np.pi * 82.4 * dn)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.12 * dn))
+de = np.ones(N)
+de[ti(B[7]):] = np.linspace(1, 0.2, N - ti(B[7]))
+drone *= de * 0.06
+
+# damru: tense roll under the hook, fast under the legend, a final flourish in the CTA
+damru_roll(0.05, 3.0, 0.20, 7.0)
+damru_roll(B[4], B[6] - 0.1, 0.26, 9.0)
+damru_roll(B[8] + 0.1, B[8] + 1.6, 0.22, 11.0)
+
 # lightning, at the times the bolts are drawn in bijli.py
-place(fx, thunder(0.55), 0.88)
-place(fx, crack() * 0.3, 0.92)
-place(fx, thunder(0.45), cap('तब भगवान शिव'))
-place(fx, hiss() * 0.10, cap('कुलांत') + 0.6)
-place(fx, hiss() * 0.08, cap('विशाल अजगर'))
-tb = cap('यहाँ आसमान से') + 0.5
-place(fx, thunder(0.5), tb - 0.02)
-tsh = cap('और शिवलिंग टूटकर')
-place(fx, thunder(0.5), tsh - 0.02)
-place(fx, crack() * 0.35, tsh + 0.03)
+for k in range(3):                                                   # distant flickers
+    place(fx, thunder(0.12), 1.3 * k + 0.02)
+tb = cap('आसमान से बिजली') + 0.6
+place(fx, thunder(0.6), tb - 0.02)
+place(fx, crack() * 0.3, tb + 0.02)
+place(fx, np.sin(2 * np.pi * 50 * np.arange(ti(1.6)) / SR) * np.exp(-np.arange(ti(1.6)) / SR / 0.4) * 0.35, tb)
+place(fx, thunder(0.5), B[1] + 0.23)
+place(fx, crack() * 0.4, B[1] + 0.27)                                # lingam breaks
+for k in range(5):                                                   # pieces settle back
+    place(fx, tok(260 + 30 * k, 0.12, 0.04), B[2] + 1.0 + 0.45 * k)
+place(fx, bell(660, 4.0, 0.3), cap('और शिवलिंग फिर'))                  # whole again
+place(fx, thunder(0.45), B[3] + 0.58)                                # but why?
+place(fx, tok(150, 0.25, 0.08), B[3] + 0.1)
+place(fx, thunder(0.45), B[5] - 0.02)                                # trishul
+place(fx, tok(300, 0.2), cap('पहाड़ बन'))
 tt = B[6]
 while tt < B[7] - 0.3:
-    place(fx, thunder(0.35), tt - 0.02)
+    place(fx, thunder(0.32), tt - 0.02)
     tt += 1.6
-# rejoining: soft stone taps, then a warm bell
-for k in range(4):
-    place(fx, tok(260 + 30 * k, 0.12, 0.04), B[5] + 0.9 + 0.5 * k)
+place(fx, bell(520, 4.5, 0.3), B[7] + 0.1)                             # dawn: temple bell
+place(fx, bell(440, 4.0, 0.2), cap('2,460'))
 
 # ---- one-shots
 for b in B[1:-1]:
     place(fx, whoosh(amp=0.14), b - 0.25)
-place(fx, np.sin(2 * np.pi * 55 * np.arange(ti(2.2)) / SR) * np.exp(-np.arange(ti(2.2)) / SR / 0.5) * 0.35, 0.0)  # hook hit
-place(fx, bell(520, 4.5, 0.3), cap('बिजली महादेव का'))
-place(fx, tok(300, 0.2), cap('पहाड़ बन'))
-place(fx, bell(440, 4.0, 0.22), B[3] + 0.9)                              # the staff
-place(fx, bell(660, 4.0, 0.3), cap('और शिवलिंग फिर'))                     # whole again
-place(fx, bell(392, 5.0, 0.25), cap('घाटी को'))
-place(fx, bell(520, 5.5, 0.3), TL.line('main', 11)['start'])             # closing
-place(fx, tok(700, 0.18), TL.line('cta', 1)['start'])
-place(fx, bell(880, 2.5, 0.16), TL.line('cta', 2)['start'])
-for sub, f in (('लाइक', 1046), ('शेयर कीजिए', 1175), ('फ़ॉलो', 1318)):    # button pops
-    place(fx, tok(f, 0.2, 0.03), cap(sub) + (1.4 if sub == 'लाइक' else 0))
-place(fx, bell(1320, 1.5, 0.14), cap('फ़ॉलो') + 0.1)
+tq = B[8]
+place(fx, tok(700, 0.18), tq + 0.45)
+place(fx, tok(820, 0.18), cap('या विज्ञान') - B[8] + tq)
+tc = TL.line('cta', 1)['start']
+for dt, f in ((0.0, 1046), (0.25, 1175), (0.5, 1318)):               # button pops
+    place(fx, tok(f, 0.2, 0.03), tc + dt)
+place(fx, bell(1320, 1.5, 0.14), tc + 0.6)
 
 
 def load(path):

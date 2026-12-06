@@ -83,9 +83,8 @@ def captions():
 
 
 def scene_bounds():
-    s = lambda part, i: line(part, i)['start'] - 0.3
-    b = [0.0, s('main', 0), s('main', 1), s('main', 5), s('main', 6), s('main', 8), s('main', 10), s('main', 11),
-         s('cta', 0), DUR]
+    s = lambda part, i: line(part, i)['start'] - 0.2
+    b = [0.0] + [s('main', i) for i in (0, 1, 3, 4, 5, 6, 7)] + [s('cta', 0), DUR]
     return [round(x, 2) for x in b]
 
 

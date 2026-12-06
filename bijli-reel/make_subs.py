@@ -4,19 +4,14 @@ import json
 import bj_timeline as TL
 
 caps = TL.captions()
-EN = ["Lightning falls from the sky…", "and the Shivling breaks into pieces!",
-      "In Kullu, Himachal Pradesh,", "at a height of about 2,460 metres —", "the temple of Bijli Mahadev.",
-      "Legend says,", "a demon named Kulant,", "came as a giant python,",
-      "and wanted to block the Beas river and drown the whole valley.",
-      "Then Lord Shiva killed him.", "It is said,", "his body became the mountains —", "and that is how Kullu got its name.",
-      "Near the temple, about 60 feet tall,", "stands a wooden staff.",
-      "It is believed,", "about every 12 years,", "lightning strikes here from the sky,",
-      "and the Shivling shatters.",
-      "Then the priests join the pieces with butter and sattu…", "and the Shivling becomes whole again!",
-      "It is believed,", "to protect the valley,", "Mahadev takes the lightning strike upon himself.",
-      "Bijli Mahadev — where faith,", "is greater than lightning.",
-      "Have you been to Bijli Mahadev?", "Write in the comments —", "Jai Bijli Mahadev!",
-      "If you liked the video, hit like,", "share it,", "and do follow!"]
+EN = ["It is believed,", "here, about every 12 years…", "lightning from the sky,", "strikes right on the Shivling!",
+      "And the Shivling,", "breaks into pieces.", "Then the priest,", "joins the pieces with butter and sattu…",
+      "and the Shivling,", "becomes whole again!", "But why does this happen?",
+      "The legend says,", "the demon Kulant, as a giant python,", "wanted to drown the whole valley.",
+      "Mahadev slew him,", "and his body became the mountains.",
+      "It is believed,", "to save the valley,", "Mahadev takes the lightning strike on himself.",
+      "This is Bijli Mahadev of Kullu —", "at about 2,460 metres.",
+      "Do you call it faith,", "or science?", "Comment, and follow!"]
 assert len(EN) == len(caps), (len(EN), len(caps), [c[2] for c in caps])
 
 

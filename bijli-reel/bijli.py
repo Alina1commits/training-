@@ -231,7 +231,12 @@ def build_assets():
     A['huts'] = huts_layer()
     A['trishul'] = uk.A['trishul']
     A['h1'] = paper_text('बिजली!', 220, '#f7e48a', path=FONT_SANS, outline=('#1d2540', 11))
+    A['h0'] = paper_text('हर 12 साल…', 150, '#f6ecd6', outline=('#1d2540', 10))
     A['h2'] = paper_text('शिवलिंग टुकड़े-टुकड़े!', 96, '#f6ecd6', outline=('#3b1408', 8))
+    A['why'] = paper_text('पर क्यों?', 200, '#f7e48a', path=FONT_SANS, outline=('#1d2540', 11))
+    A['o_faith'] = chip('आस्था', size=96, bg='#f39a3c', fg='#2b1a0c', seed=140, tilt=-3)
+    A['o_sci'] = chip('विज्ञान', size=96, bg='#2b3358', fg='#f6ecd6', seed=141, tilt=3)
+    A['o_or'] = paper_text('या', 90, '#6b1d10', path=FONT_SANS)
     A['t_title'] = paper_text('बिजली महादेव', 170, '#f39a3c', outline=('#3b1408', 10))
     A['chip_place'] = chip('कुल्लू, हिमाचल प्रदेश', size=58, bg='#f6ecd6', fg='#6b1d10', seed=51, tilt=1.5)
     A['chip_alt'] = chip('लगभग 2,460 मीटर', size=56, bg='#d9a43b', fg='#2b1a0c', seed=52, tilt=-2)
@@ -246,8 +251,7 @@ def build_assets():
     A['chip_whole'] = chip('फिर से पहले जैसा!', size=62, bg='#f39a3c', fg='#2b1a0c', seed=61, tilt=1.5)
     A['chip_save'] = chip('घाटी की रक्षा', size=62, bg='#f6ecd6', fg='#6b1d10', seed=62, tilt=-1)
     A['chip_close'] = chip('जहाँ आस्था, बिजली से भी बड़ी है', size=50, bg='#f6ecd6', fg='#6b1d10', seed=63, tilt=1)
-    A['q1'] = paper_text('क्या आप', 96, '#6b1d10', path=FONT_SANS, shadow=(3, 4, 3, 0.3))
-    A['q2'] = paper_text('बिजली महादेव गए हैं?', 92, '#e8892b', outline=('#6b1d10', 7))
+    A['q1'] = paper_text('आप क्या मानते हैं?', 96, '#6b1d10', path=FONT_SANS, shadow=(3, 4, 3, 0.3))
     A['c_jay'] = paper_text('जय बिजली महादेव', 96, '#b3261e', path=FONT_SERIF, shadow=(3, 4, 3, 0.3))
 
 
@@ -289,131 +293,99 @@ def shivling(c, cx, cy, spread=0.0, butter=0.0, scale=1.0):
 
 
 # ------------------------------------------------------------------ scenes
-def s0(t, D):  # hook: lightning strikes the shivling
+def storm_top(c, t, bolt_at=None, scale=0.85, base=1250):
+    hills(c, night=True)
+    for k, cl in enumerate(A['clouds'][2:]):
+        cl.draw(c, -200 + 520 * k + 30 * t, 160 + 60 * k)
+    hit = bolt_at is not None and bolt_at <= t < bolt_at + 0.5
+    c = hilltop(c, night=True, glow=0.85 if hit else 0.0, scale=scale, base=base)
+    if hit:
+        c = draw_bolt(c, 640, -40, 540 + 250 * scale, base - 450 * scale - 330, seed=int(t * FPS), strength=1 - (t - bolt_at) / 0.55)
+    rain(c, t)
+    return c
+
+
+def s0(t, D):  # hook: every ~12 years... lightning hits
+    c = new_canvas()
+    tb = cap_t('आसमान से बिजली') + 0.6
+    flick = 0.3 if (t % 1.3) < 0.08 and t < tb else None
+    c = storm_top(c, t, bolt_at=tb if t >= tb else (t - 0.01 if flick else None), scale=lerp(0.8, 0.95, ease(t / D)))
+    A['h0'].draw_center(c, 540, 340, scale=1 + 0.02 * math.sin(t * 6))
+    pop(A['chip_lore'], c, 540, 480, t - 0.2)
+    pop(A['h1'], c, 540, 660, t - tb, dur=0.25, scale=1 + 0.04 * math.sin(t * 9))
+    return c
+
+
+def s1(t, D):  # ...and the lingam breaks into pieces
     c = new_canvas()
     A['ling_bg'].draw(c, 0, 0)
-    strike = 0.9
-    hit = t >= strike
-    c = uk.add_glow(c, A['g_ling'], 0.4)
-    shivling(c, 540, 1010, spread=ease_out((t - strike) / 0.5) if hit else 0.0)
+    c = uk.add_glow(c, A['g_ling'], 0.35)
+    strike = 0.25
+    shivling(c, 540, 1010, spread=ease_out((t - strike) / 0.5) if t >= strike else 0.0)
     if strike - 0.05 <= t < strike + 0.35:
-        c = draw_bolt(c, 700, -40, 540, 900, seed=int(t * FPS), strength=1 - (t - strike) / 0.4)
-    rain(c, t, 60)
-    A['h1'].draw_center(c, 540, 260, scale=1 + 0.03 * math.sin(t * 9))
-    pop(A['h2'], c, 540, 440, t - cap_t('और शिवलिंग'), dur=0.3)
+        c = draw_bolt(c, 600, -40, 540, 880, seed=int(t * FPS), strength=1 - (t - strike) / 0.4)
+    rain(c, t, 40)
+    pop(A['h2'], c, 540, 330, t - 0.5, dur=0.3)
     return c
 
 
-def s1(t, D):  # where: Kullu, 2,460 m, view of the confluence
-    c = new_canvas()
-    p = ease(t / D)
-    hills(c, drift=p)
-    for k, cl in enumerate(A['clouds'][:2]):
-        cl.draw(c, -300 + 260 * k + 80 * t, 520 + 180 * k)
-    tr = cap_t('बिजली महादेव का') - B[1]
-    if t < tr:
-        A['river'].draw(c, -40, 1200)
-    c = hilltop(c, scale=lerp(0.7, 0.85, p), base=1220 if t >= tr else 1500 + 300 * (1 - ease_out(t / 0.8)))
-    pop(A['chip_place'], c, 540, 300, t - 0.2)
-    pop(A['chip_alt'], c, 540, 440, t - (cap_t('2,460') - B[1]))
-    if t < tr:
-        pop(A['chip_rivers'], c, 540, 580, t - 0.6)
-    if t >= tr:
-        pop(A['t_title'], c, 540, 600, t - tr, dur=0.35, scale=0.85)
-    return c
-
-
-def s2(t, D):  # Kulant the python; Shiva; the body becomes the mountains
-    c = new_canvas()
-    tf = cap_t('और ब्यास नदी') - B[2]
-    ts = cap_t('तब भगवान शिव') - B[2]
-    tm = cap_t('उसका शरीर') - B[2]
-    hills(c, night=t < tm, sky='sky_dusk' if t >= tm else None)
-    if t < tm:
-        A['river'].draw(c, -40, 1100)
-        if t > tf:
-            A['flood'].draw(c, -40, lerp(1700, 1240, ease((t - tf) / 3.0)))
-        alpha = 1.0 if t < ts + 1.0 else 1 - ease((t - ts - 1.0) / 1.2)
-        sl = serpent_layer(t if t < ts else ts)
-        sl.draw(c, 0, 0, alpha=alpha)
-        if t > ts:
-            g = ease((t - ts) / 0.4)
-            c = uk.add_glow(c, A['g_staff'], 0.9 * g)
-            A['trishul'].draw_center(c, 760, lerp(200, 760, ease_out((t - ts) / 0.5)), scale=1.3)
-            if t < ts + 0.4:
-                c = draw_bolt(c, 760, 900, 760, 1150, seed=7, strength=1 - (t - ts) / 0.4)
-            pop(A['chip_shiva'], c, 540, 330, t - ts - 0.1, dur=0.3)
-        else:
-            pop(A['chip_kulant'], c, 540, 330, t - 0.6)
-    else:
-        q = ease_out((t - tm) / 0.8)
-        A['m_mid'].draw(c, -60, lerp(900, 560, q))
-        A['peak'].draw(c, -40, lerp(1600, 1300, q))
-        pop(A['chip_kullu'], c, 540, 330, t - (cap_t('इसी से नाम') - B[2]))
-    return c
-
-
-def s3(t, D):  # the 60 ft staff
-    c = new_canvas()
-    hills(c, sky='sky_day')
-    p = ease(t / D)
-    A['peak'].draw(c, -40, 1260)
-    A['staff'].draw_center(c, 700, 1260 - 450 * 1.25 + 40, scale=1.25)
-    A['temple'].draw_center(c, 380, 1260 - 250 * 0.75 + 40, scale=0.75)
-    pl = mk.pilgrim_layer(0.0, bob=False)
-    img = pl.img.resize((int(pl.img.width * 0.3), int(pl.img.height * 0.3)))
-    paste(c, img, 760, 1300 - img.height + 10)
-    g = ease_out((t - 0.6) / 0.8)
-    if g > 0:
-        d = ImageDraw.Draw(c)
-        x = 880
-        y0, y1 = 1300, 1300 - 1080 * g
-        d.line([(x, y0), (x, y1)], fill=(247, 195, 90, 255), width=8)
-        d.line([(x - 22, y1), (x + 22, y1)], fill=(247, 195, 90, 255), width=8)
-        d.line([(x - 22, y0), (x + 22, y0)], fill=(247, 195, 90, 255), width=8)
-    pop(A['chip_60'], c, 540, 330 + 20 * p, t - 1.0)
-    return c
-
-
-def s4(t, D):  # every ~12 years: lightning; the lingam shatters
-    c = new_canvas()
-    tb = cap_t('यहाँ आसमान से') - B[4] + 0.5
-    tsh = cap_t('और शिवलिंग टूटकर') - B[4]
-    if t < tsh - 0.2:
-        hills(c, night=True)
-        for k, cl in enumerate(A['clouds'][2:]):
-            cl.draw(c, -200 + 520 * k + 30 * t, 160 + 60 * k)
-        c = hilltop(c, night=True, glow=0.8 if tb <= t < tb + 0.5 else 0.0, scale=0.85, base=1250)
-        if tb <= t < tb + 0.5:
-            c = draw_bolt(c, 640, -40, 540 + 250 * 0.85, 1250 - 450 * 0.85 - 330, seed=int(t * FPS), strength=1 - (t - tb) / 0.55)
-        rain(c, t)
-        pop(A['chip_12'], c, 540, 330, t - 0.3)
-        pop(A['chip_lore'], c, 540, 470, t - 0.5)
-    else:
-        A['ling_bg'].draw(c, 0, 0)
-        c = uk.add_glow(c, A['g_ling'], 0.3)
-        sp = ease_out((t - tsh) / 0.5)
-        shivling(c, 540, 1010, spread=sp)
-        if t < tsh + 0.3:
-            c = draw_bolt(c, 600, -40, 540, 880, seed=3, strength=1 - (t - tsh) / 0.35)
-    return c
-
-
-def s5(t, D):  # the priest rejoins it with butter and sattu
+def s2(t, D):  # the priest rejoins it with butter and sattu; whole again
     c = new_canvas()
     A['ling_bg'].draw(c, 0, 0)
-    tw = cap_t('और शिवलिंग फिर') - B[5]
+    tw = cap_t('और शिवलिंग फिर') - B[2]
     c = uk.add_glow(c, A['g_ling'], 0.3 + 0.6 * ease((t - tw) / 0.6))
-    sp = 1 - ease((t - 0.6) / max(0.5, tw - 0.8))
+    sp = 1 - ease((t - 0.8) / max(0.5, tw - 1.0))
     shivling(c, 450, 1010, spread=sp, butter=ease((t - tw + 0.4) / 0.6))
     A['priest'].draw(c, 0, 0)
     A['bowl'].draw_center(c, 760, 1150 + 6 * math.sin(t * 5))
-    pop(A['chip_butter'], c, 540, 330, t - (cap_t('मक्खन') - B[5]) - 0.6)
-    pop(A['chip_whole'], c, 540, 480, t - tw - 0.4, dur=0.3)
+    pop(A['chip_butter'], c, 540, 330, t - (cap_t('मक्खन') - B[2]))
+    pop(A['chip_whole'], c, 540, 480, t - tw - 0.3, dur=0.3)
     return c
 
 
-def s6(t, D):  # Mahadev takes the lightning to protect the valley
+def s3(t, D):  # but why?
+    c = new_canvas()
+    c = storm_top(c, t, bolt_at=0.6, scale=0.7, base=1300)
+    pop(A['why'], c, 540, 450, t - 0.1, dur=0.3, scale=1 + 0.03 * math.sin(t * 7))
+    return c
+
+
+def s4(t, D):  # Kulant the python wants to drown the valley
+    c = new_canvas()
+    hills(c, night=True)
+    A['river'].draw(c, -40, 1100)
+    tf = cap_t('पूरी घाटी') - B[4]
+    if t > tf - 0.3:
+        A['flood'].draw(c, -40, lerp(1700, 1240, ease((t - tf + 0.3) / 2.0)))
+    serpent_layer(t + 0.5).draw(c, 0, 0)
+    rain(c, t, 40)
+    pop(A['chip_kulant'], c, 540, 330, t - (cap_t('दैत्य कुलांत') - B[4]))
+    return c
+
+
+def s5(t, D):  # Mahadev slays him; his body becomes the mountains
+    c = new_canvas()
+    tm = cap_t('उसका शरीर') - B[5]
+    if t < tm:
+        hills(c, night=True)
+        A['river'].draw(c, -40, 1100)
+        A['flood'].draw(c, -40, 1240)
+        serpent_layer(1.0).draw(c, 0, 0, alpha=1 - ease((t - 0.6) / 0.8))
+        c = uk.add_glow(c, A['g_staff'], 0.9 * ease(t / 0.3))
+        A['trishul'].draw_center(c, 760, lerp(200, 760, ease_out(t / 0.5)), scale=1.3)
+        if t < 0.45:
+            c = draw_bolt(c, 760, 900, 760, 1150, seed=7, strength=1 - t / 0.45)
+        pop(A['chip_shiva'], c, 540, 330, t - 0.1, dur=0.3)
+    else:
+        hills(c, sky='sky_dusk')
+        q = ease_out((t - tm) / 0.8)
+        A['m_mid'].draw(c, -60, lerp(900, 560, q))
+        A['peak'].draw(c, -40, lerp(1600, 1300, q))
+        pop(A['chip_kullu'], c, 540, 330, t - tm - 0.2)
+    return c
+
+
+def s6(t, D):  # Mahadev takes the lightning on himself to save the valley
     c = new_canvas()
     hills(c, night=True)
     for k, cl in enumerate(A['clouds'][2:]):
@@ -424,43 +396,37 @@ def s6(t, D):  # Mahadev takes the lightning to protect the valley
     if tb < 0.35:
         c = draw_bolt(c, 760, -40, 700 + 250 * 0.6, 900 - 450 * 0.6 - 230, seed=int(t / 1.6), strength=1 - tb / 0.4)
     rain(c, t, 50)
-    pop(A['chip_save'], c, 540, 330, t - (cap_t('घाटी को') - B[6]))
+    pop(A['chip_lore'], c, 540, 230, t - 0.1)
+    pop(A['chip_save'], c, 540, 350, t - (cap_t('घाटी को') - B[6]))
     return c
 
 
-def s7(t, D):  # closing at dawn
+def s7(t, D):  # it's Bijli Mahadev, Kullu, ~2,460 m (dawn)
     c = new_canvas()
-    hills(c, sky='sky_dawn')
-    c = hilltop(c, glow=0.5 + 0.15 * math.sin(t * 3), scale=0.95, base=1250)
-    pop(A['t_title'], c, 540, 320, t - 0.1, dur=0.35)
-    pop(A['chip_close'], c, 540, 500, t - (cap_t('बिजली से भी') - B[7]))
+    hills(c, sky='sky_dawn', drift=ease(t / D))
+    for k, cl in enumerate(A['clouds'][:2]):
+        cl.draw(c, -300 + 260 * k + 60 * t, 560 + 160 * k)
+    c = hilltop(c, glow=0.5 + 0.15 * math.sin(t * 3), scale=lerp(0.85, 1.0, ease(t / D)), base=1250)
+    pop(A['t_title'], c, 540, 300, t - 0.1, dur=0.35)
+    pop(A['chip_place'], c, 540, 460, t - (cap_t('कुल्लू') - B[7]))
+    pop(A['chip_alt'], c, 540, 570, t - (cap_t('2,460') - B[7]))
     return c
 
 
-def s8(t, D):  # CTA
+def s8(t, D):  # CTA: faith or science?
     c = new_canvas()
     A['cta_bg'].draw(c, 0, 0)
-    pop(A['q1'], c, 540, 440, t - 0.1)
-    pop(A['q2'], c, 540, 570, t - 0.3, dur=0.3)
+    pop(A['q1'], c, 540, 420, t - 0.05)
+    tsci = cap_t('या विज्ञान') - B[8]
+    pop(A['o_faith'], c, 300, 700, t - 0.4, dur=0.3, scale=1 + 0.05 * math.sin(t * 6))
+    pop(A['o_or'], c, 540, 700, t - tsci + 0.1, dur=0.2)
+    pop(A['o_sci'], c, 780, 700, t - tsci, dur=0.3, scale=1 + 0.05 * math.sin(t * 6 + 1))
     tb = line_t('cta', 1) - B[8]
-    fade = 1 - ease((t - tb + 0.2) / 0.3)
-    if fade > 0 and t > 0.3:
-        tmp = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        shivling(tmp, 540, 960, scale=0.8, butter=1.0)
-        tmp.putalpha(tmp.getchannel('A').point(lambda v: int(v * fade)))
-        c.alpha_composite(tmp)
-    pop(A['bubble'], c, 540, 960, t - tb, dur=0.3)
-    pop(A['c_label'], c, 540, 735, t - tb)
-    tj = line_t('cta', 2) - B[8]
-    if t > tj:
-        sc = 1 + 0.04 * math.sin((t - tj) * 6) * math.exp(-(t - tj) * 0.8)
-        pop(A['c_jay'], c, 540, 945, t - tj, dur=0.3, scale=sc)
-    for key, sub, x in (('b_like', 'लाइक', 250), ('b_share', 'शेयर कीजिए', 540), ('b_follow', 'फ़ॉलो', 830)):
-        ts = cap_t(sub) - B[8]
-        if key == 'b_like':
-            ts += 1.4
+    pop(A['c_label'], c, 540, 960, t - tb)
+    for key, x, dt in (('b_like', 250, 0.0), ('b_share', 540, 0.25), ('b_follow', 830, 0.5)):
+        ts = tb + dt
         pulse = 1 + 0.06 * max(0.0, math.sin((t - ts) * 6)) * math.exp(-max(0.0, t - ts) * 0.6)
-        pop(A[key], c, x, 1200, t - ts, dur=0.25, scale=pulse)
+        pop(A[key], c, x, 1160, t - ts, dur=0.25, scale=pulse)
     return c
 
 
@@ -470,10 +436,10 @@ def cover_frame():
     for k, cl in enumerate(A['clouds'][2:]):
         cl.draw(c, -200 + 520 * k, 160 + 60 * k)
     c = hilltop(c, night=True, glow=0.9, scale=0.85, base=1250)
-    c = draw_bolt(c, 640, -40, 540 + 250 * 0.85, 1250 - 450 * 0.85 - 330, seed=11, strength=0.45)
+    c = draw_bolt(c, 640, -40, 540 + 250 * 0.85, 1250 - 450 * 0.85 - 330, seed=11, strength=0.95)
     A['t_title'].draw_center(c, 540, 300)
     chip('BIJLI MAHADEV  |  KULLU', size=50, bg='#2b3358', fg='#f6ecd6', path=LATIN, seed=130, tilt=-1.5).draw_center(c, 540, 470)
-    chip('बिजली गिरती है… शिवलिंग टूट जाता है!', size=56, bg='#b3261e', fg='#f6ecd6', seed=131, tilt=2).draw_center(c, 540, 1560)
+    chip('हर 12 साल… शिवलिंग पर बिजली!', size=64, bg='#b3261e', fg='#f6ecd6', seed=131, tilt=2).draw_center(c, 540, 1560)
     return c
 
 
@@ -481,8 +447,24 @@ SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8]
 assert len(SCENES) == len(B) - 1, (len(SCENES), B)
 
 
+def camera(img, k, u):
+    """Gentle continuous push-in (even scenes) / pull-out (odd scenes) with a small drift."""
+    z = 1.0 + 0.07 * (u if k % 2 == 0 else 1 - u)
+    if k == len(SCENES) - 1:
+        return img
+    w, h = W / z, H / z
+    cx = W / 2 + 25 * math.sin(k * 1.7) * (u - 0.5)
+    cy = H / 2 - 30 * (u - 0.5)
+    cx = min(max(cx, w / 2), W - w / 2)
+    cy = min(max(cy, h / 2), H - h / 2)
+    box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    return img.resize((W, H), Image.BICUBIC, box=box)
+
+
 def scene_frame(k, t):
-    return SCENES[k](max(0.0, t - B[k]), B[k + 1] - B[k])
+    D = B[k + 1] - B[k]
+    lt = max(0.0, t - B[k])
+    return camera(SCENES[k](lt, D), k, clamp(lt / D))
 
 
 def frame(t):
