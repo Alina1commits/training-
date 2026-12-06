@@ -1,0 +1,3 @@
+# downloaded voice models (free, Apache 2.0): re-download from huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX
+*.onnx
+*.bin
