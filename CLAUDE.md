@@ -49,6 +49,90 @@ send them to the user to choose by ear.
   when asked, and keep a version without it.
 - Present popular beliefs as "लोक मान्यता"; don't state unverified claims as fact.
 
+## Full production spec (everything used for the final story 01 video; repeat it for every video)
+
+### Research and content
+- Research with free sources only (built-in web search/fetch; Wikipedia, temple trusts, state tourism sites,
+  scriptures). List the sources at the end of `script.md` and in the YouTube description.
+- Storytelling tone, not a dry documentary: a narrator telling a katha, simple spoken Hindi, short sentences.
+- Anything not in scripture or confirmed history is said as "लोक मान्यता है…" / "मान्यता के अनुसार…".
+  Mention when versions differ between texts or regions. Avoid controversial or unverified claims.
+- End the long video with a short moral (कथा का संदेश) and a teaser for the next video if one is promised.
+- Write `...` inside a narration line for a dramatic pause; commas and `।` split the caption chunks.
+
+### Long video structure (16:9, 1920×1080, 30 fps, about 4–5 minutes)
+1. Hook in the first seconds (a question or mystery), then a title card with the video's main title.
+2. 10–12 chapters, each starting with a scene whose 4th field in `MAIN_PLAN` is the chapter title
+   (first chapter is `परिचय` at 0:00). Chapter times go automatically to `out/main.json` and into the
+   description.
+3. Scenes change often: a new scene every one or two narration lines, plus automatic shot changes every
+   ~2.6 s (wide / close-up / medium). Title and end cards (scenes with `captions=False`) stay full frame;
+   scenes with their own choreographed camera set `s.shots = False`.
+4. Ending: moral, "हर हर महादेव", subscribe card with the channel name.
+
+### Shorts (9:16, 1080×1920)
+- 4 Shorts per story, each about one strong moment of the story; about 35–55 s.
+- First line is the hook question (shown big on screen in the first 2 seconds).
+- Last card: "पूरी कथा देखें" + channel name + "हर हर महादेव".
+
+### Visual style
+- Paper-cut animation: cut-paper sprites with rough edges, paper texture, soft drop shadows, gentle
+  wobble/bob, Ken Burns zoom, crossfades between scenes, a light vignette.
+- Mix of styles per scene: paper-cut scenes, paper maps with routes and pins, shadow silhouettes
+  (war, Bhima), glowing divine scenes (trishul, rays, OM), kinetic text title cards, scrolls.
+- Characters must look right (e.g. a bull needs a hump on the shoulders and a long face, not sheep-like);
+  people stand on the ground/slope, never floating; nothing important cut off by the frame or captions.
+- Check every scene with `python3 make.py --stills <name>` (contact sheet) before the full render.
+
+### Captions and text
+- Hindi captions on a paper strip card (cream paper, dark red text, orange border), timed to the voice.
+- Long video: caption at y=1000, size 42. Shorts: caption at y=1470, size 60. Per-scene `caption_y` when the
+  caption would cover the subject.
+- Fonts: Noto Sans / Noto Serif Devanagari (OFL), rendered with Pillow + raqm for correct Hindi shaping.
+  The Devanagari fonts have no "·" (use " | ") and no "©" (drawn with DejaVu Sans Bold).
+
+### Watermark
+- `© सनातन धर्म कथाएँ`, top-left, margin 3.5% of the short side, text size 3.6% of the short side,
+  60% opacity, on every original video and Short (`finish()` in the engine adds it automatically).
+- The version with the user's thumbnail in the first 7 s (`main-with-thumbnail.mp4`) has no watermark.
+
+### Voice and sound
+- Kokoro `hm_psi` (male narrator) unless the user picks `hf_beta`. Speed 1.05, pause 0.55 s at `...`,
+  0.3 s between lines. Voice chain: high-pass, light echo, slight bass, compressor.
+- Background: a tanpura drone synthesised in code, music_gain 0.06, ducked 60% under the voice (music stays
+  about 14 dB below the narration).
+- Sound effects synthesised in code (bell, boom, whoosh, shimmer): `sfx_scale` 0.05, bells × 0.3.
+  The user said the earlier, louder levels sounded "like a ring tone"; never raise them.
+- Final mix: loudness normalised to −14 LUFS (YouTube standard), AAC 192 kbps.
+
+### Output files (in `stories/NN-name/out/`)
+- `main.mp4` (watermark), `main-with-thumbnail.mp4` (user image 0–7 s, fades out at 6.5 s),
+  `short1..4.mp4`, `main.json` (duration + chapters), `youtube-thumbnail.jpg` (user image, 1280×720).
+- H.264 (crf 20 for finals), +faststart. Keep each file under 100 MB so it can be pushed to GitHub.
+
+### Thumbnail
+- The user makes the long-video thumbnail themselves (style: the two temples left and right, Mahadev in the
+  middle, mountains behind, a short hook in big text such as "Mahadev's Head & Body"). Claude can suggest a
+  prompt and hook text. Save it as `out/youtube-thumbnail.jpg` (1280×720) and, only if asked, show it in
+  the first 7 s of a separate video version.
+
+### Upload kit (`upload.md`)
+- General settings (not made for kids, Education category, Hindi, altered/synthetic content note,
+  Standard YouTube licence).
+- 3 title options (Hindi + English keywords, with `|`), description in Hindi + a short English paragraph,
+  chapters, the लोक मान्यता disclaimer, sources, "Narration: AI voice (Kokoro-82M, Apache 2.0)", hashtags.
+- Tags list. For each Short: title with 🔱 and #shorts, short description with hashtags, pinned comment
+  linking the full video, and setting the main video as the Short's "related video".
+- Upload schedule (long video first, evening 6–8 pm IST, then one Short every 1–2 days).
+- Licence table: voice (Kokoro, Apache 2.0), fonts (Noto OFL, DejaVu), music and SFX (synthesised in code),
+  art (original, drawn in code), thumbnail (the user's own).
+
+### Working with the user
+- Show the script before rendering, stills before the full render, and voice samples before any new voice.
+- Never spend money or credits. If something can only be done with a paid tool, stop and ask.
+- When the user says "stop", stop immediately and wait.
+- Commit and push after each finished video.
+
 ## How to make a new video (read this first in a new chat)
 Each story gets its own folder and its own chat. Copy the structure of story 01; don't rewrite the engine.
 
