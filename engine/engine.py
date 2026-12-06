@@ -21,6 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KOKORO_PY = os.environ.get("KOKORO_PY", "/home/user/kokoro-venv/bin/python")
 VOICE = os.environ.get("VOICE", "hm_psi")
 
+SHOT_LEN = 2.6  # seconds per camera shot inside a scene
+
 # ---------------------------------------------------------------- animation helpers
 
 def smooth(u):
@@ -109,12 +111,86 @@ class Scene:
         self.sfx = []
         self.captions, self.fade_in = captions, fade_in
         self.start = 0.0
+        self.shots = bool(captions)  # cut to a new framing every ~SHOT_LEN s (title and end cards stay full frame)
+        self._shot = {}
+
+    # ------------------------------------------------ automatic shot changes (wide / close-up / medium)
+    def _boxes(self, t, W, H):
+        out = []
+        for it in self.items:
+            st = it.state(t)
+            sc = st["scale"]
+            if st["alpha"] < 0.3 or sc < 0.02:
+                continue
+            w, h = it.spr.w * sc, it.spr.h * sc
+            x0, y0 = st["x"] - w * it.anchor[0], st["y"] - h * it.anchor[1]
+            x1, y1 = x0 + w, y0 + h
+            x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+            area = (x1 - x0) * (y1 - y0)
+            is_t = getattr(it.spr, "is_text", False)
+            if x1 <= x0 or y1 <= y0 or area > 0.4 * W * H or area < 0.004 * W * H:
+                continue  # off screen, background, or tiny decoration
+            if is_t and area < 0.06 * W * H:
+                continue  # small labels may be cropped for a moment
+            if not is_t and (x1 - x0) > 0.7 * W:
+                continue  # wide backdrops (city, ground strips)
+            if not is_t and y1 < 0.42 * H:
+                continue  # sun, moon, clouds: not a subject
+            out.append(((x0, y0, x1, y1), is_t))
+        return out
+
+    def shot(self, t, W, H):
+        n_shots = max(1, round(self.dur / SHOT_LEN))
+        L = self.dur / n_shots
+        n = min(int(t / L), n_shots - 1)
+        if n == 0:
+            return None
+        if n not in self._shot:
+            a, b = n * L, (n + 1) * L
+            subj, text = {}, False
+            for tt in (a + 0.05, (a + b) / 2, b - 0.05):
+                for k, (bx, is_t) in enumerate(self._boxes(tt, W, H)):
+                    text |= is_t
+                    o = subj.get(k)
+                    subj[k] = bx if o is None else (min(o[0], bx[0]), min(o[1], bx[1]), max(o[2], bx[2]), max(o[3], bx[3]))
+            boxes = sorted(subj.values(), key=lambda q: -(q[2] - q[0]) * (q[3] - q[1]))
+            seed = (n + int(self.dur * 7)) % 3
+            if not boxes:
+                plan = (1.18, W / 2 + (W * 0.06 if n % 2 else -W * 0.06), H / 2)
+            else:
+                if n % 2 == 1 and not text:
+                    big = [b for b in boxes if (b[2] - b[0]) * (b[3] - b[1]) >= 0.3 * (boxes[0][2] - boxes[0][0]) * (boxes[0][3] - boxes[0][1])]
+                    q = big[(n // 2 + seed) % min(3, len(big))]   # close-up on one main subject
+                    lo, hi, m = 1.45, 1.8, 1.6
+                else:
+                    q = (min(b[0] for b in boxes), min(b[1] for b in boxes),
+                         max(b[2] for b in boxes), max(b[3] for b in boxes))  # medium: everything important
+                    lo, hi, m = (1.0, 1.25, 1.12) if text else (1.22, 1.4, 1.2)
+                bw = max((q[2] - q[0]) * m, (q[3] - q[1]) * m * W / H, 1)
+                z = min(hi, max(lo, W / bw))
+                cw, ch = W / z, H / z
+                cx, cy = (q[0] + q[2]) / 2, (q[1] + q[3]) / 2
+                if not (n % 2 == 1 and not text):  # medium: off-centre so it reads as a new angle
+                    cx += (W * 0.07) * (1 if (n // 2) % 2 else -1)
+                # keep the whole subject inside the crop where it fits
+                if q[2] - q[0] <= cw:
+                    cx = min(max(cx, q[2] - cw / 2), q[0] + cw / 2)
+                if q[3] - q[1] <= ch:
+                    cy = min(max(cy, q[3] - ch / 2), q[1] + ch / 2)
+                plan = (z, cx, cy)
+            self._shot[n] = (plan, a, b)
+        (z, cx, cy), a, b = self._shot[n]
+        u = (t - a) / max(b - a, 1e-3)
+        return z * (1 + 0.035 * u), cx, cy
 
     def render(self, t, W, H):
         c = self.bg.copy()
         for it in self.items:
             draw_item(c, it, t)
         z, cx, cy = self.camera(t) if self.camera else (1.0, W / 2, H / 2)
+        sh = self.shot(t, W, H) if self.shots else None
+        if sh:
+            z, cx, cy = sh
         if z != 1.0 or cx != W / 2 or cy != H / 2:
             bw, bh = W / z, H / z
             x0 = min(max(0, cx - bw / 2), W - bw)
@@ -150,7 +226,7 @@ def trim_silence(x, thr=0.01):
     return x[max(0, idx[0] - 200): idx[-1] + 2000]
 
 
-def narrate(lines, workdir, voice=None, speed=0.9, lead=0.4, tail=1.6, gap=0.38, lang="h"):
+def narrate(lines, workdir, voice=None, speed=1.05, lead=0.4, tail=1.4, gap=0.3, lang="h"):
     """lines: list of strings. '...' inside a line becomes a dramatic pause.
     Returns (audio @SR, segments) where segments[i] = dict(text, start, end, chunks=[(text,start,end)])."""
     import json
@@ -181,7 +257,7 @@ def narrate(lines, workdir, voice=None, speed=0.9, lead=0.4, tail=1.6, gap=0.38,
                 ct += cd
             audio.append(x)
             t += d
-            pause = 0.75 if j < len(pieces[i]) - 1 else gap
+            pause = 0.55 if j < len(pieces[i]) - 1 else gap
             audio.append(np.zeros(int(pause * SR), np.float32))
             t += pause
         seg["end"] = t
@@ -273,7 +349,7 @@ SFX = {"bell": lambda: bell(560), "bell_hi": lambda: bell(880, 3.0) * 0.6, "boom
        "shimmer": shimmer}
 
 
-def build_audio(voice, events, workdir, music_gain=0.16, sfx_scale=1.0):
+def build_audio(voice, events, workdir, music_gain=0.06, sfx_scale=1.0):
     """voice: mono float @SR. events: list of (time, sfx_name, gain)."""
     raw = os.path.join(workdir, "voice_raw.wav")
     fx = os.path.join(workdir, "voice_fx.wav")
@@ -291,7 +367,7 @@ def build_audio(voice, events, workdir, music_gain=0.16, sfx_scale=1.0):
     # duck music under the voice
     env = np.convolve(np.abs(v), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
     env = np.clip(env / (env.max() + 1e-6) * 3, 0, 1)
-    music *= 1 - 0.45 * env
+    music *= 1 - 0.6 * env
     fade = np.minimum(1, np.arange(n) / (1.5 * SR)) * np.minimum(1, (n - np.arange(n)) / (2.0 * SR))
     mix = v * 0.95 + music * music_gain * fade
     for t, name, g in events:
@@ -300,7 +376,7 @@ def build_audio(voice, events, workdir, music_gain=0.16, sfx_scale=1.0):
         if i >= n:
             continue
         e = min(n, i + len(s))
-        mix[i:e] += s[: e - i] * g * sfx_scale * (0.5 if name.startswith('bell') else 1.0)
+        mix[i:e] += s[: e - i] * g * sfx_scale * (0.3 if name.startswith('bell') else 1.0)
     mix /= max(1.0, np.abs(mix).max() / 0.95)
     out = os.path.join(workdir, "mix.wav")
     write_wav(out, mix)

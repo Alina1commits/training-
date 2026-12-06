@@ -32,7 +32,11 @@ send them to the user to choose by ear.
 ## Music, sound effects and images
 - No copyrighted music or images. Make music and sound effects in code, or use only assets that
   are free for commercial use, and list each asset's licence (in the upload kit).
-- Keep bells and sound effects very quiet (`sfx_scale` about 0.12) so the narration is always clear.
+- Keep background music and sound effects very quiet so the narration is always clear: music_gain 0.06,
+  `sfx_scale` 0.05, bells × 0.3 (the user found 0.16 / 0.12 still too loud).
+- Narration speed 1.05 with short pauses (the user found 0.9 too slow).
+- Change the shot every 2–3 seconds (`SHOT_LEN = 2.6` in the engine cuts between wide, close-up and medium
+  framings automatically). Also plan more, shorter scenes so the visuals keep changing.
 
 ## House style (agreed with the user)
 - Paper-cut storytelling animation (engine in `engine/`), Hindi narration and Hindi captions.
@@ -55,7 +59,7 @@ Each story gets its own folder and its own chat. Copy the structure of story 01;
 4. **Plan and render:** `stories/NN-name/make.py` holds `MAIN_LINES` / `MAIN_PLAN` and each Short's lines and plan
    (copy story 01's `make.py`). Run `python3 make.py --stills main` for a contact sheet to check the look,
    then `python3 make.py main`, `python3 make.py short2`, etc. Videos land in `out/` with the watermark and
-   quiet sound effects already applied (`SFX_SCALE = 0.12`). Chapter times are written to `out/main.json`.
+   quiet sound effects already applied (`SFX_SCALE = 0.05`). Chapter times are written to `out/main.json`.
 5. **Upload kit:** `stories/NN-name/upload.md` with titles, description (chapters, sources,
    AI-voice note), tags, Shorts titles, schedule and the licence table (copy story 01's).
 6. Send the user stills or a short preview before the full render, and the finished files at the end.

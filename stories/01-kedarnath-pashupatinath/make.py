@@ -253,7 +253,7 @@ def thumbnail(film, out):
     img.convert("RGB").save(out, quality=92)
 
 
-SFX_SCALE = 0.12  # bells and effects kept very low so the narration is always clear
+SFX_SCALE = 0.05  # bells and effects kept very low so the narration is always clear
 
 
 def audio_only(name):

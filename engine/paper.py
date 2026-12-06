@@ -421,6 +421,14 @@ def wrap(text, f, maxw):
     return lines
 
 
+def _textify(f):
+    def g(*a, **k):
+        s = f(*a, **k)
+        s.is_text = True
+        return s
+    return g
+
+
 def text_card(text, size=72, kind="serif", ink=(110, 20, 20), paper=(246, 234, 205), maxw=860, padx=46, pady=30,
               seed=41, border=(200, 120, 40), line_gap=1.25, shadow=True):
     f = font(kind, size)
@@ -651,3 +659,7 @@ def mountain_icon(sz=60, seed=72):
 
 def rock_hump(seed=73, color=(30, 22, 20)):
     return build(300, 170, [cut([(0, 170), (40, 110), (110, 30), (160, 0), (210, 50), (260, 120), (300, 170)], color)], seed=seed, shadow=False)
+
+
+text_card = _textify(text_card)
+text_plain = _textify(text_plain)

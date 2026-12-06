@@ -462,6 +462,7 @@ def bhima(W, H, d, S, grow_i=0, pass_i=1, bull_i=2, reveal_i=3):
         cy = kf(t, [(0, H / 2), (stop - 0.6, H / 2), (stop + 0.4, H), (d, H)])
         return z, W / 2, cy
     s = Scene(d, bg, items, camera=cam)
+    s.shots = False  # this scene has its own choreographed camera
     s.sfx = [(g0, "boom", 0.35), (g0, "shimmer", 0.5), (r0, "boom", 0.8), (r0 + 0.1, "shimmer", 0.7)]
     s.caption_y = H * 0.52 if v else None
     return s

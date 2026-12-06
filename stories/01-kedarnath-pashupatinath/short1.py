@@ -167,7 +167,9 @@ def build_scenes(segs, total):
         z = kf(t, [(0, 1.0), (stop_t - 0.6, 1.0), (stop_t + 0.4, 1.3), (d, 1.38)])
         cy = kf(t, [(0, 960), (stop_t - 0.6, 960), (stop_t + 0.4, 1450), (d, 1450)])
         return z, 540, cy
-    scenes.append(Scene(d, bg, items, camera=cam_e, caption_y=1000))
+    sc = Scene(d, bg, items, camera=cam_e, caption_y=1000)
+    sc.shots = False  # choreographed camera
+    scenes.append(sc)
     e_marks = dict(grow=starts[g] + grow0, boom=starts[g] + m7, stop=starts[g] + stop_t)
 
     # ---- F: end card - night Himalaya, call to watch the full katha
@@ -207,7 +209,7 @@ def main():
     voice, segs = narrate(LINES, WORK)
     total = len(voice) / 44100
     scenes, sfx = build_scenes(segs, total)
-    audio, dur = build_audio(voice, sfx, WORK, sfx_scale=0.12)
+    audio, dur = build_audio(voice, sfx, WORK, sfx_scale=0.05)
     if "--audio-only" in sys.argv:
         from engine import finish
         out = os.path.join(OUT, "short1.mp4")
