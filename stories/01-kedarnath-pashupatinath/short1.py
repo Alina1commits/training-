@@ -209,11 +209,9 @@ def main():
     scenes, sfx = build_scenes(segs, total)
     audio, dur = build_audio(voice, sfx, WORK, sfx_scale=0.12)
     if "--audio-only" in sys.argv:
-        import subprocess
+        from engine import finish
         out = os.path.join(OUT, "short1.mp4")
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(WORK, "segs.txt"), "-i", audio,
-                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
-                        "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
+        finish(os.path.join(WORK, "segs.txt"), audio, out, W, H, WORK)
         print("done", out)
         return
     caps = [c for s in segs for c in s["chunks"]]

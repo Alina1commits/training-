@@ -399,3 +399,42 @@ _FILM = None
 
 def _render_job(args):
     return _FILM._render_range(args)
+
+
+# ---------------------------------------------------------------- watermark & final mux
+
+def watermark_png(path, W, H, text="सनातन धर्म कथाएँ", opacity=0.6):
+    """Small '© channel' mark for the top-left corner, white with a soft shadow."""
+    from PIL import ImageDraw, ImageFilter, ImageFont
+    size = int(min(W, H) * 0.036)
+    f_hi = P.font("sans", size)
+    f_c = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", int(size * 0.95))
+    cw = f_c.getlength("© ")
+    tw = int(cw + f_hi.getlength(text)) + 40
+    th = int(size * 2.0)
+    layer = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    y_hi = 4
+    asc_c = f_c.getbbox("©")[3]
+    asc_hi = f_hi.getbbox("स")[3]
+    d.text((10, y_hi + asc_hi - asc_c), "©", font=f_c, fill=(255, 255, 255, 255))
+    d.text((10 + cw, y_hi), text, font=f_hi, fill=(255, 255, 255, 255))
+    shadow = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    shadow.putalpha(layer.getchannel("A").filter(ImageFilter.GaussianBlur(4)).point(lambda v: int(v * 0.8)))
+    out = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    out.alpha_composite(shadow, (2, 3))
+    out.alpha_composite(layer)
+    out.putalpha(out.getchannel("A").point(lambda v: int(v * opacity)))
+    out.save(path)
+    return path
+
+
+def finish(segs_txt, audio, out, W, H, workdir):
+    """Join rendered segments, add the top-left watermark and the final sound."""
+    wm = watermark_png(os.path.join(workdir, "watermark.png"), W, H)
+    m = int(min(W, H) * 0.035)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", segs_txt, "-i", wm, "-i", audio,
+                    "-filter_complex", f"[0:v][1:v]overlay={m}:{m},format=yuv420p[v]", "-map", "[v]", "-map", "2:a",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-shortest", "-movflags", "+faststart", out], check=True)
+    return out

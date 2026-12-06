@@ -257,14 +257,12 @@ SFX_SCALE = 0.12  # bells and effects kept very low so the narration is always c
 
 
 def audio_only(name):
-    """Rebuild only the sound and put it on the already rendered picture (no re-render)."""
-    import subprocess
+    """Rebuild the sound (quiet effects) and add the watermark on the already rendered picture."""
+    from engine import finish
     film, voice, sfx, chapters, work = assemble(name)
     audio, _ = build_audio(voice, sfx, work, sfx_scale=SFX_SCALE)
     out = os.path.join(HERE, "out", f"{name}.mp4")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(work, "segs.txt"), "-i", audio,
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
-                    "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
+    finish(os.path.join(work, "segs.txt"), audio, out, film.W, film.H, work)
     print("done", out)
 
 
