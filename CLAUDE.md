@@ -21,6 +21,7 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 - **Hindi voice + Hindi captions burned into the video**, timed to the pauses in the speech, cream paper strip, centre y≈1390.
 - Hook in the first 3 s, with big text on screen from frame 0.
 - Ending: a question to the viewer, then a comment prompt ("कमेंट में लिखिए — जय …"), then like, share and **follow** (episode 3 said "वीडियो अच्छा लगा तो लाइक कीजिए, शेयर कीजिए, और फ़ॉलो ज़रूर कीजिए!"), with like / share / follow buttons popping in on screen (from episode 3 on; Unakoti doesn't have it).
+- **Thumbnail first frame:** the user supplies a thumbnail image per temple. Wait for it before building a reel. Put it at the start of the reel, held 0.5 s, with `thumbnails/first_frame.py REEL_DIR IMAGE <Name>_Reel_Hindi.mp4`. That script also shifts the .srt files by 0.5 s and does the two-pass loudnorm; run `make_subs.py` first. Keep the image as `upload/thumbnail_source.*`.
 - Aim for 60–75 s.
 - Present legends as legends ("मान्यता है…", "माना जाता है…"). Check dates and sizes against sources and list them in the upload kit.
 - Deliverables in the episode folder: `<Name>_Reel_Hindi.mp4`, and in `upload/`: cover_1080x1920.png, hi + en .srt, and UPLOAD_KIT.md (titles mixing Hindi with English keywords, description, hashtags, tags, pinned comment, Instagram caption).
