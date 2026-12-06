@@ -34,6 +34,7 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 3. Lepakshi (Andhra Pradesh): male, Pratham 0.88, 56.6 s. Loudness: use two-pass loudnorm (one pass left true peak at -1.34)
 4. Tanot Mata (Jaisalmer): male, Pratham 0.88, 68.5 s
 5. Bijli Mahadev (Kullu): female, Priyamvada 0.85, 72.4 s
-6. Manakamana (Gorkha, Nepal): male, Pratham 0.88, 71.9 s (legend, old 3-hour trek, 1998 cable car)
+6. Manakamana (Gorkha, Nepal): male, Pratham 0.88, 71.9 s (legend, old 3-hour trek, 1998 cable car); user thumbnail added as first frame (72.4 s)
+7. Chausath Yogini, Hirapur (Odisha): male, Pratham 0.88, 67.5 s with the user's thumbnail as first frame
 
 Ideas suggested to the user: Ramappa, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
