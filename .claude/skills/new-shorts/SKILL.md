@@ -68,3 +68,7 @@ copying the structure of the latest episode (currently `hirapur-reel/`: `voice.p
 
 ## Keep the rules current
 Keep CLAUDE.md current: any feedback the user gives during a reel becomes a rule in CLAUDE.md (and here if it changes the steps), committed and pushed right away.
+
+
+## Standard style (user's choice, Dec 2026)
+Build every new reel as full low-poly 3D model animation with `look/poly3d.py` (see kedareshwar-reel/kedareshwar.py for the pattern: sets, characters, `Camera`, `render`, `glow_behind`, then `look.finish` and captions). 30 fps, a moving 3D camera in every scene.
