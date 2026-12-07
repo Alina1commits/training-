@@ -16,17 +16,18 @@ from PIL import Image, ImageDraw, ImageFilter
 W, H = 1080, 1920
 
 
-def grade(arr, sat=1.3, contrast=1.08, warmth=0.05, lift=0):
+def grade(arr, sat=1.05, contrast=1.04, warmth=0.04, lift=0, exposure=0.9):
     lum = arr @ np.array([0.299, 0.587, 0.114], np.float32)
     arr = lum[..., None] + (arr - lum[..., None]) * sat
     arr = (arr - 128) * contrast + 128 + lift
+    arr = arr * exposure
     arr[..., 0] *= 1 + warmth
     arr[..., 1] *= 1 + warmth * 0.35
     arr[..., 2] *= 1 - warmth * 0.5
     return arr
 
 
-def bloom(arr, thresh=190, strength=0.5):
+def bloom(arr, thresh=200, strength=0.32):
     small = Image.fromarray(np.uint8(np.clip(arr, 0, 255))).resize((W // 4, H // 4), Image.BILINEAR)
     s = np.asarray(small, np.float32)
     lum = s.max(axis=2, keepdims=True)
@@ -59,7 +60,7 @@ def add_flare(arr, x, y, k):
     xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + n), min(H, y0 + n)
     if xa >= xb or ya >= yb:
         return arr
-    arr[ya:yb, xa:xb] += sp[ya - y0:yb - y0, xa - x0:xb - x0] * k
+    arr[ya:yb, xa:xb] += sp[ya - y0:yb - y0, xa - x0:xb - x0] * k * 0.75
     return arr
 
 

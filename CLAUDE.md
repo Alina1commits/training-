@@ -52,6 +52,7 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 - **Warm golden-hour light** in the main scenes, with **drifting light particles**: diya sparks, petals, incense smoke.
 - **Key moments** (darshan reveal, legend's climax) get a **light flare or a burst of colour**.
 - **Text large and high-contrast: white or gold with a dark outline.**
+- **Not too bright (user's feedback on Gosaikunda):** keep the defaults in `look/look.py` (exposure 0.9, saturation 1.05, bloom 0.32, flares at 0.75): colourful but a little toned down, no white glare.
 - Implementation: the shared `look/look.py` (bloom + saturation/warm grade, particles, flares, rim light); call it in every reel's `frame()` before the captions are drawn.
 
 ## Format of each reel

@@ -15,6 +15,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(1, os.path.join(HERE, '..', 'muktinath-reel'))
 sys.path.insert(2, os.path.join(HERE, '..', 'unakoti-reel'))
 sys.path.insert(3, os.path.join(HERE, '..', 'lepakshi-reel'))
+sys.path.insert(4, os.path.join(HERE, '..', 'look'))
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -23,6 +24,8 @@ import gk_timeline as TL
 import render as mk
 import unakoti as uk
 import lepakshi as lp
+import look
+from lowpoly import lowpoly, rim_light
 from paper import (FONT_SANS, FONT_SERIF, H, W, Layer, chip, circle_pts, clamp, ease, ease_back, ease_out, flags_layer,
                    lerp, make_layer, mountain_items, paper_text, paste, rect, sky_bands, cloud_shapes)
 
@@ -58,7 +61,7 @@ def draw_caption(canvas, t):
 
 
 # ------------------------------------------------------------------ the Shiva character (expressive face)
-SKIN, SKIN_D, HAIR, NEEL = (126, 166, 204), (98, 136, 178), (46, 32, 30), (28, 58, 150)
+SKIN, SKIN_D, HAIR, NEEL = (78, 138, 214), (52, 104, 186), (40, 24, 30), (22, 40, 140)
 SS = 2  # supersample
 
 
@@ -117,6 +120,9 @@ def shiva_img(mood='calm', blue=0.0, blink=0.0, arm=False, bowl=False):
     d.ellipse(E(350, 205, 130, 70), fill=HAIR)
     d.ellipse(E(350, 140, 80, 70), fill=HAIR)
     d.ellipse(E(350, 85, 46, 40), fill=HAIR)
+    base = im
+    im = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))   # crisp features layer on top of the low-poly base
+    d = ImageDraw.Draw(im)
     d.ellipse(E(440, 120, 34, 34), fill=(246, 240, 220))
     d.ellipse(E(452, 112, 30, 30), fill=HAIR)
     # tripundra (ash lines) + third eye
@@ -170,13 +176,19 @@ def shiva_img(mood='calm', blue=0.0, blink=0.0, arm=False, bowl=False):
         d.chord(E(350, 460, 92, 60), 0, 180, fill=(132, 84, 44))
         d.ellipse(E(350, 460, 92, 18), fill=(80, 200, 90))
         d.ellipse(E(350, 545, 70, 40), fill=SKIN_D)
-    im = im.resize((w, h), Image.LANCZOS)
-    a = im.getchannel('A')
-    sh = Image.new('RGBA', (w, h), (20, 14, 10, 0))
-    sh.putalpha(a.filter(ImageFilter.GaussianBlur(8)).point(lambda v: int(v * 0.45)))
-    out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-    out.alpha_composite(sh, (10, 14))
-    out.alpha_composite(im)
+    base = lowpoly(base.resize((w, h), Image.LANCZOS), cell=22, seed=7, shade=0.14)
+    base.alpha_composite(im.resize((w, h), Image.LANCZOS))
+    fig = rim_light(base, (255, 200, 90), spread=15, blur=14, strength=1.6)
+    # golden aura disc behind the head
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    rr = np.sqrt((xx - 350) ** 2 + (yy - 260) ** 2)
+    aura = np.clip(1.15 - rr / 300, 0, 1) ** 1.4
+    ring = np.exp(-((rr - 250) / 10) ** 2) * 0.9
+    al = np.clip(aura * 200 + ring * 255, 0, 255)
+    halo = np.zeros((h, w, 4), np.uint8)
+    halo[..., 0], halo[..., 1], halo[..., 2], halo[..., 3] = 255, 205, 90, al.astype(np.uint8)
+    out = Image.fromarray(halo, 'RGBA')
+    out.alpha_composite(fig)
     return out
 
 
@@ -199,9 +211,9 @@ def lake_layer(rx=400, ry=120):
     w, h = 2 * rx + 200, 2 * ry + 160
     cx, cy = w / 2, h / 2
     return make_layer(w, h, [
-        {'color': '#6f6a5e', 'shapes': [('poly', circle_pts(cx, cy + 10, rx + 70, 60, ry + 50))]},
-        {'color': '#1f8f9a', 'shapes': [('poly', circle_pts(cx, cy, rx, 60, ry))], 'shadow': (0, -6, 8, 0.35)},
-        {'color': '#4fc6c4', 'alpha': 0.8, 'shapes': [('poly', circle_pts(cx - 40, cy - 20, rx * 0.7, 50, ry * 0.55))], 'shadow': None},
+        {'color': '#b8862a', 'shapes': [('poly', circle_pts(cx, cy + 10, rx + 70, 60, ry + 50))]},
+        {'color': '#0fb2b8', 'shapes': [('poly', circle_pts(cx, cy, rx, 60, ry))], 'shadow': (0, -6, 8, 0.35)},
+        {'color': '#5fe6dc', 'alpha': 0.85, 'shapes': [('poly', circle_pts(cx - 40, cy - 20, rx * 0.7, 50, ry * 0.55))], 'shadow': None},
         {'color': '#a8e6e0', 'alpha': 0.7, 'shapes': [('poly', rect(cx - 220, cy - 30, cx - 60, cy - 24)), ('poly', rect(cx + 40, cy + 10, cx + 200, cy + 16))], 'shadow': None},
     ], seed=61, ss=2, shadow=(6, 10, 8, 0.4))
 
@@ -236,16 +248,16 @@ def build_assets():
     A['trishul'] = uk.A['trishul']
     A['stars'] = uk.A['stars']
     BANDS = [380, 720, 980, 1180]
-    A['sky_night'] = sky_bands(['#0d1330', '#17204a', '#22306a', '#2e4282', '#46609a'], BANDS, seed=71)
-    A['sky_day'] = sky_bands(['#3f86c9', '#5f9bd4', '#8fbbe2', '#c3dcee', '#eef0e6'], BANDS, seed=72)
-    A['sky_dawn'] = sky_bands(['#3b3f78', '#6d5b8f', '#c47a86', '#f0a77a', '#f8d6a0'], BANDS, seed=73)
-    A['sky_sea'] = sky_bands(['#120c24', '#1e1640', '#2b1f58', '#3c2a66', '#54306a'], BANDS, seed=74)
-    A['m_far'] = make_layer(W + 160, 1500, mountain_items(W + 160, 1500, 700, 520, '#a9b9d2', 31, '#f6f7f9', 600, shade='#95a6c2'), seed=31)
-    A['m_mid'] = make_layer(W + 160, 1500, mountain_items(W + 160, 1500, 860, 360, '#7d7f86', 32, '#eef1f4', 760, shade='#6c6e76'), seed=32)
-    A['n_far'] = make_layer(W + 160, 1500, mountain_items(W + 160, 1500, 700, 520, '#3a4466', 31, '#9aa3c0', 600, shade='#323b5a'), seed=31)
-    A['n_mid'] = make_layer(W + 160, 1500, mountain_items(W + 160, 1500, 860, 360, '#26304a', 32, '#6e7896', 760, shade='#202840'), seed=32)
-    A['shore'] = make_layer(W + 80, 700, [{'color': '#6b6458', 'shapes': [('poly', [(x, 60 + 30 * math.sin(x / 90) + 12 * math.sin(x / 23)) for x in range(-40, W + 120, 20)] + [(W + 120, 800), (-40, 800)])]}], seed=75)
-    A['n_shore'] = make_layer(W + 80, 700, [{'color': '#2a2c3a', 'shapes': [('poly', [(x, 60 + 30 * math.sin(x / 90) + 12 * math.sin(x / 23)) for x in range(-40, W + 120, 20)] + [(W + 120, 800), (-40, 800)])]}], seed=75)
+    A['sky_night'] = sky_bands(['#2a0f4a', '#4a1a6a', '#8a2a6a', '#d0505a', '#ff9a4a'], BANDS, seed=71)
+    A['sky_day'] = sky_bands(['#0f7f9a', '#1fa3b4', '#4fc6c4', '#ffd27a', '#ffe9b0'], BANDS, seed=72)
+    A['sky_dawn'] = sky_bands(['#8a1a2a', '#c8402a', '#f07a2a', '#ffb43a', '#ffe08a'], BANDS, seed=73)
+    A['sky_sea'] = sky_bands(['#3a0a2a', '#5e1238', '#8a1a3a', '#b8302e', '#e0602a'], BANDS, seed=74)
+    A['m_far'] = make_layer(W + 160, 1500, mountain_items(W + 160, 1500, 700, 520, '#f0a070', 31, '#ffd8a0', 600, shade='#d47e58'), seed=31)
+    A['m_mid'] = make_layer(W + 160, 1500, mountain_items(W + 160, 1500, 860, 360, '#9a3a4a', 32, '#ffc890', 760, shade='#7e2a3c'), seed=32)
+    A['n_far'] = make_layer(W + 160, 1500, mountain_items(W + 160, 1500, 700, 520, '#c06a6a', 31, '#ffd8c0', 600, shade='#a05058'), seed=31)
+    A['n_mid'] = make_layer(W + 160, 1500, mountain_items(W + 160, 1500, 860, 360, '#5a1a4a', 32, '#e8a0a0', 760, shade='#4a123c'), seed=32)
+    A['shore'] = make_layer(W + 80, 700, [{'color': '#8a3a22', 'shapes': [('poly', [(x, 60 + 30 * math.sin(x / 90) + 12 * math.sin(x / 23)) for x in range(-40, W + 120, 20)] + [(W + 120, 800), (-40, 800)])]}], seed=75)
+    A['n_shore'] = make_layer(W + 80, 700, [{'color': '#5a1a2a', 'shapes': [('poly', [(x, 60 + 30 * math.sin(x / 90) + 12 * math.sin(x / 23)) for x in range(-40, W + 120, 20)] + [(W + 120, 800), (-40, 800)])]}], seed=75)
     A['lake'] = lake_layer()
     A['lake_s'] = lake_layer(170, 55)
     A['sea'] = make_layer(W + 80, 900, [{'color': '#1b2c6a', 'shapes': [('poly', [(x, 40 + 18 * math.sin(x / 70)) for x in range(-40, W + 120, 20)] + [(W + 120, 1000), (-40, 1000)])]},
@@ -261,8 +273,8 @@ def build_assets():
     A['g_throat'] = uk.glow_arr(540, 990, 160, (90, 130, 255))
     A['g_flash'] = uk.glow_arr(760, 700, 520, (210, 225, 255))
     # text
-    A['t_title'] = paper_text('गोसाइँकुण्ड', 190, '#7fd6d0', outline=('#0d2a3a', 11))
-    A['q_tri'] = chip('शिव के त्रिशूल से बनी झील?', size=62, bg='#f6ecd6', fg='#1d2b5a', seed=81, tilt=-1.5)
+    A['t_title'] = paper_text('गोसाइँकुण्ड', 200, '#ffd23a', path=FONT_SANS, outline=('#3a0a0a', 13))
+    A['q_tri'] = paper_text('शिव के त्रिशूल से बनी झील?', 84, '#ffffff', path=FONT_SANS, outline=('#3a0a0a', 9))
     A['chip_lore'] = chip('कथा', size=46, bg='#2b3358', fg='#f6ecd6', seed=82, tilt=2)
     A['chip_lore2'] = chip('मान्यता', size=46, bg='#2b3358', fg='#f6ecd6', seed=83, tilt=-2)
     A['chip_manthan'] = chip('समुद्र मंथन', size=60, bg='#f6ecd6', fg='#1d2b5a', seed=84, tilt=1.5)
@@ -272,14 +284,14 @@ def build_assets():
     A['chip_place'] = chip('रसुवा, नेपाल', size=62, bg='#f6ecd6', fg='#6b1d10', seed=88, tilt=1.5)
     A['chip_alt'] = chip('लगभग 4,380 मीटर', size=60, bg='#d9a43b', fg='#2b1a0c', seed=89, tilt=-1.5)
     A['chip_janai'] = chip('जनै पूर्णिमा (अगस्त)', size=58, bg='#f6ecd6', fg='#6b1d10', seed=90, tilt=-1)
-    A['n_10k'] = paper_text('10,000+', 170, '#f6ecd6', path=FONT_SANS, outline=('#3b1408', 10))
+    A['n_10k'] = paper_text('10,000+', 190, '#ffd23a', path=FONT_SANS, outline=('#3a0a0a', 12))
     A['chip_yearly'] = chip('श्रद्धालु हर साल', size=56, bg='#2b3358', fg='#f6ecd6', seed=91, tilt=1.5)
     A['chip_np'] = chip('नेपाल', size=62, bg='#b3261e', fg='#f6ecd6', seed=92, tilt=-2)
     A['chip_in'] = chip('भारत', size=62, bg='#e8892b', fg='#f6ecd6', seed=93, tilt=2)
-    A['plus'] = paper_text('+', 90, '#f6ecd6', path=FONT_SANS, outline=('#3b1408', 6))
+    A['plus'] = paper_text('+', 100, '#ffffff', path=FONT_SANS, outline=('#3a0a0a', 7))
     A['chip_kumbh'] = chip('कुंभेश्वर मंदिर, पाटन', size=58, bg='#f6ecd6', fg='#6b1d10', seed=94, tilt=-1.5)
     A['chip_lake'] = chip('गोसाइँकुण्ड', size=52, bg='#1f8f9a', fg='#f6ecd6', seed=95, tilt=1.5)
-    A['q1'] = paper_text('इतनी ऊँचाई चढ़कर', 92, '#1d2b5a', path=FONT_SANS, shadow=(3, 4, 3, 0.3))
+    A['q1'] = paper_text('इतनी ऊँचाई चढ़कर', 96, '#ffffff', path=FONT_SANS, outline=('#3a0a0a', 9))
     A['q2'] = paper_text('डुबकी लगाएँगे?', 108, '#e8892b', path=FONT_SANS, outline=('#6b1d10', 6))
     A['c_har'] = paper_text('हर हर महादेव', 100, '#b3261e', path=FONT_SERIF, shadow=(3, 4, 3, 0.3))
 
@@ -325,11 +337,13 @@ def water_burst(c, cx, base, t, t0, h=700):
 # ------------------------------------------------------------------ scenes
 def s0(t, D):  # "Gosaikunda!" ... did you know Shiva made this lake with his trishul?
     c = new_canvas()
-    peaks(c, night=True, drift=ease(t / D))
+    peaks(c, sky='sky_dawn', drift=ease(t / D))
     c = uk.add_glow(c, A['g_lake'], 0.35 + 0.1 * math.sin(t * 3))
-    A['n_shore'].draw(c, -40, 1120)
+    A['shore'].draw(c, -40, 1120)
     A['lake'].draw_center(c, 540, 1180)
     tq = line_t('hook', 1)
+    if t < cap_t('शिव ने अपने') + 0.3:
+        draw_shiva(c, 540, 780, 0.62, 'calm', 1.0, t)
     td = cap_t('शिव ने अपने') + 0.3
     if t > td:
         u = ease((t - td) / 0.7)
@@ -400,7 +414,7 @@ def s3(t, D):  # he strikes the Himalaya with his trishul; water bursts out
 def s4(t, D):  # it became Gosaikunda lake: Rasuwa, Nepal, ~4,380 m
     c = new_canvas()
     p = ease(t / D)
-    peaks(c, drift=p)
+    peaks(c, sky='sky_dawn', drift=p)
     lay, x0, y0 = flags_layer((-40, 180), (1120, 300), 100, t, n=16)
     lay.draw(c, x0, y0)
     A['shore'].draw(c, -40, 1100)
@@ -506,9 +520,9 @@ def s7(t, D):  # CTA: will you climb this high and take a dip?
 
 def cover_frame():
     c = new_canvas()
-    peaks(c, night=True)
+    peaks(c, sky='sky_dawn')
     c = uk.add_glow(c, A['g_lake'], 0.45)
-    A['n_shore'].draw(c, -40, 1120)
+    A['shore'].draw(c, -40, 1120)
     A['lake'].draw_center(c, 540, 1180)
     draw_shiva(c, 540, 760, 0.62, 'calm', 1.0, 0.5)
     A['t_title'].draw_center(c, 540, 330)
@@ -541,6 +555,28 @@ def scene_frame(k, t):
     return camera(SCENES[k](lt, D), k, clamp(lt / D))
 
 
+def key_moments():
+    td = cap_t('शिव ने अपने') + 0.3 + 0.65             # trishul hits the lake
+    tb = cap_t('और पानी की धार') - 0.25               # the strike
+    return [(td, 540, 1180, 1.15), (tb, 760, 1000, 1.05), (B[4] + 0.1, 540, 1150, 0.8), (B[6] + 3.2, 330, 1250, 0.7)]
+
+
+KINDS = {0: ('sparks',), 1: ('smoke',), 2: ('sparks', 'smoke'), 3: ('sparks',), 4: ('petals', 'sparks'),
+         5: ('petals',), 6: ('sparks',), 7: ('petals', 'sparks')}
+
+
+def finish(img, t):
+    k = max(i for i in range(len(SCENES)) if B[i] <= t)
+    fl, bk = [], 0.0
+    for tk, x, y, amp in key_moments():
+        u = t - tk
+        if -0.1 < u < 1.4:
+            e = amp * math.exp(-max(0.0, u) / 0.35) * clamp((u + 0.1) / 0.1)
+            fl.append((x, y, e))
+            bk = max(bk, 0.5 * e if amp > 1.1 else 0.0)
+    return look.finish(img, t, KINDS.get(k, ('sparks',)), fl, bk, seed=k)
+
+
 def frame(t):
     k = max(i for i in range(len(SCENES)) if B[i] <= t)
     nb = B[k + 1] if k + 1 < len(SCENES) else None
@@ -549,7 +585,7 @@ def frame(t):
     elif k > 0 and t < B[k] + TR / 2:
         kp, kn = k - 1, k
     else:
-        img = scene_frame(k, t)
+        img = finish(scene_frame(k, t), t)
         draw_caption(img, t)
         return img.convert('RGB')
     b = B[kn]
@@ -564,7 +600,7 @@ def frame(t):
     out[fib] = (251, 246, 234)
     sh = np.clip((edge[None, :] - 7 - yy) / 40, 0, 1)
     out *= np.where(yy < edge[None, :] - 7, 1 - 0.35 * (1 - sh), 1)[..., None]
-    img = Image.fromarray(np.uint8(np.clip(out, 0, 255)), 'RGB').convert('RGBA')
+    img = finish(Image.fromarray(np.uint8(np.clip(out, 0, 255)), 'RGB'), t)
     draw_caption(img, t)
     return img.convert('RGB')
 
@@ -581,7 +617,9 @@ def main():
         return
     if sys.argv[1] == 'cover':
         mk.NO_POPS = True
-        cover_frame().convert('RGB').save(sys.argv[2])
+        c = cover_frame()
+        c = look.finish(c, 0.5, ('sparks', 'petals'), [(540, 560, 0.9)], 0.0)
+        c.convert('RGB').save(sys.argv[2])
         return
     out = sys.argv[2]
     n = int(round(DUR * FPS))
