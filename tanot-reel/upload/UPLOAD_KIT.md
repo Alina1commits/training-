@@ -1,7 +1,9 @@
-# Upload kit: Tanot Mata reel (episode 4, remake)
+# Upload kit: Tanot Mata reel (episode 4, remake, redone Dec 2026 in the new standard style)
+
+New version: 2D cartoon jawans, goddess and king on paper-cut desert backgrounds, bright colours, hook first (1965 lines, then "तनोट माता!"). Same Kokoro voice and script. Re-upload in place of the earlier remake.
 
 Files:
-- `../TanotMata_Reel_Hindi.mp4`: the reel (48.7 s, 9:16, male Hindi voice (Kokoro hm_omega, free for commercial use), Hindi captions burned in, channel watermark). The first 0.5 s is the title card, so you can pick it as the thumbnail.
+- `../TanotMata_Reel_Hindi.mp4`: the reel (about 48.7 s with the title-card first frame, 9:16, male Hindi voice (Kokoro hm_omega, free for commercial use), Hindi captions burned in, channel watermark). The first 0.5 s is the title card, so you can pick it as the thumbnail.
 - `cover_1080x1920.png` (= `thumbnail_1080x1920.png`): the paper-cut title card / Instagram cover
 - `TanotMata_Reel.hi.srt`, `TanotMata_Reel.en.srt`: subtitles in Hindi and English (already shifted for the 0.5 s first frame)
 
@@ -13,11 +15,11 @@ Other options: `यहाँ पुजारी हैं BSF जवान! 🙏
 
 ## YouTube description
 ```
-तनोट माता! 🙏 1965… यहाँ लगभग 3000 गोले बरसे… पर मान्यता है, मंदिर के पास गिरा एक भी गोला नहीं फटा! आज भी कई बिना फटे गोले यहाँ संग्रहालय में रखे हैं।
+1965… यहाँ लगभग 3000 गोले बरसे… पर मान्यता है, मंदिर के पास गिरा एक भी गोला नहीं फटा! ये है तनोट माता! 🙏 आज भी कई बिना फटे गोले यहाँ संग्रहालय में रखे हैं।
 जैसलमेर (राजस्थान) से लगभग 120 किमी दूर, पाकिस्तान सीमा के पास। और यहाँ के पुजारी हैं — BSF के जवान! युद्ध के बाद से सीमा सुरक्षा बल ही मंदिर की देखभाल करता है।
 मान्यता है, लगभग 1200 साल पहले भाटी राजा तनु राव ने ये मंदिर बनवाया। तनोट माता को हिंगलाज माता का रूप माना जाता है। 1971 में पास ही लोंगेवाला की लड़ाई जीती गई, और यहाँ विजय स्तंभ बना।
 
-Tanot Mata Temple, Jaisalmer (Rajasthan): near the India–Pakistan border, where it is believed none of the shells that fell near the temple in 1965 exploded. Today BSF jawans serve as its priests. A paper-cut animated story.
+Tanot Mata Temple, Jaisalmer (Rajasthan): near the India–Pakistan border, where it is believed none of the shells that fell near the temple in 1965 exploded. Today BSF jawans serve as its priests. A 2D animated story.
 
 👇 क्या आप जवानों के साथ आरती करेंगे? कमेंट में लिखिए "जय तनोट माता"!
 👍 लाइक कीजिए, शेयर कीजिए, और ऐसे ही पवित्र धामों के लिए फ़ॉलो / सब्सक्राइब ज़रूर कीजिए।
@@ -38,7 +40,7 @@ This video is our original work. Re-uploading or reusing it without permission i
 
 ## Tags
 ```
-tanot mata, tanot mata temple, tanot mata jaisalmer, tanot mata mandir, tanot mata story, tanot mata 1965, tanot mata bsf, unexploded shells temple, india pakistan border temple, longewala, jaisalmer temple, rajasthan temple, hinglaj mata, bsf priests, तनोट माता, तनोट माता मंदिर, paper cut animation, hindi story
+tanot mata, tanot mata temple, tanot mata jaisalmer, tanot mata mandir, tanot mata story, tanot mata 1965, tanot mata bsf, unexploded shells temple, india pakistan border temple, longewala, jaisalmer temple, rajasthan temple, hinglaj mata, bsf priests, तनोट माता, तनोट माता मंदिर, 2d animation, cartoon, hindi story
 ```
 
 ## Pinned comment
@@ -52,10 +54,10 @@ tanot mata, tanot mata temple, tanot mata jaisalmer, tanot mata mandir, tanot ma
 तनोट माता! 🙏 1965 में 3000 गोले… और मान्यता है, मंदिर के पास एक भी नहीं फटा! 🇮🇳
 जैसलमेर | पाकिस्तान सीमा के पास | यहाँ के पुजारी हैं BSF जवान
 क्या आप जवानों के साथ आरती करेंगे? कमेंट में "जय तनोट माता" लिखिए 👇 और फ़ॉलो करें!
-Voice: Kokoro TTS, Apache 2.0
+Voice: Kokoro TTS (hm_omega), Apache 2.0
 © Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 
-#tanotmata #jaisalmer #bsf #rajasthan #indianarmy #longewala #reels #animation #papercut
+#tanotmata #jaisalmer #bsf #rajasthan #indianarmy #longewala #reels #2danimation #cartoon
 ```
 
 ## Checklist when publishing

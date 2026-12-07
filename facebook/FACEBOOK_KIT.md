@@ -85,14 +85,14 @@ First comment:
 अगला वीडियो: तनोट माता, जहाँ 1965 में गिरे गोले फटे ही नहीं! 👇🙏
 ```
 
-## 4. Tanot Mata
+## 4. Tanot Mata (2D redo, Dec 2026: post the new file)
 Caption:
 ```
 1965 में 3000 गोले… और मान्यता है, मंदिर के पास एक भी नहीं फटा! 🇮🇳 ये है तनोट माता, जैसलमेर 🙏
 पाकिस्तान सीमा के पास • युद्ध के गोलों का संग्रहालय • यहाँ के पुजारी हैं BSF जवान
 क्या आप जवानों के साथ आरती करेंगे? कमेंट में लिखिए "जय तनोट माता" 👇
 लाइक, शेयर और पेज फ़ॉलो ज़रूर करें!
-Voice: Kokoro TTS, Apache 2.0
+Voice: Kokoro TTS (hm_omega), Apache 2.0
 © Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 
 #TanotMata #Jaisalmer #BSF #Rajasthan #IndianArmy #तनोटमाता #Reels
