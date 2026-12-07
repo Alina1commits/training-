@@ -1,0 +1,74 @@
+[
+ {
+  "file": "audio_user/F/line_00.wav",
+  "text": "अयोध्या के एक राम मंदिर में… श्रीलंका का पत्थर?",
+  "mood": "question",
+  "dur": 2.937
+ },
+ {
+  "file": "audio_user/F/line_01.wav",
+  "text": "ये है सीता अम्मन मंदिर, श्रीलंका!",
+  "mood": "excite",
+  "dur": 2.203
+ },
+ {
+  "file": "audio_user/F/line_02.wav",
+  "text": "मान्यता है, यही है अशोक वाटिका… जहाँ रावण ने माता सीता को क़ैद रखा।",
+  "mood": "mystery",
+  "dur": 4.888
+ },
+ {
+  "file": "audio_user/F/line_03.wav",
+  "text": "नुवारा एलिया की पहाड़ियों में, चाय के बागानों के बीच।",
+  "mood": "neutral",
+  "dur": 3.439
+ },
+ {
+  "file": "audio_user/F/line_04.wav",
+  "text": "कहते हैं, यहीं हनुमान जी ने सीता माता को, श्रीराम की अंगूठी दी।",
+  "mood": "surprise",
+  "dur": 4.136
+ },
+ {
+  "file": "audio_user/F/line_05.wav",
+  "text": "मंदिर के पास बहती इस धारा में, सीता माता स्नान करती थीं।",
+  "mood": "devotion",
+  "dur": 4.235
+ },
+ {
+  "file": "audio_user/F/line_06.wav",
+  "text": "और पत्थर पर ये गोल निशान… हनुमान जी के पैरों के निशान माने जाते हैं!",
+  "mood": "surprise",
+  "dur": 4.511
+ },
+ {
+  "file": "audio_user/F/line_07.wav",
+  "text": "यहाँ की मिट्टी काली है… कहते हैं, हनुमान जी की लगाई आग से।",
+  "mood": "mystery",
+  "dur": 4.284
+ },
+ {
+  "file": "audio_user/F/line_08.wav",
+  "text": "लगभग सौ साल पहले, इसी धारा में तीन मूर्तियाँ मिलीं।",
+  "mood": "neutral",
+  "dur": 3.841
+ },
+ {
+  "file": "audio_user/F/line_09.wav",
+  "text": "और दो हज़ार इक्कीस में, इसी धारा का एक पत्थर, अयोध्या ले जाया गया!",
+  "mood": "excite",
+  "dur": 4.785
+ },
+ {
+  "file": "audio_user/F/line_10.wav",
+  "text": "क्या आप अशोक वाटिका देखने जाएँगे?",
+  "mood": "question",
+  "dur": 2.17
+ },
+ {
+  "file": "audio_user/F/line_11.wav",
+  "text": "जय सीता माता लिखिए, और फ़ॉलो कीजिए!",
+  "mood": "excite",
+  "dur": 2.417
+ }
+]

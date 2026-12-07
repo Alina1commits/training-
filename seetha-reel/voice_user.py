@@ -43,6 +43,13 @@ VERSIONS = {
           'highpass=f=110,equalizer=f=250:t=q:w=1.0:g=-2,equalizer=f=420:t=q:w=1.2:g=-2,'
           'equalizer=f=3000:t=q:w=1.0:g=3.5,treble=g=3:f=8500,deesser=i=0.5:m=0.5:f=0.5,'
           'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120:makeup=2:knee=6,alimiter=limit=0.9:attack=3:release=50',
+    # gentle versions (user: E sounded distorted) — natural voice, no pitch shift unless named
+    'F': 'highpass=f=80,equalizer=f=350:t=q:w=1.2:g=-1.5,acompressor=threshold=-20dB:ratio=2:attack=10:release=150:makeup=1.5',
+    'G': 'highpass=f=80,equalizer=f=350:t=q:w=1.2:g=-1.5,equalizer=f=3000:t=q:w=1.0:g=2,treble=g=1.5:f=9000,'
+         'deesser=i=0.3,acompressor=threshold=-20dB:ratio=2:attack=10:release=150:makeup=1.5',
+    'H': 'rubberband=pitch=1.0595:formant=preserved:pitchq=consistency:transients=mixed:detector=soft,'
+         'highpass=f=80,equalizer=f=350:t=q:w=1.2:g=-1.5,equalizer=f=3000:t=q:w=1.0:g=1.5,'
+         'acompressor=threshold=-20dB:ratio=2:attack=10:release=150:makeup=1.5',
     'C': EQ + ',aecho=0.8:0.85:38|71|113:0.22|0.14|0.08',
 }
 
@@ -51,12 +58,12 @@ def ff(args):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + args, check=True)
 
 
-def clean_full():
+def clean_full(gentle=False):
     out = os.path.join(HERE, 'build/user_dn.wav')
-    ff(['-i', RAW, '-ac', '1', '-ar', str(SR), '-af', 'highpass=f=80,afftdn=nr=20:nf=-55:tn=1,afftdn=nr=8:nf=-60', out])
+    ff(['-i', RAW, '-ac', '1', '-ar', str(SR), '-af', 'highpass=f=70,afftdn=nr=10:nf=-55:tn=1' if gentle else 'highpass=f=80,afftdn=nr=20:nf=-55:tn=1,afftdn=nr=8:nf=-60', out])
     a, sr = sf.read(out)
     a = a * gate_gain(a, sr)                      # breaths and mouth noise in the pauses → silence
-    return a * breath_duck(a, sr)                 # breaths inside lines → ~-28 dB
+    return a * breath_duck(a, sr, -14.0 if gentle else -28.0)   # breaths inside lines pushed down
 
 
 def tighten(x):
@@ -88,7 +95,7 @@ def lufs(path):
 
 
 def main(versions):
-    a = clean_full()
+    a = clean_full(gentle=all(v in 'FGH' for v in versions))
     lines = []
     for i in range(len(LINES)):
         x = tighten(a[int(CUTS[i] * SR):int(CUTS[i + 1] * SR)])
