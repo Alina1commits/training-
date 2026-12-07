@@ -2,6 +2,7 @@
 """The user's own narration → clean, breath-free, studio-sounding lines in three tone versions.
 audio_user/raw/ashok.m4a (iPhone Voice Memos) → audio_user/<V>/line_XX.wav + lines.json (same format as audio_guide).
 Versions:  A = studio warm   B = sweet (soft pitch lift + air)   C = temple glow (A + light hall reverb)
+          D = polished (user's pick: own pitch + modulation, very clean and even, like a clean AI voiceover)
 usage: voice_user.py [A B C]"""
 import json
 import os
@@ -31,6 +32,8 @@ EQ = ('highpass=f=85,'
 VERSIONS = {
     'A': EQ,
     'B': 'rubberband=pitch=1.045:formant=preserved:pitchq=quality,' + EQ + ',aexciter=amount=1.5:drive=4:freq=6000:blend=0',
+    'D': EQ + ',acompressor=threshold=-20dB:ratio=4:attack=3:release=60:makeup=2:knee=6,'
+          'speechnorm=e=6:r=0.0005:l=1,equalizer=f=5000:t=q:w=1.5:g=1.0,alimiter=limit=0.9:attack=2:release=40',
     'C': EQ + ',aecho=0.8:0.85:38|71|113:0.22|0.14|0.08',
 }
 
