@@ -80,3 +80,7 @@ HOOK FIRST, THEN THE INTRO: line 1 = the hook (spoken + big text from frame 0), 
 
 ## Style options (user's choices, Dec 2026)
 - Full low-poly 3D (`look/poly3d.py`), hybrid 3D characters on paper-cut, toon/smooth 3D (`look/raster3d.py`, ~4 s a frame), and **stylized 2D cartoon** (`look/cartoon2d.py`; pattern in `nidhivan-reel/nidhivan2d.py`, `chars2d.py`, `sets2d.py`). The user liked 2D cartoon best for Nidhivan; ask which style if the user has not said.
+
+
+## Standard style (user's choice, Dec 2026, latest: overrides the low-poly 3D section above)
+2D CARTOON characters and props (`look/cartoon2d.py`) on PAPER-CUT backgrounds (`paper.py`). High saturation that is still easy on the eyes (`look.finish(..., vivid=True)`), glow and light only where the scene needs it. Pattern: `gosaikunda-reel/gk_chars2d.py`.
