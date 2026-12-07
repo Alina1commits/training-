@@ -245,7 +245,9 @@ phrase(B[9] + 0.1, [('G', 0.5), ('m', 0.5), ('P', 0.9), ('d', 0.5), ('P', 0.5), 
 phrase(0.4, [('S', 1.2), ('r', 0.6), ('S', 1.6)], 0.07)
 
 # hook: bell with a long cave echo on the name; pillars crack and splash
-place(fx, echo(bell(392, 4.0, 0.3)), 0.05)
+place(drum, pakhawaj(0.5, 58, 0.6), 0.02)
+place(fx, noise(ti(1.4), 30, 200, -1) * env(ti(1.4), 0.05, 0.9) * 0.25, 0.0)
+place(fx, echo(bell(392, 4.0, 0.3)), TL.line('hook', 1)['start'])
 tb = cap('चार खंभे थे') + 1.15
 for i in range(3):
     place(fx, crack(0.4), tb + 0.28 * i)

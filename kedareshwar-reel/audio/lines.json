@@ -2,16 +2,21 @@
  "hook": [
   {
    "file": "audio/hook_00.wav",
+   "text": "कलियुग का अंत?",
+   "dur": 1.202
+  },
+  {
+   "file": "audio/hook_01.wav",
    "text": "केदारेश्वर गुफा!",
    "dur": 1.309
   },
   {
-   "file": "audio/hook_01.wav",
+   "file": "audio/hook_02.wav",
    "text": "यहाँ शिवलिंग के चारों ओर, चार खंभे थे… तीन टूट चुके हैं।",
    "dur": 3.911
   },
   {
-   "file": "audio/hook_02.wav",
+   "file": "audio/hook_03.wav",
    "text": "और मान्यता है… जिस दिन चौथा टूटेगा, उस दिन कलियुग का अंत होगा!",
    "dur": 4.487
   }

@@ -437,14 +437,19 @@ def s0(t, D):  # "Kedareshwar cave!" — four pillars… three have broken
             continue
         u = (tg - (tb + 0.28 * i)) / 0.7
         pil.append(('whole',) if u < 0 else ('fall', clamp(u)))
-    c = cave_render(tg, cam, pil)
+    tn = line_t('hook', 1)
+    shake = 0.02 * math.sin(t * 45) * (1 - clamp((tg - tn) / 0.3)) if tg < tn + 0.3 else 0.0
+    c = cave_render(tg, cam, pil, shake=shake, pE=(0, 0, 0, 0.2 * (1 - clamp((tg - tn) / 0.5))))
     for i in range(3):
         u = tg - (tb + 0.28 * i + 0.7)
         if 0 < u < 1.0:
             x, y = cam.project((PPOS[i][0] * 1.4, WATER, PPOS[i][1]))
             ring2d(c, x, y, 60 + 260 * u, 1 - u)
-    A['t_title'].draw_center(c, 540, 300, scale=1 + 0.025 * math.sin(t * 6))
-    pop(A['t_place'], c, 540, 450, t - 0.5, dur=0.3)
+    if tg < tn:
+        A['t_end'].draw_center(c, 540, 330, scale=1.15 + 0.04 * math.sin(t * 8))
+    else:
+        pop(A['t_title'], c, 540, 300, tg - tn, dur=0.3, scale=1 + 0.025 * math.sin(t * 6))
+        pop(A['t_place'], c, 540, 450, tg - tn - 0.4, dur=0.3)
     pop(A['t_4'], c, 540, 600, t - (cap_t('चार खंभे थे') - B[0]), dur=0.3)
     if tg > tb:
         pop(A['t_3'], c, 540, 735, tg - tb, dur=0.3)
@@ -665,7 +670,7 @@ def cover_frame():
     c = cave_render(0.3, cam, [('whole',)] * 4, pE=(0.15,) * 4)
     A['t_title'].draw_center(c, 540, 300)
     A['t_place'].draw_center(c, 540, 450)
-    chip('4 खंभे… 3 टूट चुके!', size=66, bg='#b3261e', fg='#f6ecd6', seed=150, tilt=2).draw_center(c, 540, 1560)
+    A['t_end'].draw_center(c, 540, 1560, scale=1.1)
     return c
 
 

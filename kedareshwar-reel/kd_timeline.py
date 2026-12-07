@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 L = json.load(open(os.path.join(HERE, 'audio/lines.json'), encoding='utf-8'))
 
 # (part, index, gap before this line)
-ORDER = [('hook', 0, 0.05), ('hook', 1, 0.15), ('hook', 2, 0.25),
+ORDER = [('hook', 0, 0.05), ('hook', 1, 0.2), ('hook', 2, 0.15), ('hook', 3, 0.25),
          ('main', 0, 0.35), ('main', 1, 0.2), ('main', 2, 0.25), ('main', 3, 0.35), ('main', 4, 0.2), ('main', 5, 0.35),
          ('main', 6, 0.3), ('cta', 0, 0.35), ('cta', 1, 0.1)]
 
@@ -84,7 +84,7 @@ def captions():
 
 def scene_bounds():
     s = lambda part, i: line(part, i)['start'] - 0.2
-    b = [0.0, s('hook', 2)] + [s('main', i) for i in range(7)] + [s('cta', 0), DUR]
+    b = [0.0, s('hook', 3)] + [s('main', i) for i in range(7)] + [s('cta', 0), DUR]
     return [round(x, 2) for x in b]
 
 
