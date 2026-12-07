@@ -28,8 +28,6 @@ No copyrighted music, images or paid tools were used.
 
 **Thumbnail:** `out/youtube-thumbnail.jpg` (your image, 1280×720).
 
-**Two versions of the video:** `out/main.mp4` (original, with the watermark) and `out/main-with-thumbnail.mp4` (your image shown in the first 7 seconds). Upload whichever you prefer.
-
 **Title (pick one):**
 1. केदारनाथ और पशुपतिनाथ का रहस्यमयी रिश्ता | पंच केदार की कथा | Kedarnath Pashupatinath Story
 2. महादेव का शरीर केदारनाथ में, शीश नेपाल में? | केदारनाथ–पशुपतिनाथ कथा
