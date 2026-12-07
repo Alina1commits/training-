@@ -37,7 +37,7 @@ copying the structure of the latest episode (currently `hirapur-reel/`: `voice.p
   deity/temple glowing in the centre; saffron / gold / deep red / turquoise, high saturation, nothing dull or muddy;
   bloom around diyas, the deity's face, the shikhara and gold; rim light behind the deity; warm golden-hour light with
   drifting sparks, petals and incense smoke; a flare or burst of colour at the key moments (darshan reveal, legend
-  climax); big white or gold text with a dark outline. Use `look/look.py` in `frame()` before the captions.
+  climax); big white or gold text with a dark outline. Use `look/look.py` (keep its default softer brightness: the user said full brightness is too much; see "Not too bright" in CLAUDE.md) in `frame()` before the captions.
 - **Two styles:** characters are LOW-POLY (`look/lowpoly.py`, faceted and flat-shaded, crisp facial features on top),
   backgrounds are PAPER-CUT (the `paper.py` toolkit). Characters are expressive (blink, show emotion), like `shiva_img()`
   in `gosaikunda-reel/gosaikunda.py`.
@@ -64,3 +64,7 @@ copying the structure of the latest episode (currently `hirapur-reel/`: `voice.p
 7. Send the mp4, thumbnail and .srt files, then paste the upload text in chat as **separate copy blocks**:
    YouTube title, YouTube description, Hashtags, Tags, Pinned comment, Instagram caption.
    Remind: Travel & Events, "not made for kids", pick the first frame as thumbnail, set the Related video.
+
+
+## Keep the rules current
+Keep CLAUDE.md current: any feedback the user gives during a reel becomes a rule in CLAUDE.md (and here if it changes the steps), committed and pushed right away.
