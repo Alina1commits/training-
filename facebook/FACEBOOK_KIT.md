@@ -15,8 +15,9 @@ Facebook works best with few hashtags (5–7), so each caption carries a short s
   when posting on Instagram; then use these captions only for reels already on Instagram.
 
 ## Voice licence warning (monetization)
-- Unakoti and Lepakshi still use the Piper voices (CC BY-NC-SA 4.0: **non-commercial**). Fine on a page that
-  earns nothing; do not include them in Facebook monetization (ads on reels, bonuses) until they are remade with Kokoro.
+- Unakoti still uses the Piper voice (CC BY-NC-SA 4.0: **non-commercial**). Fine on a page that
+  earns nothing; do not include it in Facebook monetization (ads on reels, bonuses) until it is remade with Kokoro.
+  (Lepakshi was remade with Kokoro in Dec 2026: post the new file.)
 - Muktinath uses the vidIQ "Raju" voice: check vidIQ's terms before monetizing it.
 - All others use Kokoro (Apache 2.0): safe to monetize.
 
@@ -67,21 +68,21 @@ First comment:
 उत्तर-पूर्व भारत का ये अनसुना धाम आपको कैसा लगा? 🙏 अगला मंदिर कौन-सा हो? 👇
 ```
 
-## 3. Lepakshi
+## 3. Lepakshi (remake, Kokoro voice)
 Caption:
 ```
-एक खंभा… जो ज़मीन को छूता ही नहीं! 😱 ये है लेपाक्षी, आंध्र प्रदेश 🙏
-लटकता खंभा • जटायु की कथा • 27 फ़ुट का नंदी
-क्या आपने कभी खंभे के नीचे से कपड़ा निकाला है? कमेंट में लिखिए "जय वीरभद्र" 👇
+ये कपड़ा… पत्थर के खंभे के नीचे से आर-पार! 😱 ये है लेपाक्षी, आंध्र प्रदेश 🙏
+लटकता खंभा • अंग्रेज़ इंजीनियर की कहानी • जटायु • 27 फ़ुट का नंदी
+क्या आप भी खंभे के नीचे से कपड़ा निकालेंगे? कमेंट में लिखिए "जय वीरभद्र" 👇
 लाइक, शेयर और पेज फ़ॉलो ज़रूर करें!
-Voice: Piper TTS (pratham), AI4Bharat, CC BY-NC-SA 4.0
+Voice: Kokoro TTS (hm_omega), Apache 2.0
 © Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 
 #Lepakshi #HangingPillar #AndhraPradesh #IndianTemples #लेपाक्षी #Reels
 ```
 First comment:
 ```
-अगला अनसुना धाम कौन-सा देखें — रामप्पा, मसरूर या भोजेश्वर? 👇🙏
+अगला वीडियो: तनोट माता, जहाँ 1965 में गिरे गोले फटे ही नहीं! 👇🙏
 ```
 
 ## 4. Tanot Mata
