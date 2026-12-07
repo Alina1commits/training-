@@ -141,7 +141,11 @@ def face(a, cx, cy, mood="smile", eyes="open", lash=False, iris=(60, 40, 30)):
             if lash:
                 a.line([(cx + ex - 13, cy - 2), (cx + ex - 18, cy - 8)], 2.2)
         for ex in (-28, 28):
-            a.arc(cx + ex, cy - 6, 13, 6, 200, 340, 3)
+            if mood == "sad":  # worried brows: inner ends raised
+                sx = 1 if ex > 0 else -1
+                a.line([(cx + ex - sx * 12, cy - 16), (cx + ex + sx * 14, cy - 6)], 3.4)
+            else:
+                a.arc(cx + ex, cy - 6, 13, 6, 200, 340, 3)
     else:  # calm, gently closed (divine) eyes
         for ex in (-27, 27):
             a.arc(cx + ex, cy + 2, 13, 9, 20, 160, 3.2)
@@ -152,13 +156,15 @@ def face(a, cx, cy, mood="smile", eyes="open", lash=False, iris=(60, 40, 30)):
     if mood == "smile":
         a.arc(cx, cy + 34, 15, 10, 20, 160, 3)
     elif mood == "sad":
-        a.arc(cx, cy + 48, 12, 7, 200, 340, 3)
+        a.arc(cx, cy + 46, 15, 9, 205, 335, 3.4)
+        a.dot(cx + 36, cy + 22, 4, (150, 200, 240))  # a tear
     elif mood == "shout":
         a.dot(cx, cy + 42, 9, (120, 30, 40), outline=INK, w=2)
     else:
         a.line([(cx - 10, cy + 40), (cx + 10, cy + 40)], 3)
-    a.blush(cx - 44, cy + 28, 12, 7)
-    a.blush(cx + 44, cy + 28, 12, 7)
+    if mood != "sad":
+        a.blush(cx - 44, cy + 28, 12, 7)
+        a.blush(cx + 44, cy + 28, 12, 7)
 
 
 # ---------------------------------------------------------------- people
@@ -167,7 +173,7 @@ def person(skin=(222, 165, 120), robe=(230, 130, 40), sash=(200, 50, 50), hair=(
            prop=None, mood="smile", eyes="open", pose="stand", broad=1.0, shiva=False, seed=0, mustache=False, beard=False):
     """A chibi-style person, 300 x 560 local units (pose='wide' → 640 x 800 for giant Bhima)."""
     wide = pose == "wide"
-    a = Art(640 if wide else 300, 800 if wide else 560)
+    a = Art(640 if wide else 300, 790 if wide else 524)
     ox = 170 if wide else 0
     cx = 150 + ox
     bw = broad
@@ -189,8 +195,9 @@ def person(skin=(222, 165, 120), robe=(230, 130, 40), sash=(200, 50, 50), hair=(
         a.part([("ell", X(84), 330, 16, 16)], skin)
     # legs
     if wide:
-        for sx in (-1, 1):
-            a.part([("cap", [(cx + sx * 28, 440), (cx + sx * 140, 610), (cx + sx * 262, 760)], 26)], skin)
+        for sx in (-1, 1):  # strong legs: thick thighs, firm calves
+            a.part([("cap", [(cx + sx * 40, 420), (cx + sx * 150, 590)], 46)], skin)
+            a.part([("cap", [(cx + sx * 150, 590), (cx + sx * 262, 760)], 33)], skin)
             a.part([("ell", cx + sx * 270, 772, 40, 16)], _dark(skin, 0.9))
             a.part([("rrect", cx + sx * 262 - 22, 735, cx + sx * 262 + 22, 748, 5)], GOLD, shade=0)
     else:
@@ -214,7 +221,10 @@ def person(skin=(222, 165, 120), robe=(230, 130, 40), sash=(200, 50, 50), hair=(
         a.img.alpha_composite(sl)
         del d
     elif wide:
-        a.part([("spoly", [(cx - 62, 296), (cx + 62, 296), (cx + 80, 400), (cx + 40, 455), (cx, 430), (cx - 40, 455), (cx - 80, 400)])], robe)
+        a.part([("spoly", [(cx - 66, 296), (cx + 66, 296), (cx + 104, 400), (cx + 160, 500), (cx + 96, 528), (cx + 40, 460), (cx, 440),
+                           (cx - 40, 460), (cx - 96, 528), (cx - 160, 500), (cx - 104, 400)])], robe)
+        for sx in (-1, 1):
+            a.part([("cap", [(cx + sx * 102, 516), (cx + sx * 160, 490)], 7)], GOLD, shade=0, line=1)
     else:
         a.part([("spoly", [(X(100), 296), (X(200), 296), (X(224), 470), (X(150), 482), (X(76), 470)])], robe)
         a.line([(X(150), 318), (X(146), 470)], 2, _dark(robe, 0.7))
@@ -343,7 +353,7 @@ def giant_bhima(**kw):
 
 def bovine(body=(244, 240, 232), bull=True, patches=None, horn=(226, 214, 180), seed=0, bell=True):
     """Side view, facing right, 440 x 300 local units."""
-    a = Art(440, 300)
+    a = Art(440, 288)
     leg_far = _dark(body, 0.85)
     a.part([("cap", [(70, 120), (52, 170), (46, 215)], 6)], body)  # tail
     a.part([("ell", 44, 222, 10, 14)], (60, 45, 40))
@@ -400,3 +410,43 @@ def cow(k=0):
     rng = __import__("random").Random(k)
     patches = [(rng.uniform(110, 300), rng.uniform(120, 200), rng.uniform(22, 40)) for _ in range(3)] if k % 2 == 0 else None
     return bovine(body=body, bull=False, patches=patches, bell=k % 3 == 0, seed=k)
+
+
+def deer(body=(200, 135, 75)):
+    """Spotted deer, side view facing right, 360 x 300 local units."""
+    a = Art(360, 300)
+    far = _dark(body, 0.85)
+    a.part([("ell", 58, 120, 14, 18)], (250, 245, 235))  # white tail
+    for x0, x1 in ((96, 92), (236, 244)):
+        a.part([("cap", [(x0, 160), (x1, 286)], 9)], far)
+        a.part([("rrect", x1 - 10, 280, x1 + 10, 292, 4)], (60, 40, 35))
+    m = a.part([("ell", 160, 140, 106, 48)], body)
+    spots = Image.new("L", a.size, 0)
+    sd = ImageDraw.Draw(spots)
+    for k in range(14):
+        x, y = 90 + (k * 37) % 150, 112 + (k * 23) % 34
+        sd.ellipse((*a.p(x - 6, y - 6), *a.p(x + 6, y + 6)), fill=255)
+    a.part(ImageChops.multiply(spots, m.filter(ImageFilter.MinFilter(9))), (250, 240, 220), shade=0, line=0)
+    a.part([("ell", 160, 168, 80, 18)], (245, 232, 210), shade=0, line=0, clip=m)  # light belly
+    for x0, x1 in ((112, 116), (220, 214)):
+        a.part([("cap", [(x0, 165), (x1, 286)], 10)], body)
+        a.part([("rrect", x1 - 11, 280, x1 + 11, 293, 4)], (60, 40, 35))
+    a.part([("cap", [(238, 120), (270, 70)], 22)], body)  # neck
+    for sx in (-1, 1):  # antlers
+        bx = 288 + sx * 12
+        a.part([("cap", [(bx, 34), (bx + sx * 10, 8), (bx + sx * 4, -22)], 4)], (150, 110, 70), line=1.2)
+        a.part([("cap", [(bx + sx * 9, 10), (bx + sx * 26, 0)], 3.5)], (150, 110, 70), line=1.2)
+    a.part([("ell", 262, 40, 20, 9)], body)  # ear
+    a.part([("spoly", [(262, 44), (300, 34), (328, 62), (322, 84), (296, 90), (270, 76)])], body)  # head
+    a.dot(322, 70, 5, (40, 30, 30))
+    a.dot(292, 56, 8, (255, 255, 255), outline=INK, w=2)
+    a.dot(294, 58, 5.5, (40, 30, 30))
+    a.dot(296, 54, 2, (255, 255, 255))
+    a.blush(302, 76, 8, 5)
+    return a.done()
+
+
+def scaled(spr, f):
+    """Resize a sprite so its drawn size is multiplied by f (keeps anchors working)."""
+    img = spr.img.resize((max(1, int(spr.img.width * f)), max(1, int(spr.img.height * f))), Image.LANCZOS)
+    return P.Spr(img, spr.pad * f, spr.w * f, spr.h * f)

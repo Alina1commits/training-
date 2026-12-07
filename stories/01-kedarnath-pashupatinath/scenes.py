@@ -9,6 +9,7 @@ import math
 import random
 
 import paper as P
+import cartoon as C
 from engine import Item, Scene, kf, paste
 
 lin = lambda u: u  # noqa: E731
@@ -16,6 +17,7 @@ GOLD = (255, 214, 110)
 PANDAVAS = [dict(robe=(246, 240, 226), crown=P.GOLD), dict(robe=(232, 128, 30), crown=P.GOLD, gada=True),
             dict(robe=(60, 92, 170), crown=P.GOLD), dict(robe=(70, 140, 90), crown=P.GOLD),
             dict(robe=(204, 160, 40), crown=P.GOLD)]
+NAMES = ["yudhishthira", "bhima", "arjuna", "nakula", "sahadeva"]
 BROWNS = [(150, 95, 60), (120, 80, 55), (175, 130, 85), (95, 70, 55), (160, 110, 70), (135, 100, 80)]
 
 
@@ -23,19 +25,32 @@ BROWNS = [(150, 95, 60), (120, 80, 55), (175, 130, 85), (95, 70, 55), (160, 110,
 
 @functools.lru_cache(None)
 def spr(name, *a):
+    """2D cartoon characters (sized like the old paper sprites so the scene layouts still fit) on paper-cut sets."""
     if name == "cow":
-        return P.cow(BROWNS[a[0] % 6], bull=(a[0] % 3 == 0), seed=a[0])
+        k = a[0]
+        c = C.cow(k) if k % 3 else C.bovine(body=BROWNS[k % 6], bull=True, seed=k)
+        return C.scaled(c, 270 / c.w)
     if name == "white_bull":
-        return P.cow((246, 242, 232), bull=True, seed=50, horn=(230, 200, 120))
+        c = C.bull()
+        return C.scaled(c, 270 / c.w)
     if name == "holy_bull":
         return P.glow(spr("white_bull"), GOLD, radius=46, strength=2.0)
     if name == "tri":
         return P.glow(P.trishul(), (255, 220, 140), radius=50, strength=1.6)
-    if name == "pandava":
+    if name in ("pandava", "silhouette", "pandava_pray", "pandava_sad"):
         k = a[0]
-        return P.person(robe=PANDAVAS[k]["robe"], crown=PANDAVAS[k]["crown"], gada=PANDAVAS[k].get("gada", False), seed=80 + k)
-    if name == "silhouette":
-        return P.tint(P.person(gada=a[0] == 1, seed=60 + a[0]), a[1])
+        mood = {"silhouette": "sad", "pandava_sad": "sad"}.get(name, "smile")
+        c = C.pandava(NAMES[k], mood=mood, **({"prop": "pray"} if name == "pandava_pray" else {}))
+        return C.scaled(c, 340 / c.h)
+    if name == "mahadev":
+        c = C.mahadev(prop=a[0] if a else "trishul")
+        return P.glow(C.scaled(c, 340 / c.h), (255, 225, 150), radius=40, strength=1.5)
+    if name == "giant_bhima":
+        c = C.giant_bhima()
+        return C.scaled(c, 710 / 540)  # foot span matches the old giant (feet 710 apart)
+    if name == "deer":
+        c = C.deer()
+        return C.scaled(c, 300 / c.w)
     if name == "om":
         return P.text_plain("ॐ", size=a[0], kind="serif", fill=(255, 236, 170), stroke=4, stroke_fill=(150, 80, 20))
     return getattr(P, name)(*a)
@@ -141,7 +156,7 @@ def kedarnath(W, H, d, S, label=None, label_at=0.6, hook=None):
     bg = bg_snowy(W, H).copy()
     place(bg, P.hill(W + 40, int(H * 0.4), (236, 238, 246), seed=104, base=0.12, amp=0.03), -20, H * 0.7)
     sc = 1.15 if v else 0.95
-    items = [Item(spr("kedar_temple"), x=W / 2, y=H * (0.8 if v else 0.86), scale=sc)]
+    items = [Item(spr("kedar_temple"), x=W / 2, y=H * (0.8 if v else 0.79), scale=sc)]
     items += snow(W, H)
     if label:
         items.append(card(label, label_at, W / 2, H * (0.12 if v else 0.13), size=64 if v else 58))
@@ -247,8 +262,8 @@ def mahadev_glow(W, H, d, S, text="देवों के देव, महा�
     t_in = ctime(S, text_sub, d * 0.55)
     items = [
         Item(P.rays(), anchor=(0.5, 0.5), track=lambda t: dict(x=W / 2, y=H * 0.5, rot=t * 6, alpha=kf(t, [(t_in - 1.2, 0), (t_in, 0.9)]))),
-        Item(spr("tri"), anchor=(0.5, 0.5), track=lambda t: dict(x=W / 2, y=kf(t, [(0, H * 0.85), (t_in, H * 0.45)]), scale=1.0 if v else 0.8,
-                                                                 alpha=kf(t, [(0, 0), (1.0, 1)]))),
+        Item(spr("mahadev"), anchor=(0.5, 0.5), track=lambda t: dict(x=W / 2, y=kf(t, [(0, H * 0.95), (t_in, H * 0.58)]), scale=2.0 if v else 1.45,
+                                                                     alpha=kf(t, [(0, 0), (1.0, 1)]))),
         Item(front, x=W / 2, y=H, anchor=(0.5, 1.0)),
         pop(P.text_plain(text, size=92 if v else 84), t_in, W / 2, H * (0.2 if v else 0.16)),
     ]
@@ -477,10 +492,10 @@ def hump(W, H, d, S, leap=0.0, sink=None, remain=None):
     ink = (26, 14, 12)
     gy = H * (0.72 if v else 0.8)
     ground = P.build(W + 40, int(H - gy + 40), [P.cut(P.rect(0, 0, W + 40, H - gy + 40), ink)], seed=212, shadow=False)
-    bull = P.tint(spr("white_bull"), ink)
+    bull = spr("white_bull")
     bsc = 2.0 if v else 1.6
     bx = W * 0.58
-    bhima_s = P.tint(spr("pandava", 1), ink)
+    bhima_s = spr("pandava", 1)
     hsc = 1.6 if v else 1.25
     hump_spr = P.glow(P.rock_hump(), (255, 200, 90), radius=30, strength=1.4)
     items = [
@@ -506,12 +521,13 @@ def blessing(W, H, d, S, appear_at=None):
     items = [
         Item(P.rays(color=(255, 240, 190)), anchor=(0.5, 0.5), track=lambda t: dict(x=W / 2, y=H * 0.32, rot=t * 5, alpha=kf(t, [(a - 1, 0.2), (a, 1)]))),
         Item(P.sun(130, (255, 248, 220)), anchor=(0.5, 0.5), track=lambda t: dict(x=W / 2, y=H * 0.32, scale=kf(t, [(a - 1, 0.5), (a, 1.2)]))),
-        Item(spr("tri"), anchor=(0.5, 0.5), track=lambda t: dict(x=W / 2, y=H * 0.32, scale=0.9 if v else 0.7, alpha=kf(t, [(a - 0.5, 0), (a + 0.4, 1)]))),
+        Item(spr("mahadev", "bless"), anchor=(0.5, 1.0), track=lambda t: dict(x=W / 2, y=H * (0.66 if v else 0.7), scale=1.6 if v else 1.15,
+                                                                            alpha=kf(t, [(a - 0.5, 0), (a + 0.4, 1)]))),
         pop(spr("om", 120), a + 0.6, W / 2, H * (0.12 if v else 0.1)),
     ]
     for k in range(5):
         x = W * (0.2 + 0.15 * k) if v else W * (0.3 + 0.1 * k)
-        items.append(Item(spr("pandava", k), x=x, y=H * 0.95, scale=0.75 if v else 0.6, track=lambda t, k=k: dict(rot=kf(t, [(a - 0.4, 0), (a + 0.4, -16)]))))
+        items.append(Item(spr("pandava_pray", k), x=x, y=H * 0.95, scale=0.75 if v else 0.6, track=lambda t, k=k: dict(rot=kf(t, [(a - 0.4, 0), (a + 0.4, -10)]))))
     s = Scene(d, bg, items, camera=zoom_cam(W, H, d, 1.0, 1.06, cy=H * 0.55))
     s.sfx = [(a, "shimmer", 0.6), (a + 0.2, "bell_hi", 0.4)]
     s.caption_y = H * 0.62 if v else None

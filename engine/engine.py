@@ -156,32 +156,82 @@ class Scene:
             boxes = sorted(subj.values(), key=lambda q: -(q[2] - q[0]) * (q[3] - q[1]))
             seed = (n + int(self.dur * 7)) % 3
             if not boxes:
-                plan = (1.18, W / 2 + (W * 0.06 if n % 2 else -W * 0.06), H / 2)
+                plan = (1.18, W / 2 + (W * 0.06 if n % 2 else -W * 0.06), H / 2, None)
             else:
-                if n % 2 == 1 and not text:
+                if n % 2 == 1:
                     big = [b for b in boxes if (b[2] - b[0]) * (b[3] - b[1]) >= 0.3 * (boxes[0][2] - boxes[0][0]) * (boxes[0][3] - boxes[0][1])]
                     q = big[(n // 2 + seed) % min(3, len(big))]   # close-up on one main subject
-                    lo, hi, m = 1.45, 1.8, 1.6
+                    lo, hi, m = 1.25, 1.42, 1.6
                 else:
                     q = (min(b[0] for b in boxes), min(b[1] for b in boxes),
                          max(b[2] for b in boxes), max(b[3] for b in boxes))  # medium: everything important
-                    lo, hi, m = (1.0, 1.25, 1.12) if text else (1.22, 1.4, 1.2)
+                    lo, hi, m = 1.12, 1.3, 1.2
                 bw = max((q[2] - q[0]) * m, (q[3] - q[1]) * m * W / H, 1)
                 z = min(hi, max(lo, W / bw))
                 cw, ch = W / z, H / z
                 cx, cy = (q[0] + q[2]) / 2, (q[1] + q[3]) / 2
-                if not (n % 2 == 1 and not text):  # medium: off-centre so it reads as a new angle
+                if n % 2 == 0:  # medium: off-centre so it reads as a new angle
                     cx += (W * 0.07) * (1 if (n // 2) % 2 else -1)
                 # keep the whole subject inside the crop where it fits
                 if q[2] - q[0] <= cw:
                     cx = min(max(cx, q[2] - cw / 2), q[0] + cw / 2)
                 if q[3] - q[1] <= ch:
                     cy = min(max(cy, q[3] - ch / 2), q[1] + ch / 2)
-                plan = (z, cx, cy)
+                plan = (z, cx, cy, q)
             self._shot[n] = (plan, a, b)
-        (z, cx, cy), a, b = self._shot[n]
+        (z, cx, cy, q), a, b = self._shot[n]
         u = (t - a) / max(b - a, 1e-3)
-        return z * (1 + 0.035 * u), cx, cy
+        return z * (1 + 0.03 * u), cx, cy, q
+
+    def subject_union(self, W, H):
+        if getattr(self, "_su", 0) != 0:
+            return self._su
+        box = None
+        n = max(2, int(self.dur / 0.5))
+        for i in range(n + 1):
+            for b, _ in self._boxes(self.dur * i / n, W, H):
+                box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
+        self._su = box
+        return box
+
+    def text_union(self, W, H):
+        """Box around every title, name and label that is ever visible in this scene."""
+        if getattr(self, "_tu", 0) != 0:
+            return self._tu
+        box = None
+        n = max(2, int(self.dur / 0.25))
+        for i in range(n + 1):
+            t = self.dur * i / n
+            for it in self.items:
+                if not getattr(it.spr, "is_text", False):
+                    continue
+                st = it.state(t)
+                if st["alpha"] < 0.3 or st["scale"] < 0.05:
+                    continue
+                sc = max(st["scale"], 1.0)
+                w, h = it.spr.w * sc, it.spr.h * sc
+                x0, y0 = st["x"] - w * it.anchor[0], st["y"] - h * it.anchor[1]
+                b = (max(0, x0), max(0, y0), min(W, x0 + w), min(H, y0 + h))
+                if b[2] <= b[0] or b[3] <= b[1]:
+                    continue
+                box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
+        self._tu = box
+        return box
+
+    def keep_text(self, z, cx, cy, W, H, m=16, subject=None):
+        """Never crop a title, name or label, or the shot's main subject: zoom out / pan so they stay fully in frame."""
+        tu = self.text_union(W, H)
+        for b in (subject,):
+            if b is not None:
+                tu = b if tu is None else (min(tu[0], b[0]), min(tu[1], b[1]), max(tu[2], b[2]), max(tu[3], b[3]))
+        if tu is None:
+            return z, cx, cy
+        x0, y0, x1, y1 = max(0, tu[0] - m), max(0, tu[1] - m), min(W, tu[2] + m), min(H, tu[3] + m)
+        z = max(1.0, min(z, W / max(x1 - x0, 1), H / max(y1 - y0, 1)))
+        cw, ch = W / z, H / z
+        cx = min(max(cx, x1 - cw / 2), x0 + cw / 2)
+        cy = min(max(cy, y1 - ch / 2), y0 + ch / 2)
+        return z, cx, cy
 
     def render(self, t, W, H):
         c = self.bg.copy()
@@ -190,7 +240,10 @@ class Scene:
         z, cx, cy = self.camera(t) if self.camera else (1.0, W / 2, H / 2)
         sh = self.shot(t, W, H) if self.shots else None
         if sh:
-            z, cx, cy = sh
+            z, cx, cy, subj = sh
+        else:
+            subj = self.subject_union(W, H) if (z != 1.0 and self.shots) else None
+        z, cx, cy = self.keep_text(z, cx, cy, W, H, subject=subj)
         if z != 1.0 or cx != W / 2 or cy != H / 2:
             bw, bh = W / z, H / z
             x0 = min(max(0, cx - bw / 2), W - bw)
@@ -385,6 +438,19 @@ def build_audio(voice, events, workdir, music_gain=0.06, sfx_scale=1.0):
 
 # ---------------------------------------------------------------- render
 
+SATURATION, BRIGHTNESS, CONTRAST = 1.22, 1.06, 1.06  # house look: vibrant, bright, warm (user asked: less dull)
+
+
+def grade(img):
+    """Colour grade for every scene (captions are drawn after it): more saturation, a little brighter."""
+    a = np.asarray(img.convert("RGB"), np.float32)
+    y = a @ np.array([0.299, 0.587, 0.114], np.float32)
+    a = y[..., None] + (a - y[..., None]) * SATURATION
+    a = (a - 128) * CONTRAST + 128
+    a = a * BRIGHTNESS
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert(img.mode)
+
+
 class Film:
     def __init__(self, W, H, scenes, captions=None, caption_y=None, caption_size=64):
         self.W, self.H, self.scenes = W, H, scenes
@@ -425,6 +491,7 @@ class Film:
             if X > 0 and t > n.start - X:
                 img2 = n.render(t - n.start, self.W, self.H)
                 img = Image.blend(img, img2, smooth((t - (n.start - X)) / X))
+        img = grade(img)
         cur = self.scenes[self.scene_at(t)]
         if cur.captions:
             for text, a, b in self.captions:

@@ -8,7 +8,13 @@
 3. **Music never covers the narrator:** background music very low (music_gain 0.06, ducked under the voice,
    about 14 dB below it); bells and sound effects very low (`sfx_scale` 0.05, bells × 0.3). The narration
    must always be clearly heard. If in doubt, make the music quieter, never louder.
-4. **Everything free:** no paid tools or credits (vidIQ, Composio, Firecrawl, ManyMotions are blocked).
+4. **Never crop text:** titles, names and map labels must stay fully in frame during every zoom/shot
+   (`Scene.keep_text()` in the engine does this; max zoom about 1.42). A half-cut name looks raw.
+5. **2D cartoon characters on paper-cut backgrounds** for long videos AND Shorts (`engine/cartoon.py`:
+   Mahadev, Pandavas, giant Bhima, bull, cows, deer). Backgrounds, temples, maps stay paper-cut.
+6. **Glow and colour:** divine things glow warm gold (Mahadev, holy bull, trishul, OM, rays); warm saffron/gold
+   palette; picture graded vibrant and bright (`SATURATION 1.22, BRIGHTNESS 1.06, CONTRAST 1.06` in `grade()`).
+7. **Everything free:** no paid tools or credits (vidIQ, Composio, Firecrawl, ManyMotions are blocked).
 
 These rules apply to every video, Short, thumbnail and asset made in this project.
 
