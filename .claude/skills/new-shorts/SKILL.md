@@ -72,3 +72,7 @@ Keep CLAUDE.md current: any feedback the user gives during a reel becomes a rule
 
 ## Standard style (user's choice, Dec 2026)
 Build every new reel as full low-poly 3D model animation with `look/poly3d.py` (see kedareshwar-reel/kedareshwar.py for the pattern: sets, characters, `Camera`, `render`, `glow_behind`, then `look.finish` and captions). 30 fps, a moving 3D camera in every scene.
+
+
+## Opening format (user's rule)
+HOOK FIRST, THEN THE INTRO: line 1 = the hook (spoken + big text from frame 0), line 2 = "ये है <temple name>!" (name big on screen), then the story. Never start with the bare name.

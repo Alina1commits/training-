@@ -3,9 +3,9 @@
 import kd_timeline as TL
 
 caps = TL.captions()
-EN = ["The end of Kali Yuga?", "Kedareshwar Cave!", "Here, around the Shivling,", "there were four pillars… three have broken.",
+EN = ["The end of Kali Yuga?", "This is Kedareshwar Cave!", "Here, around the Shivling,", "there were four pillars… three have broken.",
       "And it is believed…", "the day the fourth one breaks,", "that day Kali Yuga will end!",
-      "This cave is,", "on Harishchandragad fort in Maharashtra,", "at a height of about 1,400 metres.",
+      "on Harishchandragad fort in Maharashtra,", "at a height of about 1,400 metres.",
       "After hours of climbing…", "a dark cave in the rock.", "Inside,", "a Shivling of about 5 feet…",
       "stands in waist-deep, ice-cold water.", "It is believed,", "these four pillars are the four yugas —",
       "Satya, Treta, Dwapara,", "and Kali.", "At the end of each yuga,", "a pillar broke… now only one is left.",

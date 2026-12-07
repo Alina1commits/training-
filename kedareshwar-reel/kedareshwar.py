@@ -668,9 +668,9 @@ def s9(t, D):  # CTA: how long will the fourth pillar stand?  Jai Bholenath, fol
 def cover_frame():
     cam = orbit(3.9, -80, 1.6, ty=1.4)
     c = cave_render(0.3, cam, [('whole',)] * 4, pE=(0.15,) * 4)
-    A['t_title'].draw_center(c, 540, 300)
-    A['t_place'].draw_center(c, 540, 450)
-    A['t_end'].draw_center(c, 540, 1560, scale=1.1)
+    A['t_end'].draw_center(c, 540, 320, scale=1.15)
+    A['t_title'].draw_center(c, 540, 1500, scale=0.85)
+    A['t_place'].draw_center(c, 540, 1650)
     return c
 
 

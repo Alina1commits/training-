@@ -1,7 +1,7 @@
 # Upload kit: Kedareshwar Cave reel (Harishchandragad, Maharashtra)
 
 Files:
-- `../Kedareshwar_Reel_Hindi.mp4`: the reel (52.0 s, 9:16, 30 fps, male Hindi voice (Kokoro hm_omega, free for commercial use), Hindi captions burned in, channel watermark). **New style trial: full low-poly 3D model animation** (characters and sets). The first 0.5 s is a title card; when the user sends a thumbnail, re-run `first_frame.py` + `watermark.py` with it.
+- `../Kedareshwar_Reel_Hindi.mp4`: the reel (53.0 s, 9:16, 30 fps, male Hindi voice (Kokoro hm_omega, free for commercial use), Hindi captions burned in, channel watermark). **New style trial: full low-poly 3D model animation** (characters and sets). The first 0.5 s is a title card; when the user sends a thumbnail, re-run `first_frame.py` + `watermark.py` with it.
 - `cover_1080x1920.png`: the title card / Instagram cover
 - `Kedareshwar_Reel.hi.srt`, `Kedareshwar_Reel.en.srt`: subtitles in Hindi and English (shifted for the 0.5 s first frame)
 
@@ -13,7 +13,7 @@ Other options: `केदारेश्वर गुफा का रहस्�
 
 ## YouTube description
 ```
-केदारेश्वर गुफा! 🔱 यहाँ शिवलिंग के चारों ओर चार खंभे थे… तीन टूट चुके हैं। और मान्यता है, जिस दिन चौथा टूटेगा, उस दिन कलियुग का अंत होगा!
+कलियुग का अंत? 🔱 ये है केदारेश्वर गुफा! यहाँ शिवलिंग के चारों ओर चार खंभे थे… तीन टूट चुके हैं। और मान्यता है, जिस दिन चौथा टूटेगा, उस दिन कलियुग का अंत होगा!
 ये गुफा महाराष्ट्र के हरिश्चंद्रगढ़ किले पर है, लगभग 1,400 मीटर की ऊँचाई पर। अंदर, लगभग 5 फ़ुट का शिवलिंग कमर तक बर्फ़ जैसे ठंडे पानी में खड़ा है। माना जाता है, ये चार खंभे चार युग हैं — सतयुग, त्रेता, द्वापर और कलियुग। इतिहासकार इन गुफाओं को लगभग 11वीं सदी का मानते हैं। और बारिश में तेज़ धारा रास्ता रोक देती है, शिवलिंग तक पहुँचना लगभग नामुमकिन हो जाता है!
 
 Kedareshwar Cave, Harishchandragad (Maharashtra): a Shivling of about 5 ft standing in waist-deep, ice-cold water, ringed by four pillars. Three are broken. Local belief says the pillars are the four yugas, and when the last one falls, Kali Yuga ends. A low-poly 3D animated story.
@@ -48,7 +48,7 @@ kedareshwar cave, kedareshwar cave temple, harishchandragad, harishchandragad tr
 
 ## Instagram caption
 ```
-केदारेश्वर गुफा! 🔱 4 खंभे… 3 टूट चुके। मान्यता है, चौथा टूटा तो कलियुग का अंत 🙏
+कलियुग का अंत? 🔱 ये है केदारेश्वर गुफा! 4 खंभे… 3 टूट चुके। मान्यता है, चौथा टूटा तो कलियुग का अंत 🙏
 हरिश्चंद्रगढ़, महाराष्ट्र | लगभग 1,400 मीटर | कमर तक बर्फ़ीले पानी में शिवलिंग
 चौथा खंभा कब तक खड़ा रहेगा? कमेंट में "जय भोलेनाथ" लिखिए 👇 और फ़ॉलो करें!
 Voice: Kokoro TTS, Apache 2.0
