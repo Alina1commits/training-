@@ -1,7 +1,7 @@
 # Upload kit: Gosaikunda reel (Rasuwa, Nepal)
 
 Files:
-- `../Gosaikunda_Reel_Hindi.mp4`: the reel (42.2 s, 9:16, female Hindi voice (Kokoro hf_beta, free for commercial use), Hindi captions burned in, channel watermark). The first 0.5 s is a paper-cut title card; when the user sends a thumbnail, re-run `first_frame.py` + `watermark.py` with it.
+- `../Gosaikunda_Reel_Hindi.mp4`: the reel (42.6 s, hybrid style: 3D low-poly Shiva, trishul and pilgrims on paper-cut backgrounds, 9:16, female Hindi voice (Kokoro hf_beta, free for commercial use), Hindi captions burned in, channel watermark). The first 0.5 s is a paper-cut title card; when the user sends a thumbnail, re-run `first_frame.py` + `watermark.py` with it.
 - `cover_1080x1920.png`: the paper-cut title card / Instagram cover
 - `Gosaikunda_Reel.hi.srt`, `Gosaikunda_Reel.en.srt`: subtitles in Hindi and English (shifted for the 0.5 s first frame)
 
@@ -13,11 +13,11 @@ Other options: `नीलकंठ की झील — 4,380 मीटर प�
 
 ## YouTube description
 ```
-गोसाइँकुण्ड! 🔱 क्या आप जानते हैं… इस झील को, शिव ने अपने त्रिशूल से बनाया था?
+क्या आप जानते हैं… एक झील, जिसे शिव ने अपने त्रिशूल से बनाया था? 🔱 ये है गोसाइँकुण्ड!
 कथा है, समुद्र मंथन से निकला हलाहल विष शिव ने पी लिया। उनका कंठ नीला हो गया, और जलन बढ़ने लगी। तब शिव ने हिमालय पर त्रिशूल मारा — और पानी की धार फूट पड़ी। वही बनी गोसाइँकुण्ड झील, नेपाल के रसुवा में, लगभग 4,380 मीटर की ऊँचाई पर।
 हर साल जनै पूर्णिमा (अगस्त) पर नेपाल और भारत से हज़ारों श्रद्धालु — स्थानीय समाचारों के अनुसार 10,000 से ज़्यादा — कई दिन पैदल चलकर यहाँ डुबकी लगाने आते हैं। और मान्यता है, इसी झील का पानी पाटन के कुंभेश्वर मंदिर के कुंड तक पहुँचता है!
 
-Gosaikunda, Rasuwa (Nepal): the sacred Himalayan lake at about 4,380 m that, according to legend, Lord Shiva created with his trishul after drinking the halahal poison. Every Janai Purnima, 10,000+ pilgrims from Nepal and India trek here to bathe. A paper-cut animated story.
+Gosaikunda, Rasuwa (Nepal): the sacred Himalayan lake at about 4,380 m that, according to legend, Lord Shiva created with his trishul after drinking the halahal poison. Every Janai Purnima, 10,000+ pilgrims from Nepal and India trek here to bathe. A low-poly 3D + paper-cut animated story.
 
 👇 क्या आप इतनी ऊँचाई चढ़कर यहाँ डुबकी लगाएँगे? कमेंट में "हर हर महादेव" लिखिए!
 👍 लाइक कीजिए, शेयर कीजिए, और ऐसे ही पवित्र धामों के लिए फ़ॉलो / सब्सक्राइब ज़रूर कीजिए।
@@ -38,7 +38,7 @@ This video is our original work. Re-uploading or reusing it without permission i
 
 ## Tags
 ```
-gosaikunda, gosaikunda lake, gosainkunda, gosaikunda nepal, gosaikunda trek, gosaikunda janai purnima, gosaikunda story, shiva lake nepal, neelkanth, halahal poison, samudra manthan, shiva trishul lake, rasuwa, langtang, kumbheshwar patan, nepal hindu pilgrimage, गोसाइँकुण्ड, गोसाईंकुंड, paper cut animation, hindi story
+gosaikunda, gosaikunda lake, gosainkunda, gosaikunda nepal, gosaikunda trek, gosaikunda janai purnima, gosaikunda story, shiva lake nepal, neelkanth, halahal poison, samudra manthan, shiva trishul lake, rasuwa, langtang, kumbheshwar patan, nepal hindu pilgrimage, गोसाइँकुण्ड, गोसाईंकुंड, paper cut animation, low poly animation, 3d animation, hindi story
 ```
 
 ## Pinned comment
@@ -49,13 +49,13 @@ gosaikunda, gosaikunda lake, gosainkunda, gosaikunda nepal, gosaikunda trek, gos
 
 ## Instagram caption
 ```
-गोसाइँकुण्ड! 🔱 कथा है, विष पीने के बाद शिव ने त्रिशूल मारा… और ये झील बनी 🙏
+शिव के त्रिशूल से बनी झील? 🔱 ये है गोसाइँकुण्ड! कथा है, विष पीने के बाद शिव ने त्रिशूल मारा… और ये झील बनी 🙏
 रसुवा, नेपाल | लगभग 4,380 मीटर | हर साल 10,000+ श्रद्धालु (नेपाल और भारत से)
 क्या आप यहाँ डुबकी लगाएँगे? कमेंट में "हर हर महादेव" लिखिए 👇 और फ़ॉलो करें!
 Voice: Kokoro TTS, Apache 2.0
 © Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 
-#gosaikunda #nepal #mahadev #harharmahadev #neelkanth #janaipurnima #reels #animation #papercut
+#gosaikunda #nepal #mahadev #harharmahadev #neelkanth #janaipurnima #reels #animation #papercut #lowpoly
 ```
 
 ## Checklist when publishing
