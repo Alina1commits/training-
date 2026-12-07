@@ -85,3 +85,9 @@ HOOK FIRST, THEN THE INTRO: line 1 = the hook (spoken + big text from frame 0), 
 
 ## Standard style (user's choice, Dec 2026, latest: overrides the low-poly 3D section above)
 2D CARTOON characters and props (`look/cartoon2d.py`) on PAPER-CUT backgrounds (`paper.py`). High saturation that is still easy on the eyes (`look.finish(..., vivid=True)`), glow and light only where the scene needs it. Pattern: `gosaikunda-reel/gk_chars2d.py`.
+
+## User's own narration (when the user records the voice)
+Clean it to a professional studio sound: high-pass ~80 Hz, gentle denoise, de-ess, smooth compression, warmth + air EQ,
+even loudness per line. Remove every breath in the pauses and before word onsets; duck breaths inside a line.
+Split on pauses, keep the last take of repeated lines, tighten gaps to 0.2–0.4 s, then time captions and scenes to it.
+Offer 2–3 tone versions to pick from. No TTS credit in the description.
