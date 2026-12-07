@@ -7,7 +7,7 @@ import re
 import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AUDIO = os.environ.get('ST_AUDIO', 'audio_user/D')
+AUDIO = os.environ.get('ST_AUDIO', 'audio_user/E')
 L = json.load(open(os.path.join(HERE, AUDIO, 'lines.json'), encoding='utf-8'))
 
 # gap before each line (tight: 0.2–0.4 s)

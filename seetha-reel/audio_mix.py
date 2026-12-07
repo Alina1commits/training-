@@ -255,11 +255,17 @@ def load(path):
 voice = np.zeros(N)
 for p in TL.PLACED:
     v = load(p['file'])
-    place(voice, v / (np.abs(v).max() + 1e-9) * 0.7, p['start'])
+    place(voice, v / (np.abs(v).max() + 1e-9) * 0.8, p['start'])
 win = int(0.25 * SR)
 ev = np.convolve(np.abs(voice), np.ones(win) / win, 'same')
 ev = np.clip(ev / (ev.max() + 1e-9) * 4, 0, 1)
-music = (drone + flute + drum * 0.5 + amb) * (1 - 0.55 * ev) + fx * (1 - 0.3 * ev)
+# hold the duck through short gaps (0.7 s) so the music doesn't jump up between words, then smooth it
+hop = int(0.01 * SR)
+e2 = ev[::hop]
+held = np.array([e2[max(0, i - 35):i + 35].max() for i in range(len(e2))])
+held = np.convolve(held, np.ones(30) / 30, 'same')
+ev = np.interp(np.arange(len(ev)), np.arange(len(held)) * hop, held)
+music = ((drone + flute + drum * 0.5 + amb) * (1 - 0.6 * ev) + fx * (1 - 0.35 * ev)) * 0.8
 d = int(0.012 * SR)
 L = voice + music
 R = voice.copy()

@@ -2,6 +2,7 @@
 """The user's own narration → clean, breath-free, studio-sounding lines in three tone versions.
 audio_user/raw/ashok.m4a (iPhone Voice Memos) → audio_user/<V>/line_XX.wav + lines.json (same format as audio_guide).
 Versions:  A = studio warm   B = sweet (soft pitch lift + air)   C = temple glow (A + light hall reverb)
+          E = user's 2nd pick: +2 st higher, breaths ducked, no speechnorm, more presence
           D = polished (user's pick: own pitch + modulation, very clean and even, like a clean AI voiceover)
 usage: voice_user.py [A B C]"""
 import json
@@ -14,14 +15,14 @@ import soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from breath_gate import gate_gain
+from breath_gate import breath_duck, gate_gain
 from voice_guide import LINES
 
 RAW = os.path.join(HERE, 'audio_user/raw/ashok.m4a')
 SR = 48000
 # line spans in the recording (s): split in the long pauses between lines (from the pause map + word timings)
 CUTS = [3.0, 6.42, 9.30, 15.85, 20.60, 25.65, 30.67, 36.95, 43.0, 48.4, 54.2, 57.6, 61.5]
-MAX_INNER = 0.30          # pauses inside a line (comma, …) are shortened to this
+MAX_INNER = 0.22          # pauses inside a line (comma, …) are shortened to this
 EQ = ('highpass=f=85,'
       'equalizer=f=200:t=q:w=1.0:g=1.5,'          # warmth
       'equalizer=f=380:t=q:w=1.2:g=-2.5,'         # less boxy phone sound
@@ -34,6 +35,10 @@ VERSIONS = {
     'B': 'rubberband=pitch=1.045:formant=preserved:pitchq=quality,' + EQ + ',aexciter=amount=1.5:drive=4:freq=6000:blend=0',
     'D': EQ + ',acompressor=threshold=-20dB:ratio=4:attack=3:release=60:makeup=2:knee=6,'
           'speechnorm=e=6:r=0.0005:l=1,equalizer=f=5000:t=q:w=1.5:g=1.0,alimiter=limit=0.9:attack=2:release=40',
+    'E': 'rubberband=pitch=1.1225:formant=preserved:pitchq=quality:transients=smooth,'      # +2 semitones (user)
+          'highpass=f=110,equalizer=f=250:t=q:w=1.0:g=-2,equalizer=f=420:t=q:w=1.2:g=-2,'
+          'equalizer=f=3000:t=q:w=1.0:g=3.5,treble=g=3:f=8500,deesser=i=0.5:m=0.5:f=0.5,'
+          'acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120:makeup=2:knee=6,alimiter=limit=0.9:attack=3:release=50',
     'C': EQ + ',aecho=0.8:0.85:38|71|113:0.22|0.14|0.08',
 }
 
@@ -46,7 +51,8 @@ def clean_full():
     out = os.path.join(HERE, 'build/user_dn.wav')
     ff(['-i', RAW, '-ac', '1', '-ar', str(SR), '-af', 'highpass=f=80,afftdn=nr=20:nf=-55:tn=1,afftdn=nr=8:nf=-60', out])
     a, sr = sf.read(out)
-    return a * gate_gain(a, sr)                   # breaths and mouth noise → silence
+    a = a * gate_gain(a, sr)                      # breaths and mouth noise in the pauses → silence
+    return a * breath_duck(a, sr)                 # breaths inside lines → ~-28 dB
 
 
 def tighten(x):
