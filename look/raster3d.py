@@ -79,14 +79,12 @@ def zbuffer(X, Y, Z, on, W_, H_, chunk=6_000_000):
         d = 1 / (b0 / Z[f, 0] + b1 / Z[f, 1] + b2 / Z[f, 2])
         p = (py * W_ + px)[ins]
         d, f = d[ins].astype(np.float32), f[ins]
-        o = np.lexsort((d, p))
+        ok = d < zb[p]
+        p, d, f = p[ok], d[ok], f[ok]
+        o = np.argsort(-d, kind='stable')      # far to near: the nearest write lands last
         p, d, f = p[o], d[o], f[o]
-        first = np.ones(len(p), bool)
-        first[1:] = p[1:] != p[:-1]
-        p, d, f = p[first], d[first], f[first]
-        better = d < zb[p]
-        zb[p[better]] = d[better]
-        ib[p[better]] = f[better]
+        zb[p] = d
+        ib[p] = f
         st = en
     return ib.reshape(H_, W_)
 
@@ -120,7 +118,8 @@ def buffers(m, cam, ss=2, near=0.15):
     sx = (cam.cx + cam.f * xc / np.maximum(zc, near)) * ss
     sy = (cam.cy - cam.f * yc / np.maximum(zc, near)) * ss
     X, Y = sx[m.F], sy[m.F]
-    on = keep & (X.max(1) > -5) & (X.min(1) < W_ + 5) & (Y.max(1) > -5) & (Y.min(1) < H_ + 5)
+    front = (fn * (cam.pos[None] - P.mean(1))).sum(1) > 0          # back-face culling (outward winding)
+    on = keep & front & (X.max(1) > -5) & (X.min(1) < W_ + 5) & (Y.max(1) > -5) & (Y.min(1) < H_ + 5)
     ids = zbuffer(X, Y, zf, on, W_, H_)
     yy, xx = np.nonzero(ids >= 0)
     f = ids[yy, xx]
