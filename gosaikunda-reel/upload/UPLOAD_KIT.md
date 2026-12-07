@@ -38,7 +38,7 @@ This video is our original work. Re-uploading or reusing it without permission i
 
 ## Tags
 ```
-2d animation, cartoon animation, trishuli river, gosaikunda, gosaikunda lake, gosainkunda, gosaikunda nepal, gosaikunda trek, gosaikunda janai purnima, gosaikunda story, shiva lake nepal, neelkanth, halahal poison, samudra manthan, shiva trishul lake, rasuwa, langtang, kumbheshwar patan, nepal hindu pilgrimage, गोसाइँकुण्ड, गोसाईंकुंड, paper cut animation, low poly animation, 3d animation, hindi story
+2d animation, cartoon animation, trishuli river, gosaikunda, gosaikunda lake, gosainkunda, gosaikunda nepal, gosaikunda trek, gosaikunda janai purnima, gosaikunda story, shiva lake nepal, neelkanth, halahal poison, samudra manthan, shiva trishul lake, rasuwa, langtang, kumbheshwar patan, nepal hindu pilgrimage, गोसाइँकुण्ड, गोसाईंकुंड, paper cut animation, hindi story
 ```
 
 ## Pinned comment
@@ -50,12 +50,12 @@ This video is our original work. Re-uploading or reusing it without permission i
 ## Instagram caption
 ```
 शिव के त्रिशूल से बनी झील? 🔱 ये है गोसाइँकुण्ड! कथा है, विष पीने के बाद शिव ने त्रिशूल मारा… और ये झील बनी 🙏
-रसुवा, नेपाल | लगभग 4,380 मीटर | हर साल 10,000+ श्रद्धालु (नेपाल और भारत से)
+रसुवा, नेपाल | लगभग 4,380 मीटर | 6 महीने जमी झील | त्रिशूली नदी का स्रोत | हर साल 10,000+ श्रद्धालु (नेपाल और भारत से)
 क्या आप यहाँ डुबकी लगाएँगे? कमेंट में "हर हर महादेव" लिखिए 👇 और फ़ॉलो करें!
 Voice: Kokoro TTS, Apache 2.0
 © Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 
-#gosaikunda #nepal #mahadev #harharmahadev #neelkanth #janaipurnima #reels #animation #papercut #lowpoly
+#gosaikunda #nepal #mahadev #harharmahadev #neelkanth #janaipurnima #reels #2danimation #cartoon #papercut
 ```
 
 ## Checklist when publishing
