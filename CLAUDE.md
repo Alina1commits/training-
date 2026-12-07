@@ -126,7 +126,8 @@ send them to the user to choose by ear.
 - Final mix: loudness normalised to −14 LUFS (YouTube standard), AAC 192 kbps.
 
 ### Output files (in `stories/NN-name/out/`)
-- `main.mp4` (watermark), `main-with-thumbnail.mp4` (user image 0–7 s, fades out at 6.5 s),
+- `main.mp4` (watermark); `main-with-thumbnail.mp4` ONLY if the user asks (`make.py main --with-thumbnail`; the user
+  said they don't need it by default),
   `short1..4.mp4`, `main.json` (duration + chapters), `youtube-thumbnail.jpg` (user image, 1280×720).
 - H.264 (crf 20 for finals), +faststart. Keep each file under 100 MB so it can be pushed to GitHub.
 

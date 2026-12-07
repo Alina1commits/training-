@@ -288,7 +288,7 @@ def main():
         thumbnail(film, os.path.join(out_dir, "main-thumbnail.jpg"))
     with open(os.path.join(out_dir, f"{name}.json"), "w") as f:
         json.dump(info, f, ensure_ascii=False, indent=1)
-    if name == "main":
+    if name == "main" and "--with-thumbnail" in sys.argv:  # only when the user asks for it
         with_thumbnail(out_dir, work)
     print("done", out, info)
 
