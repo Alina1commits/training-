@@ -9,7 +9,7 @@ L = json.load(open(os.path.join(HERE, 'audio/lines.json'), encoding='utf-8'))
 
 # (part, index, gap before this line)
 ORDER = [('hook', 0, 0.05), ('hook', 1, 0.2),
-         ('main', 0, 0.35), ('main', 1, 0.2), ('main', 2, 0.25), ('main', 3, 0.4), ('main', 4, 0.35), ('main', 5, 0.35),
+         ('main', 0, 0.35), ('main', 1, 0.2), ('main', 2, 0.25), ('main', 3, 0.3), ('main', 4, 0.35), ('main', 5, 0.3), ('main', 6, 0.3), ('main', 7, 0.3),
          ('cta', 0, 0.4), ('cta', 1, 0.15)]
 
 # caption text only (the voice says the words)
@@ -84,7 +84,7 @@ def captions():
 
 def scene_bounds():
     s = lambda part, i: line(part, i)['start'] - 0.2
-    b = [0.0] + [s('main', i) for i in range(6)] + [s('cta', 0), DUR]
+    b = [0.0] + [s('main', i) for i in range(8)] + [s('cta', 0), DUR]
     return [round(x, 2) for x in b]
 
 

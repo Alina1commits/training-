@@ -106,15 +106,25 @@ def particles(img, t, kinds=('sparks',), seed=0):
     return img
 
 
-def finish(img, t, kinds=('sparks',), flares=(), burst_k=0.0, seed=0):
-    """img: RGBA or RGB frame. Returns RGBA, ready for captions."""
+def soft_highlights(arr, knee=205, ceil=246):
+    """roll bright values off smoothly so saturated colours never clip to glare"""
+    over = np.clip(arr - knee, 0, None)
+    span = ceil - knee
+    return np.where(arr > knee, knee + span * (1 - np.exp(-over / span)), arr)
+
+
+def finish(img, t, kinds=('sparks',), flares=(), burst_k=0.0, seed=0, vivid=False):
+    """img: RGBA or RGB frame. Returns RGBA, ready for captions.
+    vivid=True: the 2D-cartoon standard look: richer saturation (1.2) with a soft highlight roll-off, easy on the eyes."""
     im = img.convert('RGBA')
     if kinds:
         im = particles(im, t, kinds, seed)
     arr = np.asarray(im.convert('RGB'), np.float32)
-    arr = grade(arr)
+    arr = grade(arr, sat=1.2, contrast=1.02, exposure=0.93) if vivid else grade(arr)
     for x, y, k in flares:
         arr = add_flare(arr, x, y, k)
     arr = burst(arr, burst_k)
-    arr = bloom(arr)
+    arr = bloom(arr, strength=0.28) if vivid else bloom(arr)
+    if vivid:
+        arr = soft_highlights(arr)
     return Image.fromarray(np.uint8(np.clip(arr, 0, 255)), 'RGB').convert('RGBA')

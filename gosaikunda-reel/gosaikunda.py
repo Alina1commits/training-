@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gosaikunda (Rasuwa, Nepal) — paper-cut reel with an expressive Shiva character (1080x1920).
+"""Gosaikunda (Rasuwa, Nepal) — 2D cartoon characters (gk_chars2d.py) on paper-cut backgrounds (1080x1920).
 
 usage: gosaikunda.py frames OUT.mp4 | still OUTDIR T... | cover OUT.png
 """
@@ -26,7 +26,7 @@ import unakoti as uk
 import lepakshi as lp
 import look
 from lowpoly import lowpoly, rim_light
-import models3d as M3
+import gk_chars2d as C2
 from paper import (FONT_SANS, FONT_SERIF, H, W, Layer, chip, circle_pts, clamp, ease, ease_back, ease_out, flags_layer,
                    lerp, make_layer, mountain_items, paper_text, paste, rect, sky_bands, cloud_shapes)
 
@@ -71,34 +71,15 @@ def _mix(a, b, k):
 
 
 @functools.lru_cache(maxsize=512)
-def shiva_img(mood='calm', blue=0.0, blink=0.0, arm=False, bowl=False, yaw=0):
-    """3D low-poly Shiva bust as a 700x1000 sprite, face centre at (350, 330), golden rim light + aura."""
-    w, h = 700, 1000
-    fig = M3.sprite(M3.shiva_mesh(mood, blue, blink, arm, bowl), (w, h), ((0, 1.76, 0), (350, 330)), fov=24, yaw=yaw)
-    fig = rim_light(fig, (255, 200, 90), spread=15, blur=14, strength=1.6)
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    rr = np.sqrt((xx - 350) ** 2 + (yy - 280) ** 2)
-    aura = np.clip(1.15 - rr / 300, 0, 1) ** 1.4
-    ring = np.exp(-((rr - 250) / 10) ** 2) * 0.9
-    al = np.clip(aura * 200 + ring * 255, 0, 255)
-    halo = np.zeros((h, w, 4), np.uint8)
-    halo[..., 0], halo[..., 1], halo[..., 2], halo[..., 3] = 255, 205, 90, al.astype(np.uint8)
-    out = Image.fromarray(halo, 'RGBA')
-    out.alpha_composite(fig)
-    return out
+def shiva_img(mood='calm', blue=0.0, blink=0.0, arm=False, bowl=False):
+    """2D cartoon Shiva bust, 700x1000, face centre at (350, 330), golden aura behind."""
+    fig = C2.shiva(mood, blue, blink, arm, bowl)
+    return rim_light(fig, (255, 200, 90), spread=10, blur=12, strength=1.1)
 
 
-@functools.lru_cache(maxsize=64)
 def pilgrim3d(k=0, phase=0, wet=False):
-    """3D low-poly pilgrim sprite (328x608, feet at the bottom), walking to the right or standing in water."""
-    cl = [('#ff7a1a', '#ffd9a0', None), ('#c2185b', '#f6ecd6', '#ffb000'), ('#13a3a8', '#f2efe6', '#e0202a')][k % 3]
-    if wet:
-        m = M3.person(cl[0], cl[1], turban=cl[2], arm_l=75, arm_r=75, seed=300 + k).xf(ry=180)
-        yaw = 0
-    else:
-        m = M3.person(cl[0], cl[1], turban=cl[2], walk=phase * math.pi / 4, seed=300 + k).xf(ry=90)
-        yaw = 25
-    return Layer(M3.sprite(m, (328, 608), ((0, 0.91, 0), (164, 320)), fov=19, yaw=yaw), 0)
+    """2D cartoon pilgrim (328x608, feet at the bottom), walking right or standing in water (seen from behind)."""
+    return Layer(C2.pilgrim(k, phase, wet), 0)
 
 
 def blink_at(t):
@@ -108,7 +89,7 @@ def blink_at(t):
 
 def draw_shiva(c, cx, cy, s, mood='calm', blue=0.0, t=0.0, arm=False, bowl=False):
     """(cx, cy) = centre of the face."""
-    img = shiva_img(mood, round(blue, 1), blink_at(t), arm, bowl, int(round(3 * math.sin(t * 0.9))) * 2)
+    img = shiva_img(mood, round(blue, 1), blink_at(t), arm, bowl)
     if s != 1.0:
         img = img.resize((int(700 * s), int(1000 * s)), Image.BICUBIC)
     bob = 4 * math.sin(t * 2.2) * s
@@ -154,7 +135,7 @@ def build_assets():
     lp.build_assets()
     A.update({k: lp.A[k] for k in ('b_like', 'b_share', 'b_follow', 'cta_bg', 'c_label')})
     uk.build_assets()
-    A['trishul'] = Layer(M3.sprite(M3.trishul_mesh(), (300, 640), ((0, 1.65, 0), (150, 320)), fov=31, yaw=25), 0)
+    A['trishul'] = Layer(C2.trishul(), 0)
     A['stars'] = uk.A['stars']
     BANDS = [380, 720, 980, 1180]
     A['sky_night'] = sky_bands(['#2a0f4a', '#4a1a6a', '#8a2a6a', '#d0505a', '#ff9a4a'], BANDS, seed=71)
@@ -193,6 +174,13 @@ def build_assets():
     A['chip_place'] = chip('रसुवा, नेपाल', size=62, bg='#f6ecd6', fg='#6b1d10', seed=88, tilt=1.5)
     A['chip_alt'] = chip('लगभग 4,380 मीटर', size=60, bg='#d9a43b', fg='#2b1a0c', seed=89, tilt=-1.5)
     A['chip_janai'] = chip('जनै पूर्णिमा (अगस्त)', size=58, bg='#f6ecd6', fg='#6b1d10', seed=90, tilt=-1)
+    A['chip_icy'] = chip('बर्फ़ीला जल', size=60, bg='#1f8f9a', fg='#f6ecd6', seed=96, tilt=-1.5)
+    A['chip_frozen'] = chip('लगभग 6 महीने जमी', size=60, bg='#f6ecd6', fg='#1d2b5a', seed=97, tilt=1.5)
+    A['chip_river'] = chip('त्रिशूली नदी', size=66, bg='#1f8f9a', fg='#f6ecd6', seed=98, tilt=-1.5)
+    A['ice'] = make_layer(1000, 400, [{'color': '#e6f7fa', 'shapes': [('poly', circle_pts(500, 200, 400, 60, 120))]},
+                                      {'color': '#bfe9f0', 'alpha': 0.9, 'shapes': [('poly', circle_pts(460, 185, 260, 40, 70))], 'shadow': None}],
+                          seed=99, ss=2, shadow=(4, 8, 6, 0.35))
+    A['g_ice'] = uk.glow_arr(540, 1000, 420, (200, 240, 255))
     A['n_10k'] = paper_text('10,000+', 190, '#ffd23a', path=FONT_SANS, outline=('#3a0a0a', 12))
     A['chip_yearly'] = chip('श्रद्धालु हर साल', size=56, bg='#2b3358', fg='#f6ecd6', seed=91, tilt=1.5)
     A['chip_np'] = chip('नेपाल', size=62, bg='#b3261e', fg='#f6ecd6', seed=92, tilt=-2)
@@ -286,6 +274,7 @@ def s1(t, D):  # the churning of the ocean: halahal poison; Shiva drinks it
     else:
         A['sky_dawn'].draw(c, 0, 0)
         draw_shiva(c, 540, 700, 1.25, 'drink', 0.0, t, bowl=True)
+        A['shore'].draw(c, -40, 1400)
         pop(A['chip_visha'], c, 540, 260, 1.0)
     return c
 
@@ -299,6 +288,7 @@ def s2(t, D):  # his throat turns blue; the burning grows
     c = uk.add_glow(c, A['g_throat'], blue * (0.5 + 0.25 * math.sin(t * 9)))
     shake = 6 * math.sin(t * 40) if t > tp else 0
     draw_shiva(c, 540 + shake, 700, 1.25, mood, blue, t)
+    A['shore'].draw(c, -40, 1400)
     pop(A['chip_neel'], c, 540, 230, t - 0.5, dur=0.3)
     return c
 
@@ -323,6 +313,37 @@ def s3(t, D):  # he strikes the Himalaya with his trishul; water bursts out
     return c
 
 
+def s3b(t, D):  # it is said Shiva entered this icy water and calmed the poison's burning
+    c = new_canvas()
+    peaks(c, sky='sky_dawn', drift=0.3 * ease(t / D))
+    c = uk.add_glow(c, A['g_lake'], 0.45 + 0.1 * math.sin(t * 2.5))
+    A['shore'].draw(c, -40, 1080)
+    A['lake'].draw_center(c, 540, 1230, scale=1.55)
+    calm = clamp((t - 1.0) / 1.2)
+    c = uk.add_glow(c, A['g_throat'], (1 - calm) * (0.45 + 0.2 * math.sin(t * 9)))
+    draw_shiva(c, 540, 830 + 8 * math.sin(t * 1.6), 0.95, 'pain' if t < 1.1 else 'serene', 1.0, t)
+    # water covers him from the chest down (see-through turquoise), with a bright rim
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    wl = [(x, 1150 + 10 * math.sin(x / 60 + t * 3)) for x in range(-20, W + 40, 20)]
+    d.polygon(wl + [(W + 40, H), (-20, H)], fill=(18, 168, 178, 205))
+    d.line(wl, fill=(190, 250, 250, 255), width=8)
+    c.alpha_composite(ov)
+    ripples(c, 540, 1160, t % 1.6, 0.0, n=2, rmax=300)
+    # steam: the heat leaving him, fading as he calms
+    d = ImageDraw.Draw(c, 'RGBA')
+    for k in range(12):
+        u = (t * 0.45 + k / 12) % 1
+        side = -1 if k % 2 else 1
+        x = 540 + side * (230 + 35 * (k // 2) % 140) + 25 * math.sin(t * 2 + k) + side * 90 * u
+        r = 22 + 48 * u
+        a = int(150 * (1 - u) * (1 - 0.75 * calm))
+        d.ellipse((x - r, 1130 - 380 * u - r, x + r, 1130 - 380 * u + r), fill=(250, 250, 255, a))
+    pop(A['chip_lore'], c, 540, 240, t - 0.05)
+    pop(A['chip_icy'], c, 540, 360, t - (cap_t('बर्फ़ीले') - B[4]))
+    return c
+
+
 def s4(t, D):  # it became Gosaikunda lake: Rasuwa, Nepal, ~4,380 m
     c = new_canvas()
     p = ease(t / D)
@@ -334,15 +355,62 @@ def s4(t, D):  # it became Gosaikunda lake: Rasuwa, Nepal, ~4,380 m
     A['shrine'].draw_center(c, 880, 1080)
     ripples(c, 400, 1190, t % 2.0, 0.0, n=2, rmax=160)
     pop(A['t_title'], c, 540, 470, t - 0.05, dur=0.3, scale=0.8)
-    pop(A['chip_place'], c, 540, 640, t - (cap_t('नेपाल के रसुवा') - B[4]))
-    pop(A['chip_alt'], c, 540, 760, t - (cap_t('4,380') - B[4]))
+    pop(A['chip_place'], c, 540, 640, t - (cap_t('नेपाल के रसुवा') - B[5]))
+    pop(A['chip_alt'], c, 540, 760, t - (cap_t('4,380') - B[5]))
     return c
 
 
+def s4b(t, D):  # frozen for about six months a year ... and the Trishuli river flows out of it
+    c = new_canvas()
+    tr = cap_t('त्रिशूली') - B[6]
+    melt = clamp((t - (tr - 0.9)) / 0.8)
+    A['sky_day'].draw(c, 0, 0)
+    A['m_far'].draw(c, -80, 120)
+    A['m_mid'].draw(c, -80, 300)
+    A['shore'].draw(c, -40, 900)
+    A['shore'].draw(c, -40, 1520)
+    A['lake'].draw_center(c, 540, 1000, scale=0.95)
+    if melt < 1:
+        c = uk.add_glow(c, A['g_ice'], 0.35 * (1 - melt))
+        A['ice'].draw_center(c, 540, 1000, scale=0.95, alpha=1 - melt)
+        d = ImageDraw.Draw(c, 'RGBA')
+        a = int(220 * (1 - melt))
+        for pts in (((380, 960), (450, 1000), (430, 1050)), ((600, 940), (650, 990), (720, 1000)), ((520, 1040), (560, 1070))):
+            d.line(pts, fill=(120, 170, 200, a), width=4)
+        r = np.random.default_rng(3)          # snow falling
+        for k in range(60):
+            x0, sp, ph = r.uniform(0, W), r.uniform(90, 170), r.uniform(0, 1)
+            y = ((t * sp + ph * H) % H)
+            x = x0 + 20 * math.sin(t * 2 + k)
+            d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(255, 255, 255, int(230 * (1 - melt))))
+    if melt > 0:   # the river winding down from the lake
+        path = C2.chaikin([(560, 1110), (700, 1250), (520, 1400), (330, 1540), (480, 1700), (640, 1820), (600, 1960)], 3, closed=False)
+        prog = ease(clamp((t - (tr - 0.6)) / 1.6))
+        pts = []
+        ns = len(path) - 1
+        for k in range(121):
+            u = k / 120 * prog
+            seg = min(int(u * ns), ns - 1)
+            q = u * ns - seg
+            pts.append((lerp(path[seg][0], path[seg + 1][0], q), lerp(path[seg][1], path[seg + 1][1], q)))
+        d = ImageDraw.Draw(c, 'RGBA')
+        if len(pts) > 1:
+            d.line(pts, fill=(12, 96, 130, 255), width=80, joint='curve')
+            d.line(pts, fill=(26, 176, 200, 255), width=62, joint='curve')
+            d.line(pts, fill=(90, 214, 226, 255), width=26, joint='curve')
+            for k in range(0, len(pts) - 1, 4):          # glints drifting down the current
+                j = (k + int(t * 20)) % max(1, len(pts) - 1)
+                x, y = pts[j]
+                off = 16 * math.sin(k * 2.3)
+                d.ellipse((x + off - 7, y - 3, x + off + 7, y + 3), fill=(235, 252, 255, 200))
+    pop(A['chip_frozen'], c, 540, 300, t - (cap_t('छह महीने') - B[6]))
+    pop(A['chip_river'], c, 540, 430, t - tr)
+    return c
+
 def s5(t, D):  # every Janai Purnima: thousands from Nepal and India walk for days to bathe here
     c = new_canvas()
-    tw = cap_t('कई दिन पैदल') - B[5]
-    tdip = cap_t('डुबकी लगाने') - B[5]
+    tw = cap_t('कई दिन पैदल') - B[7]
+    tdip = cap_t('डुबकी लगाने') - B[7]
     if t < tdip - 0.2:
         peaks(c, sky='sky_dawn')
         A['shore'].draw(c, -40, 1040)
@@ -365,9 +433,9 @@ def s5(t, D):  # every Janai Purnima: thousands from Nepal and India walk for da
         pop(A['chip_janai'], c, 540, 240, t - 0.05)
         pop(A['n_10k'], c, 540, 400, t - 0.5, dur=0.3)
         pop(A['chip_yearly'], c, 540, 530, t - 0.8)
-        pop(A['chip_np'], c, 380, 660, t - (cap_t('नेपाल और भारत') - B[5]))
-        pop(A['plus'], c, 540, 660, t - (cap_t('नेपाल और भारत') - B[5]) - 0.2)
-        pop(A['chip_in'], c, 700, 660, t - (cap_t('नेपाल और भारत') - B[5]) - 0.4)
+        pop(A['chip_np'], c, 380, 660, t - (cap_t('नेपाल और भारत') - B[7]))
+        pop(A['plus'], c, 540, 660, t - (cap_t('नेपाल और भारत') - B[7]) - 0.2)
+        pop(A['chip_in'], c, 700, 660, t - (cap_t('नेपाल और भारत') - B[7]) - 0.4)
     else:
         peaks(c)
         A['shore'].draw(c, -40, 1100)
@@ -410,7 +478,7 @@ def s6(t, D):  # belief: this lake's water reaches the Kumbheshwar pond in Patan
         ripples(c, 330, 1250, t, 0.8 + 2.4, n=3, rmax=150)
     pop(A['chip_lore2'], c, 540, 230, t - 0.05)
     pop(A['chip_lake'], c, 840, 520, t - 0.3)
-    pop(A['chip_kumbh'], c, 540, 340, t - (cap_t('कुंभेश्वर') - B[6]))
+    pop(A['chip_kumbh'], c, 540, 340, t - (cap_t('कुंभेश्वर') - B[8]))
     return c
 
 
@@ -419,7 +487,7 @@ def s7(t, D):  # CTA: will you climb this high and take a dip?
     A['cta_bg'].draw(c, 0, 0)
     pop(A['q1'], c, 540, 380, t - 0.05)
     pop(A['q2'], c, 540, 500, t - 0.3, dur=0.3)
-    tb = line_t('cta', 1) - B[7]
+    tb = line_t('cta', 1) - B[9]
     if t > 0.4:
         draw_shiva(c, 540, 720, 0.5, 'smile' if t > tb else 'calm', 1.0, t)
     pop(A['c_har'], c, 540, 1140, t - tb, dur=0.3, scale=0.85)
@@ -443,7 +511,7 @@ def cover_frame():
     return c
 
 
-SCENES = [s0, s1, s2, s3, s4, s5, s6, s7]
+SCENES = [s0, s1, s2, s3, s3b, s4, s4b, s5, s6, s7]
 assert len(SCENES) == len(B) - 1, (len(SCENES), B)
 
 
@@ -470,11 +538,11 @@ def scene_frame(k, t):
 def key_moments():
     td = cap_t('शिव ने अपने') + 0.3 + 0.65             # trishul hits the lake
     tb = cap_t('और पानी की धार') - 0.25               # the strike
-    return [(td, 540, 1180, 1.15), (tb, 760, 1000, 1.05), (B[4] + 0.1, 540, 1150, 0.8), (B[6] + 3.2, 330, 1250, 0.7)]
+    return [(td, 540, 1180, 1.15), (tb, 760, 1000, 1.05), (B[4] + 1.4, 540, 900, 0.6), (B[5] + 0.1, 540, 1150, 0.8), (cap_t('त्रिशूली') - 0.3, 560, 1110, 0.6), (B[8] + 3.2, 330, 1250, 0.7)]
 
 
-KINDS = {0: ('sparks',), 1: ('smoke',), 2: ('sparks', 'smoke'), 3: ('sparks',), 4: ('petals', 'sparks'),
-         5: ('petals',), 6: ('sparks',), 7: ('petals', 'sparks')}
+KINDS = {0: ('sparks',), 1: ('smoke',), 2: ('sparks', 'smoke'), 3: ('sparks',), 4: ('sparks',), 5: ('petals', 'sparks'),
+         6: (), 7: ('petals',), 8: ('sparks',), 9: ('petals', 'sparks')}
 
 
 def finish(img, t):
@@ -486,7 +554,7 @@ def finish(img, t):
             e = amp * math.exp(-max(0.0, u) / 0.35) * clamp((u + 0.1) / 0.1)
             fl.append((x, y, e))
             bk = max(bk, 0.5 * e if amp > 1.1 else 0.0)
-    return look.finish(img, t, KINDS.get(k, ('sparks',)), fl, bk, seed=k)
+    return look.finish(img, t, KINDS.get(k, ('sparks',)), fl, bk, seed=k, vivid=True)
 
 
 def frame(t):
@@ -530,7 +598,7 @@ def main():
     if sys.argv[1] == 'cover':
         mk.NO_POPS = True
         c = cover_frame()
-        c = look.finish(c, 0.5, ('sparks', 'petals'), [(540, 560, 0.35)], 0.0)
+        c = look.finish(c, 0.5, ('sparks', 'petals'), [(540, 560, 0.35)], 0.0, vivid=True)
         c.convert('RGB').save(sys.argv[2])
         return
     out = sys.argv[2]

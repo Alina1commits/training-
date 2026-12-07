@@ -6,8 +6,10 @@ import gk_timeline as TL
 caps = TL.captions()
 EN = ["Did you know… a lake,", "that Shiva made with his trishul?", "This is Gosaikunda!",
       "The legend says,", "the halahal poison from the churning of the ocean,", "Shiva drank it.",
-      "His throat turned blue,", "and the burning grew.", "Then Shiva struck the Himalaya with his trishul…",
-      "and a stream of water burst out!", "That became Gosaikunda lake —", "in Rasuwa, Nepal,", "at about 4,380 metres.",
+      "His throat turned blue,", "and the burning grew.", "Seeking coolness,", "Shiva struck the Himalaya with his trishul…",
+      "and a stream of water burst out!", "It is said,", "entering this icy water,", "Shiva calmed the poison's burning.",
+      "That became Gosaikunda lake —", "in Rasuwa, Nepal,", "at about 4,380 metres.",
+      "For about six months a year,", "this lake stays frozen…", "and from it flows,", "the Trishuli river!",
       "Every year on Janai Purnima,", "thousands of devotees from Nepal and India,", "walk for days,", "to take a dip here.",
       "And it is believed,", "this lake's water,", "reaches the pond of Kumbheshwar temple in Patan!",
       "Will you climb this high,", "and take a dip here?", "Write Har Har Mahadev,", "and follow!"]

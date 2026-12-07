@@ -142,10 +142,10 @@ windn = noise(ti(12), 300, 4000, -0.4) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.2 * n
 water = noise(ti(12), 400, 9000, -0.2)
 lap = water * (0.5 + 0.5 * np.sin(2 * np.pi * 0.6 * np.arange(ti(12)) / SR))
 bed(0, B[1] + 0.2, loop(windn, ti(B[1] + 0.2)), 0.08, 0.3)
-bed(B[3], B[6] + 0.2, loop(windn, ti(B[6] + 0.2 - B[3])), 0.07, 0.4)
+bed(B[3], B[8] + 0.2, loop(windn, ti(B[8] + 0.2 - B[3])), 0.07, 0.4)
 bed(B[1], B[2] - 0.6, loop(noise(ti(6), 60, 700, -0.8), ti(B[2] - 0.6 - B[1])), 0.16, 0.3)   # churning sea
-bed(B[4], B[5], loop(lap, ti(B[5] - B[4])), 0.06, 0.5)
-bed(cap('डुबकी') - 0.5, B[6], loop(lap, ti(B[6] - cap('डुबकी') + 0.5)), 0.07, 0.3)
+bed(B[4], B[6], loop(lap, ti(B[6] - B[4])), 0.06, 0.5)
+bed(cap('डुबकी') - 0.5, B[8], loop(lap, ti(B[8] - cap('डुबकी') + 0.5)), 0.07, 0.3)
 
 # hook: bell on the name, trishul drops into the lake
 place(fx, bell(392, 5.0, 0.3), TL.line('hook', 1)['start'])
@@ -170,9 +170,9 @@ place(fx, whoosh(0.5, 0.2), B[3] + 0.2)
 place(fx, thunder(0.6), tb - 0.02)
 place(fx, loop(noise(ti(3), 200, 9000, -0.3), ti(2.5)) * env(ti(2.5), 0.1, 0.8) * 0.22, tb + 0.05)
 # lake reveal: temple bells; trek: footsteps; dip: splashes
-place(fx, bell(523, 5.0, 0.28), B[4] + 0.15)
+place(fx, bell(523, 5.0, 0.28), B[5] + 0.15)
 place(fx, bell(392, 4.0, 0.2), cap('4,380'))
-tt3 = B[5] + 0.2
+tt3 = B[7] + 0.2
 while tt3 < cap('डुबकी') - 0.4:
     place(fx, tok(160 + 20 * rng.random(), 0.05, 0.03), tt3)
     tt3 += 0.42
@@ -182,13 +182,25 @@ for k, dt in enumerate((0.0, 0.25, 0.5)):
     place(fx, tok(900 + 120 * k, 0.12, 0.02), cap('नेपाल और भारत') + dt)
 # the water's journey to Patan: a trickle of drops, then a bell at Kumbheshwar
 for k in range(14):
-    place(fx, bubble(700 + 50 * k, 0.07), B[6] + 0.8 + 2.4 * k / 14)
-place(fx, bell(660, 4.5, 0.28), B[6] + 3.3)
+    place(fx, bubble(700 + 50 * k, 0.07), B[8] + 0.8 + 2.4 * k / 14)
+place(fx, bell(660, 4.5, 0.28), B[8] + 3.3)
+
+# icy lake: steam hiss fading as Shiva calms, a soft shimmer
+n = ti(3.0); t_ = np.arange(n) / SR
+place(fx, noise(n, 2000, 9000, 0.0) * np.exp(-t_ / 1.0) * 0.07, B[4] + 0.2)
+for k, f in enumerate((1318, 1568, 1760, 2093)):
+    place(fx, bell(f, 2.5, 0.07), B[4] + 1.4 + 0.18 * k)
+# frozen lake: ice creaks, then the river starts flowing
+for k in range(3):
+    place(fx, tok(120 + 40 * k, 0.12, 0.06), B[6] + 0.5 + 0.7 * k)
+tr = cap('त्रिशूली') - 0.6
+place(fx, noise(ti(0.6), 800, 5000, -0.2) * np.exp(-np.arange(ti(0.6)) / SR / 0.12) * 0.12, tr - 0.3)
+bed(tr, B[7] + 0.3, loop(water, ti(B[7] + 0.3 - tr)), 0.08, 0.4)
 
 # ---- one-shots
 for b in B[1:-1]:
     place(fx, whoosh(amp=0.14), b - 0.25)
-tq = B[7]
+tq = B[9]
 place(fx, bell(784, 3.0, 0.18), tq + 0.1)
 tc = TL.line('cta', 1)['start']
 for k in range(12):   # a quick damru flourish on "Har Har Mahadev"
