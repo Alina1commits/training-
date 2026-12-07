@@ -37,14 +37,16 @@ def kovil_mesh():
     for x in (-2.6, -1.3, 1.3, 2.6):                                                           # front pillars
         ms.append(prism(0.17, 0.15, 2.2, '#f4c64a', n=6, seed=100 + int(x * 10)).xf(t=(x, 0.45, -1.55)))
     ms.append(box(6.6, 0.25, 1.2, '#f39a2c', seed=6).xf(t=(0, 2.65, -1.55)))                   # porch roof
-    z = -1.42                                                                                   # doorway (flat quad + gold frame)
-    ms.append(P3.Mesh([[-0.85, 0.45, z - 0.01], [0.85, 0.45, z - 0.01], [0.85, 2.35, z - 0.01], [-0.85, 2.35, z - 0.01]],
+    z = -1.22                                                                                   # doorway (flat quad + gold frame)
+    dec = []
+    dec.append(P3.Mesh([[-0.85, 0.45, z - 0.01], [0.85, 0.45, z - 0.01], [0.85, 2.35, z - 0.01], [-0.85, 2.35, z - 0.01]],
                       [[0, 1, 2], [0, 2, 3]], P3.col3('#f6c23a')))
-    ms.append(P3.Mesh([[-0.65, 0.45, z - 0.03], [0.65, 0.45, z - 0.03], [0.65, 2.1, z - 0.03], [-0.65, 2.1, z - 0.03]],
+    dec.append(P3.Mesh([[-0.65, 0.45, z - 0.03], [0.65, 0.45, z - 0.03], [0.65, 2.1, z - 0.03], [-0.65, 2.1, z - 0.03]],
                       [[0, 1, 2], [0, 2, 3]], P3.col3('#5a1e14')))
     for k, x in enumerate(np.linspace(-2.9, 2.9, 14)):                                          # red-white kovil stripes
         if abs(x) > 0.9 and k % 2 == 0:
-            ms.append(box(0.22, 1.5, 0.05, '#d8322a', seed=200 + k).xf(t=(x, 0.75, -1.40)))
+            dec.append(P3.Mesh([[x - 0.11, 0.75, -1.215], [x + 0.11, 0.75, -1.215], [x + 0.11, 2.25, -1.215], [x - 0.11, 2.25, -1.215]],
+                               [[0, 1, 2], [0, 2, 3]], P3.col3('#d8322a')))
     tw, top, w = tiered(4, 3.0, 2.4, 0.85, ['#2fb3a8', '#f39a2c', '#e0402e', '#4a7bd8'], 2.87, seed=10, shrink=0.8)
     ms += [m.xf(t=(0, 0, 1.0)) for m in tw]
     ms.append(sphere(w * 0.72, '#f6c23a', lat=4, lon=8, seed=30, squash=(1, 0.75, 1)).xf(t=(0, top + 0.25, 1.0)))
@@ -54,7 +56,7 @@ def kovil_mesh():
     hs, ht, hw = tiered(2, 1.4, 1.4, 0.5, ['#e0402e', '#f6c23a'], 1.4, seed=50)
     ms += [m.xf(t=(-4.4, 0, -0.4)) for m in hs]
     ms.append(prism(0.1, 0.01, 0.5, '#ffd34a', n=6, seed=51).xf(t=(-4.4, ht, -0.4)))
-    return merge(ms)
+    return merge(ms), dec
 
 
 @functools.lru_cache(None)
@@ -83,18 +85,31 @@ def mandir_mesh():
     return merge(ms)
 
 
-def render_sprite(mesh, cam_pos, target, fov=40, size=(1100, 1100), light=(-0.55, 0.75, -0.5), glow=True, ss=2):
-    cam = Camera(cam_pos, target, fov=fov, size=size)
-    img = P3.render(mesh, cam, bg='transparent', light=light, light_col=(1.0, 0.86, 0.66), ambient=(0.5, 0.44, 0.46), ss=ss)
-    img = img.convert('RGBA')
+def render_sprite(mesh, cam_pos, target, fov=40, size=(1100, 1100), light=(-0.55, 0.75, -0.5), glow=True, ss=2, decals=None):
+    """decals (door, stripes, painted details) are drawn in a second pass so the painter's sort can't hide them;
+    the pillars in front are redrawn on top of them."""
+    big = (size[0] * ss, size[1] * ss)
+    cam = Camera(cam_pos, target, fov=fov, size=big)
+    kw = dict(light=light, light_col=(1.0, 0.86, 0.66), ambient=(0.5, 0.44, 0.46), ss=1)
+    img = P3.render(mesh, cam, bg='transparent', **kw)
+    if decals is not None:
+        for d_ in decals:
+            img = P3.render(d_, cam, canvas=img, **kw)
+        fr = P3.Mesh(mesh.V, mesh.F[_front_faces(mesh)], mesh.C[_front_faces(mesh)], mesh.E[_front_faces(mesh)])
+        img = P3.render(fr, cam, canvas=img, **kw)
+    img = img.convert('RGBA').resize(size, Image.LANCZOS)
     bb = img.getbbox()
     return img.crop(bb) if bb else img
 
 
+def _front_faces(m, zmax=-1.3):
+    return m.V[m.F][:, :, 2].max(1) < zmax          # everything entirely in front of the wall (pillars, porch, steps)
+
+
 @functools.lru_cache(None)
 def kovil(yaw=0):
-    m = kovil_mesh().xf(ry=yaw)
-    return render_sprite(m, (-3.5, 5.0, -17), (-0.6, 2.8, 0.5), fov=38)
+    m, dec = kovil_mesh()
+    return render_sprite(m, decals=dec, cam_pos=(-3.5, 5.0, -17), target=(-0.6, 2.8, 0.5), fov=38)
 
 
 @functools.lru_cache(None)
