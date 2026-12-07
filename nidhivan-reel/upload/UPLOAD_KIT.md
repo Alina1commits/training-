@@ -1,7 +1,7 @@
 # Upload kit: Nidhivan reel (Vrindavan, Uttar Pradesh)
 
 Files:
-- `../Nidhivan_Reel_Hindi.mp4`: the reel (9:16, 30 fps, female Hindi voice (Kokoro hf_beta, free for commercial use), Hindi captions burned in, channel watermark). **Style: toon / cel-shaded 3D** (characters and sets, ink outlines). The first 0.5 s is a title card; when the user sends a thumbnail, re-run `first_frame.py` + `watermark.py` with it.
+- `../Nidhivan_Reel_Hindi.mp4`: the reel (44.2 s, 9:16, 30 fps, female Hindi voice (Kokoro hf_beta, free for commercial use), Hindi captions burned in, channel watermark). **Style: stylized 2D cartoon** (flat colours, soft shading, bold dark outlines, illustrated backgrounds in perspective, diya glow). The first 0.5 s is a title card; when the user sends a thumbnail, re-run `first_frame.py` + `watermark.py` with it.
 - `cover_1080x1920.png`: the title card / Instagram cover
 - `Nidhivan_Reel.hi.srt`, `Nidhivan_Reel.en.srt`: subtitles in Hindi and English (shifted for the 0.5 s first frame)
 
@@ -16,7 +16,7 @@ Other options: `रात को यहाँ कोई नहीं रुक�
 क्या आप यहाँ… एक रात रुक सकते हैं? 🌙 ये है निधिवन, वृंदावन! शाम की आरती के बाद यहाँ के दरवाज़े बंद हो जाते हैं, रात को कोई अंदर नहीं रुकता।
 रंग महल में हर रात चंदन का पलंग सजता है, पानी, दातुन, पान और मिठाई रखी जाती है। और मान्यता है, सुबह पलंग बिखरा मिलता है और पान खाया हुआ! कहते हैं, रात को श्रीकृष्ण, राधा और गोपियों के साथ यहाँ रास रचाते हैं। यहाँ के छोटे, उलझे तुलसी के पेड़ जोड़ों में उगते हैं, और मान्यता है कि रात को यही गोपियाँ बन जाते हैं। माना जाता है, यहीं स्वामी हरिदास की भक्ति से बाँके बिहारी जी प्रकट हुए। और कहते हैं, शाम होते ही बंदर और पंछी भी ये वन छोड़ देते हैं!
 
-Nidhivan, Vrindavan: a sacred grove of short, twisted tulsi trees growing in pairs. After the evening aarti it is closed for the night. Devotees believe Krishna performs the raas leela here with Radha and the gopis, and that the bed prepared in the Rang Mahal is found used in the morning. A toon-style 3D animated story; the beliefs are shown as beliefs.
+Nidhivan, Vrindavan: a sacred grove of short, twisted tulsi trees growing in pairs. After the evening aarti it is closed for the night. Devotees believe Krishna performs the raas leela here with Radha and the gopis, and that the bed prepared in the Rang Mahal is found used in the morning. A 2D cartoon animated story; the beliefs are shown as beliefs.
 
 👇 क्या आप निधिवन में एक रात रुकेंगे? कमेंट में "राधे राधे" लिखिए!
 👍 लाइक कीजिए, शेयर कीजिए, और ऐसे ही रहस्यमयी मंदिरों के लिए फ़ॉलो / सब्सक्राइब ज़रूर कीजिए।
@@ -37,7 +37,7 @@ This video is our original work. Re-uploading or reusing it without permission i
 
 ## Tags
 ```
-nidhivan, nidhivan vrindavan, nidhivan mystery, nidhivan raas leela, rang mahal nidhivan, vrindavan, vrindavan temples, banke bihari, swami haridas, radha krishna, raas leela, tulsi trees nidhivan, mysterious temples india, uttar pradesh temples, mathura vrindavan, निधिवन, निधिवन का रहस्य, वृंदावन, राधे राधे, toon animation, 3d animation, hindi story
+nidhivan, nidhivan vrindavan, nidhivan mystery, nidhivan raas leela, rang mahal nidhivan, vrindavan, vrindavan temples, banke bihari, swami haridas, radha krishna, raas leela, tulsi trees nidhivan, mysterious temples india, uttar pradesh temples, mathura vrindavan, निधिवन, निधिवन का रहस्य, वृंदावन, राधे राधे, 2d animation, cartoon animation, hindi story
 ```
 
 ## Pinned comment
@@ -54,7 +54,7 @@ nidhivan, nidhivan vrindavan, nidhivan mystery, nidhivan raas leela, rang mahal 
 Voice: Kokoro TTS, Apache 2.0
 © Dharma Darpan Kathayein — कृपया री-अपलोड न करें 🙏
 
-#nidhivan #vrindavan #radheradhe #krishna #raasleela #bankebihari #reels #3danimation #toon
+#nidhivan #vrindavan #radheradhe #krishna #raasleela #bankebihari #reels #2danimation #cartoon
 ```
 
 ## Checklist when publishing

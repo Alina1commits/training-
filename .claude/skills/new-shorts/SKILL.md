@@ -76,3 +76,7 @@ Build every new reel as full low-poly 3D model animation with `look/poly3d.py` (
 
 ## Opening format (user's rule)
 HOOK FIRST, THEN THE INTRO: line 1 = the hook (spoken + big text from frame 0), line 2 = "ये है <temple name>!" (name big on screen), then the story. Never start with the bare name.
+
+
+## Style options (user's choices, Dec 2026)
+- Full low-poly 3D (`look/poly3d.py`), hybrid 3D characters on paper-cut, toon/smooth 3D (`look/raster3d.py`, ~4 s a frame), and **stylized 2D cartoon** (`look/cartoon2d.py`; pattern in `nidhivan-reel/nidhivan2d.py`, `chars2d.py`, `sets2d.py`). The user liked 2D cartoon best for Nidhivan; ask which style if the user has not said.
