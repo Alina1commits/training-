@@ -76,6 +76,7 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 - **Nepal temples (user's rule):** research how many people visit every year and how many come from India, and show it (voice + on-screen number) to show the temple's impact on Hindus across both countries. Use only sourced numbers (Nepali news, NTB, official), say "लगभग"/"हज़ारों" when sources differ, and list them in the kit.
 - Present legends as legends ("मान्यता है…", "माना जाता है…"). Check dates and sizes against sources and list them in the upload kit.
 - Deliverables in the episode folder: `<Name>_Reel_Hindi.mp4`, and in `upload/`: cover_1080x1920.png, hi + en .srt, and UPLOAD_KIT.md (titles mixing Hindi with English keywords, description, hashtags, tags, pinned comment, Instagram caption).
+- **Facebook (user posts every reel to Facebook too, Dec 2026):** add each new reel to `facebook/FACEBOOK_KIT.md` (caption with 5–7 hashtags at the end incl. one Hindi hashtag + #Reels, voice credit, © line, and a first comment) and paste it in chat as copy blocks with the other upload text.
 - When giving the user the upload text, also paste it in chat as separate copy blocks, one per field: YouTube title (one, ending in #shorts), YouTube description, Hashtags, Tags, Pinned comment, Instagram caption. The user finds that easiest to copy.
 - Check before delivering: the file decodes in full, loudness is −14 LUFS with true peak −1.5 dBTP, and frames from every scene in the delivered file look right. Tell the user you cannot hear the audio.
 
