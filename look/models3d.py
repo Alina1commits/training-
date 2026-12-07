@@ -309,3 +309,72 @@ def krishna_mesh(hi=True, blink=0.0, smile=1.0, look=0.0):
         P.append(L(tuple(f1), (-1.0 + 0.02 * k, 1.3 - 0.02 * k, -0.44), 0.012, 0.006, (220, 30, 50), q=0.3))
         P.append(S(0.02, GOLD, (-1.0 + 0.02 * k, 1.3 - 0.02 * k, -0.44), E=0.3, q=0.3))
     return merge(P)
+
+
+# ---------------------------------------------------------------- Radha / gopi (dancing)
+def gopi_mesh(lehenga=(200, 30, 60), choli=(250, 150, 30), dupatta=(255, 120, 170), skin=(226, 160, 118),
+              crown=False, dance=0.0, blink=0.0, hi=True):
+    """a gopi (or Radha with crown=True), feet at y=0, facing -z, head centre ~(0, 1.95, 0). dance: phase (radians)."""
+    la, lo, ns, va = (12, 20, 18, 0.015) if hi else (5, 8, 7, 0.07)
+    skin_d = tuple(c * 0.82 for c in skin)
+
+    def S(r, c, t, sq=(1, 1, 1), E=0.0, q=1.0):
+        return sphere(r, c, lat=max(3, int(la * q)), lon=max(5, int(lo * q)), vary=va, E=E, squash=sq).xf(t=t)
+
+    def L(p0, p1, r0, r1, c, q=1.0):
+        m = limb(p0, p1, r0, r1, c, n=max(5, int(ns * q * 0.7)))
+        return P3.Mesh(m.V, m.F, np.tile(col3(c), (len(m.F), 1)), m.E)
+
+    sw = math.sin(dance)
+    P = []
+    P.append(prism(0.62 + 0.05 * sw, 0.3, 1.05, lehenga, n=ns, vary=va, rings=3).xf(t=(0, 0, 0), ry=dance * 20))
+    P.append(prism(0.64 + 0.05 * sw, 0.6, 0.1, GOLD, n=ns, vary=va, E=0.2).xf(t=(0, 0.02, 0)))
+    P.append(prism(0.31, 0.3, 0.08, GOLD, n=ns, vary=va, E=0.2).xf(t=(0, 1.02, 0), s=(1, 1, 0.7)))
+    P.append(prism(0.28, 0.33, 0.55, choli, n=ns, vary=va).xf(t=(0, 1.07, 0), s=(1, 1, 0.66)))
+    P.append(S(0.33, choli, (0, 1.6, 0), (1, 0.36, 0.64)))
+    P.append(prism(0.1, 0.1, 0.22, skin_d, n=ns, vary=va).xf(t=(0, 1.62, 0)))
+    for k in range(11):                                                              # necklace
+        a = math.radians(205 + k * 13)
+        P.append(S(0.024, GOLD, (0.17 * math.cos(a), 1.66 - 0.05 * math.sin(math.radians(k * 18)), 0.17 * math.sin(a) * 0.75 - 0.02), E=0.3, q=0.4))
+    hy = 1.95
+    P.append(S(0.26, skin, (0, hy, 0), (0.9, 1.06, 0.92)))
+    P.append(S(0.27, HAIR, (0, hy + 0.05, 0.05), (0.95, 0.9, 0.95)))
+    P.append(S(0.12, HAIR, (0, hy + 0.02, 0.27)))                                     # bun
+    P.append(L((0, hy - 0.1, 0.25), (0.05 * sw, 1.1, 0.3), 0.07, 0.03, HAIR, q=0.6))  # braid
+    P.append(S(0.29, dupatta, (0, hy + 0.08, 0.17), (0.98, 0.9, 0.8)))                # dupatta over the back of the head
+    P.append(L((0.2, hy - 0.05, 0.15), (0.38, 1.0, 0.25), 0.1, 0.16, dupatta, q=0.8))
+    for sg in (-1, 1):
+        P.append(S(0.035, GOLD, (sg * 0.24, hy - 0.15, -0.02), (0.8, 1.4, 0.8), E=0.35, q=0.5))
+    op = 1 - blink
+    for sg in (-1, 1):
+        ex, ey, ez = sg * 0.085, hy + 0.02, -0.215
+        if op > 0.2:
+            P.append(S(0.05, (250, 248, 240), (ex, ey, ez), (1.35, 0.62 * op, 0.32), E=0.12, q=0.7))
+            P.append(S(0.032, (46, 28, 22), (ex, ey - 0.005, ez - 0.014), (1, min(1, op * 1.2), 0.3), q=0.6))
+            P.append(S(0.009, (255, 255, 255), (ex + 0.01, ey + 0.008, ez - 0.026), E=0.8, q=0.4))
+        P.append(box(0.14, 0.012, 0.02, (20, 12, 16), vary=0).xf(t=(ex, ey + 0.03 * op, ez - 0.016)))
+        P.append(box(0.05, 0.01, 0.02, (20, 12, 16), vary=0).xf(rz=sg * 24).xf(t=(ex + sg * 0.075, ey + 0.036 * op, ez - 0.006)))
+        P.append(L((ex - sg * 0.06, ey + 0.075, -0.225), (ex + sg * 0.06, ey + 0.08, -0.215), 0.006, 0.004, HAIR, q=0.4))
+    P.append(S(0.028, skin_d, (0, hy - 0.05, -0.245), (0.8, 1.1, 0.9), q=0.5))
+    P.append(S(0.034, (200, 40, 70), (0, hy - 0.125, -0.228), (1.35, 0.45, 0.45), q=0.6))
+    P.append(S(0.016, (220, 20, 40), (0, hy + 0.12, -0.24), E=0.4, q=0.4))             # bindi
+    if crown:
+        P.append(prism(0.2, 0.22, 0.1, GOLD, n=ns, vary=va, E=0.25).xf(t=(0, hy + 0.2, 0.0)))
+        for k in range(5):
+            a = math.radians(-90 + (k - 2) * 30)
+            P.append(S(0.05, GOLD, (0.2 * math.cos(a), hy + 0.32, 0.2 * math.sin(a)), (0.8, 1.5, 0.4), E=0.25, q=0.5))
+        P.append(S(0.025, (220, 30, 60), (0, hy + 0.25, -0.2), E=0.35, q=0.4))
+    # dancing arms: one up in a mudra, one out to the side, swapping with the phase
+    for sg in (-1, 1):
+        u = 0.5 + 0.5 * math.sin(dance + (0 if sg > 0 else math.pi))
+        sh = (sg * 0.36, 1.58, 0)
+        el = (sg * (0.62 - 0.1 * u), 1.4 + 0.45 * u, -0.1)
+        hd = (sg * (0.72 - 0.38 * u), 1.35 + 0.95 * u, -0.18)
+        P.append(L(sh, el, 0.08, 0.065, skin))
+        P.append(L(el, hd, 0.065, 0.05, skin))
+        P.append(S(0.065, skin, el, q=0.5))
+        P.append(S(0.06, skin, hd, (0.8, 1.2, 0.6), q=0.6))
+        a_ = np.array(el) + (np.array(hd) - np.array(el)) * 0.8
+        dv = (np.array(hd) - np.array(el)) * 0.04
+        P.append(L(tuple(a_ - dv), tuple(a_ + dv), 0.062, 0.062, (220, 30, 60)).glow(0.2))
+    return merge(P)
