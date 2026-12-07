@@ -148,7 +148,7 @@ bed(B[4], B[5], loop(lap, ti(B[5] - B[4])), 0.06, 0.5)
 bed(cap('डुबकी') - 0.5, B[6], loop(lap, ti(B[6] - cap('डुबकी') + 0.5)), 0.07, 0.3)
 
 # hook: bell on the name, trishul drops into the lake
-place(fx, bell(392, 5.0, 0.3), 0.05)
+place(fx, bell(392, 5.0, 0.3), TL.line('hook', 1)['start'])
 td = cap('शिव ने अपने') + 0.3
 place(fx, whoosh(0.7, 0.18), td)
 place(fx, np.sin(2 * np.pi * 70 * np.arange(ti(1.2)) / SR) * np.exp(-np.arange(ti(1.2)) / SR / 0.3) * 0.3, td + 0.65)

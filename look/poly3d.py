@@ -163,7 +163,9 @@ def grid(x0, x1, z0, z1, nx, nz, hfun, colfun, seed=0, jit=0.35, E=0.0):
 
 # ---------------------------------------------------------------- camera + render
 class Camera:
-    def __init__(self, pos, target, fov=50.0, roll=0.0):
+    def __init__(self, pos, target, fov=50.0, roll=0.0, size=None, center=None):
+        self.w, self.h = size or (W, H)
+        self.cx, self.cy = center or (self.w / 2, self.h / 2)
         self.pos = np.asarray(pos, np.float32)
         f = np.asarray(target, np.float32) - self.pos
         self.fwd = f / np.linalg.norm(f)
@@ -171,7 +173,7 @@ class Camera:
         r = np.cross(up, self.fwd)
         self.right = r / np.linalg.norm(r)
         self.up = np.cross(self.fwd, self.right)
-        self.f = (H / 2) / math.tan(math.radians(fov) / 2)
+        self.f = (self.h / 2) / math.tan(math.radians(fov) / 2)
 
     def to_cam(self, P):
         d = np.asarray(P, np.float32) - self.pos
@@ -180,7 +182,7 @@ class Camera:
     def project(self, p):
         x, y, z = self.to_cam(np.asarray(p, np.float32)[None])
         z = max(float(z[0]), 0.05)
-        return W / 2 + self.f * float(x[0]) / z, H / 2 - self.f * float(y[0]) / z
+        return self.cx + self.f * float(x[0]) / z, self.cy - self.f * float(y[0]) / z
 
 
 SUN = dict(light=(-0.5, 0.8, -0.45), light_col=(1.05, 0.86, 0.62), ambient=(0.42, 0.36, 0.40))
@@ -190,13 +192,16 @@ def render(meshes, cam, bg=None, light=SUN['light'], light_col=SUN['light_col'],
            points=(), fog=None, ss=2, near=0.15, canvas=None):
     """points: [(pos, rgb multiplier, radius)], fog: (rgb, start, end, max)"""
     m = merge(meshes) if isinstance(meshes, (list, tuple)) else meshes
+    W_, H_ = cam.w, cam.h
     if canvas is None:
-        if bg is None:
-            canvas = Image.new('RGB', (W * ss, H * ss), (20, 10, 20))
+        if bg == 'transparent':
+            canvas = Image.new('RGBA', (W_ * ss, H_ * ss), (0, 0, 0, 0))
+        elif bg is None:
+            canvas = Image.new('RGB', (W_ * ss, H_ * ss), (20, 10, 20))
         else:
-            canvas = bg.convert('RGB').resize((W * ss, H * ss), Image.BILINEAR)
+            canvas = bg.convert('RGB').resize((W_ * ss, H_ * ss), Image.BILINEAR)
     if not len(m.F):
-        return canvas.resize((W, H), Image.LANCZOS) if ss > 1 else canvas
+        return canvas.resize((W_, H_), Image.LANCZOS) if ss > 1 else canvas
     P = m.V[m.F]
     cen = P.mean(1)
     n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
@@ -218,8 +223,8 @@ def render(meshes, cam, bg=None, light=SUN['light'], light_col=SUN['light_col'],
     zf = zc[m.F]
     keep = zf.max(1) > near
     zcl = np.maximum(zc, near)
-    sx = (W / 2 + cam.f * xc / zcl) * ss
-    sy = (H / 2 - cam.f * yc / zcl) * ss
+    sx = (cam.cx + cam.f * xc / zcl) * ss
+    sy = (cam.cy - cam.f * yc / zcl) * ss
     depth = zf.mean(1)
     if fog is not None:
         fc, f0, f1, fmax = fog
@@ -228,7 +233,7 @@ def render(meshes, cam, bg=None, light=SUN['light'], light_col=SUN['light_col'],
     col = np.clip(col, 0, 255).astype(np.uint8)
     X, Y = sx[m.F], sy[m.F]
     part = keep & (zf.min(1) < near)
-    on = keep & (part | ((X.max(1) > -50) & (X.min(1) < W * ss + 50) & (Y.max(1) > -50) & (Y.min(1) < H * ss + 50)))
+    on = keep & (part | ((X.max(1) > -50) & (X.min(1) < W_ * ss + 50) & (Y.max(1) > -50) & (Y.min(1) < H_ * ss + 50)))
     order = np.argsort(-depth)
     dr = ImageDraw.Draw(canvas)
     for i in order:
@@ -238,10 +243,10 @@ def render(meshes, cam, bg=None, light=SUN['light'], light_col=SUN['light_col'],
         if part[i]:
             pts = _clip_near([(xc[j], yc[j], zc[j]) for j in m.F[i]], near)
             if len(pts) >= 3:
-                dr.polygon([((W / 2 + cam.f * x / z) * ss, (H / 2 - cam.f * y / z) * ss) for x, y, z in pts], fill=c, outline=c)
+                dr.polygon([((cam.cx + cam.f * x / z) * ss, (cam.cy - cam.f * y / z) * ss) for x, y, z in pts], fill=c, outline=c)
             continue
         dr.polygon([(X[i, 0], Y[i, 0]), (X[i, 1], Y[i, 1]), (X[i, 2], Y[i, 2])], fill=c, outline=c)
-    return canvas.resize((W, H), Image.LANCZOS) if ss > 1 else canvas
+    return canvas.resize((W_, H_), Image.LANCZOS) if ss > 1 else canvas
 
 
 def _clip_near(P, near):
@@ -260,13 +265,13 @@ def _clip_near(P, near):
 
 def mask(mesh, cam, ss=1, near=0.15):
     """white silhouette of a mesh (for rim light / glow behind it)"""
-    im = Image.new('L', (W * ss, H * ss), 0)
+    im = Image.new('L', (cam.w * ss, cam.h * ss), 0)
     if not len(mesh.F):
         return im
     xc, yc, zc = cam.to_cam(mesh.V)
     zcl = np.maximum(zc, near)
-    sx = (W / 2 + cam.f * xc / zcl) * ss
-    sy = (H / 2 - cam.f * yc / zcl) * ss
+    sx = (cam.cx + cam.f * xc / zcl) * ss
+    sy = (cam.cy - cam.f * yc / zcl) * ss
     dr = ImageDraw.Draw(im)
     for f in mesh.F:
         if zc[f].min() >= near:
@@ -274,7 +279,7 @@ def mask(mesh, cam, ss=1, near=0.15):
         elif zc[f].max() > near:
             pts = _clip_near([(xc[j], yc[j], zc[j]) for j in f], near)
             if len(pts) >= 3:
-                dr.polygon([((W / 2 + cam.f * x / z) * ss, (H / 2 - cam.f * y / z) * ss) for x, y, z in pts], fill=255)
+                dr.polygon([((cam.cx + cam.f * x / z) * ss, (cam.cy - cam.f * y / z) * ss) for x, y, z in pts], fill=255)
     return im
 
 

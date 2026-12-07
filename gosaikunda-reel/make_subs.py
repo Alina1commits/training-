@@ -4,7 +4,7 @@ import json
 import gk_timeline as TL
 
 caps = TL.captions()
-EN = ["Gosaikunda!", "Did you know… this lake,", "was made by Shiva with his trishul?",
+EN = ["Did you know… a lake,", "that Shiva made with his trishul?", "This is Gosaikunda!",
       "The legend says,", "the halahal poison from the churning of the ocean,", "Shiva drank it.",
       "His throat turned blue,", "and the burning grew.", "Then Shiva struck the Himalaya with his trishul…",
       "and a stream of water burst out!", "That became Gosaikunda lake —", "in Rasuwa, Nepal,", "at about 4,380 metres.",

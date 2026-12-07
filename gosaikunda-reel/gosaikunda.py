@@ -26,6 +26,7 @@ import unakoti as uk
 import lepakshi as lp
 import look
 from lowpoly import lowpoly, rim_light
+import models3d as M3
 from paper import (FONT_SANS, FONT_SERIF, H, W, Layer, chip, circle_pts, clamp, ease, ease_back, ease_out, flags_layer,
                    lerp, make_layer, mountain_items, paper_text, paste, rect, sky_bands, cloud_shapes)
 
@@ -69,119 +70,14 @@ def _mix(a, b, k):
     return tuple(int(lerp(x, y, k)) for x, y in zip(a, b))
 
 
-@functools.lru_cache(maxsize=256)
-def shiva_img(mood='calm', blue=0.0, blink=0.0, arm=False, bowl=False):
-    """Bust of Shiva, 700x1000, face centre at (350, 330). mood: calm / drink / pain / fierce / smile."""
+@functools.lru_cache(maxsize=512)
+def shiva_img(mood='calm', blue=0.0, blink=0.0, arm=False, bowl=False, yaw=0):
+    """3D low-poly Shiva bust as a 700x1000 sprite, face centre at (350, 330), golden rim light + aura."""
     w, h = 700, 1000
-    im = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    S = lambda *v: [x * SS for x in v]
-    E = lambda cx, cy, rx, ry: S(cx - rx, cy - ry, cx + rx, cy + ry)
-
-    def poly(pts, col):
-        d.polygon([(x * SS, y * SS) for x, y in pts], fill=col)
-
-    def line(pts, col, wd):
-        d.line([(x * SS, y * SS) for x, y in pts], fill=col, width=int(wd * SS), joint='curve')
-
-    # hair falling behind the shoulders
-    poly([(205, 260), (495, 260), (560, 640), (140, 640)], HAIR)
-    # body: blue skin, tiger-skin cloth band, rudraksha mala
-    poly([(160, 640), (540, 640), (640, 1000), (60, 1000)], SKIN)
-    poly([(60, 900), (640, 900), (650, 1000), (50, 1000)], (214, 150, 52))
-    for k in range(7):
-        x = 90 + k * 85
-        poly([(x, 905), (x + 22, 905), (x + 6, 990)], (60, 40, 25))
-    if arm:  # raised right arm (viewer's right), hand high up for the trishul
-        poly([(500, 660), (560, 640), (650, 320), (600, 300)], SKIN)
-        d.ellipse(E(626, 300, 36, 36), fill=SKIN_D)
-    # neck, turning neel (blue-black) with the poison
-    neck = _mix(SKIN, NEEL, blue)
-    poly([(300, 440), (400, 440), (412, 650), (288, 650)], neck)
-    # the snake around the neck
-    for k in range(9):
-        a = math.pi * (0.05 + 0.9 * k / 8)
-        x, y = 350 - 160 * math.cos(a), 640 + 70 * math.sin(a)
-        d.ellipse(E(x, y, 30, 26), fill=(46, 125, 72))
-    d.ellipse(E(520, 600, 40, 34), fill=(46, 125, 72))
-    d.ellipse(E(512, 596, 6, 6), fill=(250, 220, 90))
-    # mala
-    for k in range(15):
-        a = math.pi * k / 14
-        x, y = 350 - 150 * math.cos(a), 700 + 120 * math.sin(a)
-        d.ellipse(E(x, y, 11, 11), fill=(120, 60, 30))
-    # ears + gold earrings
-    for sx in (-1, 1):
-        d.ellipse(E(350 + sx * 125, 345, 22, 38), fill=SKIN_D)
-        d.ellipse(E(350 + sx * 128, 395, 13, 13), fill=(232, 180, 60))
-    # head
-    d.ellipse(E(350, 330, 125, 150), fill=SKIN)
-    # jata (hair bun) + crescent moon
-    d.ellipse(E(350, 205, 130, 70), fill=HAIR)
-    d.ellipse(E(350, 140, 80, 70), fill=HAIR)
-    d.ellipse(E(350, 85, 46, 40), fill=HAIR)
-    base = im
-    im = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))   # crisp features layer on top of the low-poly base
-    d = ImageDraw.Draw(im)
-    d.ellipse(E(440, 120, 34, 34), fill=(246, 240, 220))
-    d.ellipse(E(452, 112, 30, 30), fill=HAIR)
-    # tripundra (ash lines) + third eye
-    for k in range(3):
-        line([(285, 238 + 12 * k), (415, 238 + 12 * k)], (245, 242, 232), 6)
-    d.ellipse(E(350, 250, 7, 14), fill=(200, 40, 40))
-    # eyebrows
-    by = 285
-    brows = {'calm': (0, 0), 'drink': (-4, 0), 'pain': (14, -6), 'fierce': (-16, 6), 'smile': (6, 6)}
-    inner, outer = brows[mood]
-    for sx in (-1, 1):
-        line([(350 + sx * 22, by - inner), (350 + sx * 88, by + 4 - outer)], HAIR, 10)
-    # eyes
-    ey = 325
-    for sx in (-1, 1):
-        ex = 350 + sx * 55
-        if mood == 'pain':
-            line([(ex - 26, ey - 10 * sx * 0 - 6), (ex, ey + 4), (ex + 26, ey - 6)], HAIR, 7)
-        elif mood == 'smile':
-            line([(ex - 24, ey + 6), (ex, ey - 8), (ex + 24, ey + 6)], HAIR, 7)
-        else:
-            op = (1 - blink) * (0.55 if mood == 'drink' else 1.0)
-            if op < 0.15:
-                line([(ex - 26, ey), (ex + 26, ey)], HAIR, 6)
-            else:
-                d.ellipse(E(ex, ey, 30, 18 * op), fill=(250, 250, 245))
-                d.ellipse(E(ex + (4 if mood == 'fierce' else 0), ey, 11, min(11, 18 * op)), fill=(30, 22, 20))
-                line([(ex - 32, ey - 18 * op), (ex + 32, ey - 18 * op)], HAIR, 5)  # eyelid line
-    # nose
-    line([(352, 340), (342, 382), (358, 386)], SKIN_D, 5)
-    # mouth
-    my = 420
-    if mood == 'calm':
-        line([(318, my), (350, my + 10), (382, my)], (120, 40, 40), 6)
-    elif mood == 'smile':
-        d.chord(E(350, my - 6, 46, 30), 0, 180, fill=(120, 30, 30))
-        d.chord(E(350, my - 6, 40, 12), 0, 180, fill=(250, 250, 245))
-        for sx in (-1, 1):
-            d.ellipse(E(350 + sx * 80, 385, 22, 12), fill=(214, 120, 150))
-    elif mood == 'drink':
-        d.ellipse(E(350, my, 14, 16), fill=(90, 20, 20))
-    elif mood == 'pain':
-        d.rounded_rectangle(S(310, my - 14, 390, my + 14), radius=10 * SS, fill=(100, 20, 20))
-        for k in range(5):
-            line([(318 + 16 * k, my - 12), (318 + 16 * k, my + 12)], (250, 250, 245), 4)
-        for sx in (-1, 1):  # sweat drops
-            d.ellipse(E(350 + sx * 128, 270, 10, 15), fill=(190, 230, 250))
-    else:  # fierce
-        line([(316, my + 8), (350, my - 2), (384, my + 8)], (110, 30, 30), 7)
-    if bowl:  # a hand bringing the poison bowl to the mouth
-        d.chord(E(350, 460, 92, 60), 0, 180, fill=(132, 84, 44))
-        d.ellipse(E(350, 460, 92, 18), fill=(80, 200, 90))
-        d.ellipse(E(350, 545, 70, 40), fill=SKIN_D)
-    base = lowpoly(base.resize((w, h), Image.LANCZOS), cell=22, seed=7, shade=0.14)
-    base.alpha_composite(im.resize((w, h), Image.LANCZOS))
-    fig = rim_light(base, (255, 200, 90), spread=15, blur=14, strength=1.6)
-    # golden aura disc behind the head
+    fig = M3.sprite(M3.shiva_mesh(mood, blue, blink, arm, bowl), (w, h), ((0, 1.76, 0), (350, 330)), fov=24, yaw=yaw)
+    fig = rim_light(fig, (255, 200, 90), spread=15, blur=14, strength=1.6)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    rr = np.sqrt((xx - 350) ** 2 + (yy - 260) ** 2)
+    rr = np.sqrt((xx - 350) ** 2 + (yy - 280) ** 2)
     aura = np.clip(1.15 - rr / 300, 0, 1) ** 1.4
     ring = np.exp(-((rr - 250) / 10) ** 2) * 0.9
     al = np.clip(aura * 200 + ring * 255, 0, 255)
@@ -192,6 +88,19 @@ def shiva_img(mood='calm', blue=0.0, blink=0.0, arm=False, bowl=False):
     return out
 
 
+@functools.lru_cache(maxsize=64)
+def pilgrim3d(k=0, phase=0, wet=False):
+    """3D low-poly pilgrim sprite (328x608, feet at the bottom), walking to the right or standing in water."""
+    cl = [('#ff7a1a', '#ffd9a0', None), ('#c2185b', '#f6ecd6', '#ffb000'), ('#13a3a8', '#f2efe6', '#e0202a')][k % 3]
+    if wet:
+        m = M3.person(cl[0], cl[1], turban=cl[2], arm_l=75, arm_r=75, seed=300 + k).xf(ry=180)
+        yaw = 0
+    else:
+        m = M3.person(cl[0], cl[1], turban=cl[2], walk=phase * math.pi / 4, seed=300 + k).xf(ry=90)
+        yaw = 25
+    return Layer(M3.sprite(m, (328, 608), ((0, 0.91, 0), (164, 320)), fov=19, yaw=yaw), 0)
+
+
 def blink_at(t):
     u = (t + 0.7) % 2.9
     return 1.0 if u < 0.12 else 0.0
@@ -199,7 +108,7 @@ def blink_at(t):
 
 def draw_shiva(c, cx, cy, s, mood='calm', blue=0.0, t=0.0, arm=False, bowl=False):
     """(cx, cy) = centre of the face."""
-    img = shiva_img(mood, round(blue, 1), blink_at(t), arm, bowl)
+    img = shiva_img(mood, round(blue, 1), blink_at(t), arm, bowl, int(round(3 * math.sin(t * 0.9))) * 2)
     if s != 1.0:
         img = img.resize((int(700 * s), int(1000 * s)), Image.BICUBIC)
     bob = 4 * math.sin(t * 2.2) * s
@@ -245,7 +154,7 @@ def build_assets():
     lp.build_assets()
     A.update({k: lp.A[k] for k in ('b_like', 'b_share', 'b_follow', 'cta_bg', 'c_label')})
     uk.build_assets()
-    A['trishul'] = uk.A['trishul']
+    A['trishul'] = Layer(M3.sprite(M3.trishul_mesh(), (300, 640), ((0, 1.65, 0), (150, 320)), fov=31, yaw=25), 0)
     A['stars'] = uk.A['stars']
     BANDS = [380, 720, 980, 1180]
     A['sky_night'] = sky_bands(['#2a0f4a', '#4a1a6a', '#8a2a6a', '#d0505a', '#ff9a4a'], BANDS, seed=71)
@@ -349,8 +258,11 @@ def s0(t, D):  # "Gosaikunda!" ... did you know Shiva made this lake with his tr
         u = ease((t - td) / 0.7)
         A['trishul'].draw_center(c, 540, lerp(300, 960, u), scale=0.9, alpha=1 - 0.6 * clamp((t - td - 0.7) / 0.5))
         ripples(c, 540, 1180, t, td + 0.6, rmax=360)
-    A['t_title'].draw_center(c, 540, 360, scale=1 + 0.03 * math.sin(t * 7))
-    pop(A['q_tri'], c, 540, 540, t - tq, dur=0.3)
+    if t < tq:
+        A['q_tri'].draw_center(c, 540, 380, scale=0.98 + 0.02 * math.sin(t * 7))
+    else:
+        pop(A['t_title'], c, 540, 360, t - tq, dur=0.3, scale=1 + 0.03 * math.sin(t * 7))
+        A['q_tri'].draw_center(c, 540, 540)
     return c
 
 
@@ -402,7 +314,7 @@ def s3(t, D):  # he strikes the Himalaya with his trishul; water bursts out
     if t < tb:
         draw_shiva(c, 470, 640, 0.85, 'fierce', 1.0, t, arm=True)
         raise_ = ease_out(t / 0.8)
-        A['trishul'].draw_center(c, 470 + 0.85 * 276, lerp(700, 420, raise_), scale=0.85)
+        A['trishul'].draw_center(c, 752, lerp(780, 540, raise_), scale=0.85)
         pop(A['chip_strike'], c, 540, 230, t - 0.6)
     else:
         draw_shiva(c, 330, 640, 0.75, 'calm', 1.0, t)
@@ -445,7 +357,7 @@ def s5(t, D):  # every Janai Purnima: thousands from Nepal and India walk for da
             x = lerp(path[seg][0], path[seg + 1][0], q)
             y = lerp(path[seg][1], path[seg + 1][1], q)
             sc = lerp(0.42, 0.16, u)
-            pl = mk.pilgrim_layer(t * 6 + k)
+            pl = pilgrim3d(k, int(t * 8 + k * 3) % 8)
             img = pl.img.resize((max(1, int(pl.img.width * sc)), max(1, int(pl.img.height * sc))))
             if path[seg + 1][0] < path[seg][0]:
                 img = img.transpose(Image.FLIP_LEFT_RIGHT)
@@ -462,7 +374,7 @@ def s5(t, D):  # every Janai Purnima: thousands from Nepal and India walk for da
         A['lake'].draw_center(c, 540, 1190, scale=1.05)
         for k, x in enumerate((300, 520, 760)):
             ripples(c, x, 1200, t, tdip + 0.25 * k, n=2, rmax=120)
-            pl = mk.pilgrim_layer(0.0, bob=False, wet=1.0)
+            pl = pilgrim3d(k, 0, True)
             img = pl.img.resize((int(pl.img.width * 0.3), int(pl.img.height * 0.3)))
             dip = 40 * max(0.0, math.sin((t - tdip - 0.25 * k) * 3))
             crop = img.crop((0, 0, img.width, int(img.height * 0.62)))
@@ -525,9 +437,9 @@ def cover_frame():
     A['shore'].draw(c, -40, 1120)
     A['lake'].draw_center(c, 540, 1180)
     draw_shiva(c, 540, 760, 0.62, 'calm', 1.0, 0.5)
-    A['t_title'].draw_center(c, 540, 330)
-    chip('GOSAIKUNDA  |  NEPAL', size=50, bg='#2b3358', fg='#f6ecd6', path=LATIN, seed=130, tilt=-1.5).draw_center(c, 540, 500)
-    chip('शिव के त्रिशूल से बनी झील!', size=64, bg='#b3261e', fg='#f6ecd6', seed=131, tilt=2).draw_center(c, 540, 1560)
+    A['q_tri'].draw_center(c, 540, 330, scale=1.0)
+    A['t_title'].draw_center(c, 540, 1500, scale=0.85)
+    chip('GOSAIKUNDA  |  NEPAL', size=50, bg='#2b3358', fg='#f6ecd6', path=LATIN, seed=130, tilt=-1.5).draw_center(c, 540, 1660)
     return c
 
 
@@ -618,7 +530,7 @@ def main():
     if sys.argv[1] == 'cover':
         mk.NO_POPS = True
         c = cover_frame()
-        c = look.finish(c, 0.5, ('sparks', 'petals'), [(540, 560, 0.9)], 0.0)
+        c = look.finish(c, 0.5, ('sparks', 'petals'), [(540, 560, 0.35)], 0.0)
         c.convert('RGB').save(sys.argv[2])
         return
     out = sys.argv[2]
