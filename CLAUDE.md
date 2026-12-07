@@ -58,6 +58,10 @@ send them to the user to choose by ear.
 - The user provides their own thumbnail for long videos; add it to the first 7 seconds only
   when asked, and keep a version without it.
 - Present popular beliefs as "लोक मान्यता"; don't state unverified claims as fact.
+- **Shorts series style (user, Dec 2026):** characters in **2D cartoon style** (clean outlines, flat colours,
+  expressive faces) on **paper-cut backgrounds**. Shorts are posted as a numbered series (भाग 1, 2, …):
+  "भाग N" badge on screen, a hook in the first 2 s (भाग 1 also says what the series is about), and every part
+  ends with "भाग N+1 के लिए फॉलो करें, और लाइक करें". See `stories/01-kedarnath-pashupatinath/shorts-series.md`.
 
 ## Full production spec (everything used for the final story 01 video; repeat it for every video)
 
