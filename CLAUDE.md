@@ -98,6 +98,8 @@ Done: Manakamana, Hirapur, Bijli, Tanot (no user thumbnails: paper-cut title car
 
 10. Nidhivan (Vrindavan, UP): female hf_beta, 44.2 s, hook-first, **first STYLIZED 2D CARTOON reel** (`look/cartoon2d.py` Pen: outline → flat fill → soft shadow band; `nidhivan-reel/chars2d.py` Krishna / Radha / gopis / Haridas / Banke Bihari / monkey / bird; `sets2d.py` grove, gate, Rang Mahal in perspective; parallax layers, 15 fps poses; renders in ~5 min). A toon 3D version was started and dropped. Title-card first frame until the user sends a thumbnail.
 
+**WORK QUEUE (user, Dec 2026), in order:** 1) Lepakshi remake: free male hm_omega voice + 2D cartoon people on paper-cut + bright colours (in progress: `lepakshi-reel/voice2.py`, `lp2_timeline.py`, `audio2/`). 2) Tanot Mata redo in the new standard style: 2D cartoon people (soldiers, goddess, priests) on paper-cut backgrounds, bright vivid colours (`vivid=True`); keep the Kokoro voice/script unless the user says otherwise. 3) Kamakhya (new episode). Any reel redone later also follows the new standard style.
+
 **NEXT episode (user's pick, Dec 2026): Kamakhya, Assam** (after the Gosaikunda 2D redo). User's notes: there is no idol (the yoni-shaped stone is worshipped); the temple closes for 3 days a year (Ambubachi Mela) because the goddess is believed to menstruate (real ritual); the Brahmaputra turning red is belief/folklore, present it as मान्यता. Verify all with sources.
 
 Ideas suggested to the user: Ramappa, Masroor, Bhojeshwar, Jatoli. Stambheshwar was made in another chat, so skip it.
