@@ -1,6 +1,6 @@
 # Seetha Amman Temple (Sita Eliya, Sri Lanka): upload kit
 
-Files: `SeethaAmman_Reel_Hindi.mp4` (48.1 s, 1080×1920, −14 LUFS; voice: take 2, version E), `upload/cover_1080x1920.png`,
+Files: `SeethaAmman_Reel_Hindi.mp4` (48.4 s, 1080×1920, −14 LUFS; voice: take 2, version G "natural clear"), `upload/cover_1080x1920.png`,
 `upload/SeethaAmman_Reel.hi.srt`, `upload/SeethaAmman_Reel.en.srt`. Voice: the channel owner's own narration (no TTS credit).
 
 ## YouTube title
