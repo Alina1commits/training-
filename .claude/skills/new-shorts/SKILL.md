@@ -33,6 +33,12 @@ copying the structure of the latest episode (currently `hirapur-reel/`: `voice.p
 - Tight gaps between lines (0.15–0.4 s, max 0.6 s at a big beat). Check the total length against the target.
 
 ## 4. Picture
+- **Follow the "Look: bright and glowing" rules in CLAUDE.md on every reel:** bright, colourful first frame with the
+  deity/temple glowing in the centre; saffron / gold / deep red / turquoise, high saturation, nothing dull or muddy;
+  bloom around diyas, the deity's face, the shikhara and gold; rim light behind the deity; warm golden-hour light with
+  drifting sparks, petals and incense smoke; a flare or burst of colour at the key moments (darshan reveal, legend
+  climax); big white or gold text with a dark outline. Use `look/look.py` in `frame()` before the captions.
+- Use expressive characters (faces that blink and show emotion), like `shiva_img()` in `gosaikunda-reel/gosaikunda.py`.
 - 1080×1920 paper-cut stop-motion (15 fps drawings on a 30 fps master), torn-paper wipes, using the toolkit
   (`muktinath-reel/paper.py`, `render.py`, and helpers from `unakoti-reel`, `lepakshi-reel`, `hirapur-reel`).
 - Draw new pieces for this temple's real look and story; do not reuse the last episode's scene list.
