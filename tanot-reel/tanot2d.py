@@ -278,13 +278,13 @@ def cover_frame():
     c = new_canvas()
     tn.desert(c, night=True)
     c = uk.add_glow(c, A['g_goddess'], 0.8)
-    put(c, ('goddess', (0, 1)), 540, 1150, 900)
     c = tn.temple(c, scale=0.9, glow=0.6)
+    put(c, ('goddess', (0, 1)), 540, 820, 480)
     tn.near_dune(c, night=True)
     tn.shells(c, 6.0, 0, rate=2.4, n=40, mound=(90, 50, 100))
-    A['t_title'].draw_center(c, 540, 300)
-    chip('TANOT MATA  |  JAISALMER', size=50, bg='#2b3358', fg='#f6ecd6', path=LATIN, seed=130, tilt=-1.5).draw_center(c, 540, 470)
-    chip('3000 गोले… एक भी नहीं फटा!', size=66, bg='#b3261e', fg='#f6ecd6', seed=131, tilt=2).draw_center(c, 540, 1560)
+    A['t_title'].draw_center(c, 540, 220)
+    chip('TANOT MATA  |  JAISALMER', size=50, bg='#2b3358', fg='#f6ecd6', path=LATIN, seed=130, tilt=-1.5).draw_center(c, 540, 1450)
+    chip('3000 गोले… एक भी नहीं फटा!', size=66, bg='#b3261e', fg='#f6ecd6', seed=131, tilt=2).draw_center(c, 540, 1580)
     return c
 
 
