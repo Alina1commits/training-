@@ -1,5 +1,7 @@
 # Sacred-places reel series: standing rules
 
+**Talk to the user in English (user's rule):** write all chat messages in plain English. Hindi only inside the reel itself and the copy-paste upload blocks; when quoting a Hindi line in chat, give the English meaning (or romanised Hindi) instead.
+
 **Keep this file current (user's rule):** whenever the user gives feedback or a new preference, add or update the rule here (and in `.claude/skills/new-shorts/SKILL.md` if it affects how a reel is made) straight away, then commit and push.
 
 This repo holds a YouTube/Instagram reel series about temples and sacred places, one folder per episode
