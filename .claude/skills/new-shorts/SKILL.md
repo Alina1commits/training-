@@ -28,6 +28,7 @@ copying the structure of the latest episode (currently `hirapur-reel/`: `voice.p
 - CTA about 4 s: one temple-specific question + "कमेंट में लिखिए जय …, और फ़ॉलो कीजिए!" with like/share/follow buttons.
 
 ## 3. Script and voice
+- Use `kokoro_tts.synth_line(text, wav, gender)` for every line: question lines (ending in "?") get a rising question intonation automatically. The user wants questions to sound like questions.
 - Hindi lines in `voice.py`, generated with `kokoro_tts.synth(text, wav, gender)`. Numbers spoken as words;
   captions show digits via `CAP_FIX` in the timeline.
 - Tight gaps between lines (0.15–0.4 s, max 0.6 s at a big beat). Check the total length against the target.

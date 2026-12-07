@@ -9,6 +9,7 @@ This repo holds a YouTube/Instagram reel series about temples and sacred places,
 
 ## Voice (the user only says "male" or "female")
 - **From episode 8 on, the voice must be licensed for COMMERCIAL use** (the channel will be monetized). Use Kokoro-82M (Apache 2.0; ONNX build via `pip install kokoro-onnx`, model + voices from `huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX`, kept in `voices/kokoro/`, gitignored). **The user chose: male → `hm_omega`, female → `hf_beta`** (speed 1.2), via `voices/kokoro_tts.py` (`synth(text, wav, gender)`). Description credit: `Voice: Kokoro TTS (hm_omega / hf_beta), Apache 2.0`. Indic Parler-TTS (ai4bharat, Apache 2.0) is the alternative once its licence file is checked.
+- **Questions must SOUND like questions (user, Dec 2026):** Kokoro reads Hindi questions flat. Generate every line with `kokoro_tts.synth_line(text, wav, gender)` (not `synth`): for a line ending in "?" it lifts the pitch over the last ~0.6 s (`question_rise`, ffmpeg rubberband, formant-preserved, +9 semitones smoothstep, length unchanged). Put "?" on every question line in the script. Check with a pitch track that the ending rises.
 - Do NOT use for new reels: Piper pratham/priyamvada (CC BY-NC-SA), Meta MMS (NC), Coqui XTTS, edge-tts. The Piper notes below apply to the already-posted episodes 2–6 only; the user decided to leave those as they are.
 - Hirapur (ep 7) is to be re-voiced with the chosen commercial voice before posting; Lepakshi is already posted, leave it.
 - **female** → Piper `hi_IN-priyamvada-medium`, `--length-scale 0.85`
