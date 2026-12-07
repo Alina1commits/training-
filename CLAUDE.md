@@ -44,6 +44,7 @@ so that **no two consecutive episodes share the same** hook type, story order, m
 | 8 | Gosaikunda (Nepal, female hf_beta) | name first + question ("क्या आप जानते हैं… शिव ने त्रिशूल से बनाया?") | legend first (halahal → neel throat → trishul strike) → place → impact (10,000+ from Nepal + India) → twist (Kumbheshwar link) | Om drone, icy wind, water, bells, heartbeat, damru flourish | "क्या आप इतनी ऊँचाई चढ़कर, यहाँ डुबकी लगाएँगे?" | 42 s |
 
 ## Look: bright and glowing (user's rule, applies to EVERY reel; the user found the old look dull)
+- **Two styles mixed (user's rule): LOW-POLY for every character** (deities, demons, people, animals: faceted triangles, flat-shaded, with crisp eyes/brows/mouth on top so expressions read), **PAPER-CUT for every background** (skies, mountains, temples, ground, props, with torn edges and drop shadows). Use `look/lowpoly.py` (`lowpoly(sprite)`) to facet any character sprite.
 - Vertical 1080×1920. **The first frame is bright and colourful, with the deity or temple glowing in the centre.**
 - **Palette: saffron, gold, deep red and turquoise, high saturation.** No dull or muddy colours (no grey-brown shores, no grey-blue mountains: warm them up).
 - **Soft glow (bloom)** around diyas, the deity's face, the shikhara and gold details.
