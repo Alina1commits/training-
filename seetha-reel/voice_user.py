@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""The user's own narration → clean, breath-free, studio-sounding lines in three tone versions.
+audio_user/raw/ashok.m4a (iPhone Voice Memos) → audio_user/<V>/line_XX.wav + lines.json (same format as audio_guide).
+Versions:  A = studio warm   B = sweet (soft pitch lift + air)   C = temple glow (A + light hall reverb)
+usage: voice_user.py [A B C]"""
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+import soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from breath_gate import gate_gain
+from voice_guide import LINES
+
+RAW = os.path.join(HERE, 'audio_user/raw/ashok.m4a')
+SR = 48000
+# line spans in the recording (s): split in the long pauses between lines (from the pause map + word timings)
+CUTS = [3.0, 6.42, 9.30, 15.85, 20.60, 25.65, 30.67, 36.95, 43.0, 48.4, 54.2, 57.6, 61.5]
+MAX_INNER = 0.30          # pauses inside a line (comma, …) are shortened to this
+EQ = ('highpass=f=85,'
+      'equalizer=f=200:t=q:w=1.0:g=1.5,'          # warmth
+      'equalizer=f=380:t=q:w=1.2:g=-2.5,'         # less boxy phone sound
+      'equalizer=f=3200:t=q:w=1.0:g=2.0,'         # presence / clarity
+      'treble=g=2.5:f=9000,'                      # air
+      'deesser=i=0.45:m=0.5:f=0.5,'
+      'acompressor=threshold=-24dB:ratio=3:attack=6:release=90:makeup=3:knee=4')
+VERSIONS = {
+    'A': EQ,
+    'B': 'rubberband=pitch=1.045:formant=preserved:pitchq=quality,' + EQ + ',aexciter=amount=1.5:drive=4:freq=6000:blend=0',
+    'C': EQ + ',aecho=0.8:0.85:38|71|113:0.22|0.14|0.08',
+}
+
+
+def ff(args):
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + args, check=True)
+
+
+def clean_full():
+    out = os.path.join(HERE, 'build/user_dn.wav')
+    ff(['-i', RAW, '-ac', '1', '-ar', str(SR), '-af', 'highpass=f=80,afftdn=nr=20:nf=-55:tn=1,afftdn=nr=8:nf=-60', out])
+    a, sr = sf.read(out)
+    return a * gate_gain(a, sr)                   # breaths and mouth noise → silence
+
+
+def tighten(x):
+    """trim silence at both ends; shorten long silent runs inside the line"""
+    nz = np.flatnonzero(np.abs(x) > 1e-4)
+    x = x[nz[0]:nz[-1] + 1]
+    quiet = np.abs(x) < 1e-4
+    out, i, n = [], 0, len(x)
+    while i < n:
+        if quiet[i]:
+            j = i
+            while j < n and quiet[j]:
+                j += 1
+            out.append(x[i:i + min(j - i, int(MAX_INNER * SR))])
+            i = j
+        else:
+            j = i
+            while j < n and not quiet[j]:
+                j += 1
+            out.append(x[i:j])
+            i = j
+    return np.concatenate(out)
+
+
+def lufs(path):
+    o = subprocess.run(['ffmpeg', '-hide_banner', '-i', path, '-af', 'ebur128', '-f', 'null', '-'],
+                       capture_output=True, text=True).stderr
+    return float(o.rsplit('I:', 1)[1].split('LUFS')[0])
+
+
+def main(versions):
+    a = clean_full()
+    lines = []
+    for i in range(len(LINES)):
+        x = tighten(a[int(CUTS[i] * SR):int(CUTS[i + 1] * SR)])
+        lines.append(np.concatenate([np.zeros(int(0.05 * SR)), x, np.zeros(int(0.4 * SR))]))   # room for reverb tail
+    for v in versions:
+        d = os.path.join(HERE, 'audio_user', v)
+        os.makedirs(d, exist_ok=True)
+        meta = []
+        for i, x in enumerate(lines):
+            tmp = os.path.join(d, f'_raw_{i:02d}.wav')
+            fn = os.path.join(d, f'line_{i:02d}.wav')
+            sf.write(tmp, x, SR)
+            ff(['-i', tmp, '-af', VERSIONS[v], fn])
+            g = 10 ** ((-18.0 - lufs(fn)) / 20)                    # every line at the same loudness
+            y, _ = sf.read(fn)
+            y = y * g
+            nz = np.flatnonzero(np.abs(y) > 2e-4)
+            y = y[max(0, nz[0] - int(0.01 * SR)):nz[-1] + int((0.25 if v == 'C' else 0.06) * SR)]
+            y = y / max(1.0, np.abs(y).max() / 0.95)
+            f = int(0.02 * SR)
+            y[-f:] *= np.linspace(1, 0, f)
+            sf.write(fn, y, SR)
+            os.remove(tmp)
+            meta.append({'file': f'audio_user/{v}/line_{i:02d}.wav', 'text': LINES[i][0], 'mood': LINES[i][1],
+                         'dur': round(len(y) / SR, 3)})
+        json.dump(meta, open(os.path.join(d, 'lines.json'), 'w'), ensure_ascii=False, indent=1)
+        print(v, 'total', round(sum(m['dur'] for m in meta), 2), [m['dur'] for m in meta])
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:] or list(VERSIONS))
