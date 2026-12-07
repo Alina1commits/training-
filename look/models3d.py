@@ -179,3 +179,133 @@ def person(cloth, cloth2, skin='#c98a5a', walk=0.0, arm_l=0.0, arm_r=0.0, hair='
         for x in (-0.05, 0.05):
             parts.append(box(0.035, 0.04, 0.02, '#1a0a0a').xf(t=(x, 1.66, 0.13)))
     return merge(parts)
+
+
+# ---------------------------------------------------------------- Krishna (flute pose)
+KBLUE = (58, 100, 196)
+KBLUE_D = (40, 74, 160)
+PITA = (246, 192, 40)
+GOLD = (240, 184, 58)
+
+
+def krishna_mesh(hi=True, blink=0.0, smile=1.0, look=0.0):
+    """Krishna playing the flute, waist up, facing -z, face centre ~(0, 1.76, -0.27).
+    hi=True builds rounded (many-sided) parts for raster3d's smooth/toon/painterly styles;
+    hi=False keeps the faceted low-poly look for poly3d."""
+    la, lo, ns, va = (14, 24, 20, 0.015) if hi else (5, 9, 7, 0.07)
+
+    def S(r, c, t, sq=(1, 1, 1), E=0.0, seed=0, q=1.0):
+        return sphere(r, c, lat=max(3, int(la * q)), lon=max(5, int(lo * q)), seed=seed, vary=va, E=E, squash=sq).xf(t=t)
+
+    def Pr(r0, r1, h, c, t, sq=(1, 1, 1), E=0.0, seed=0, q=1.0):
+        return prism(r0, r1, h, c, n=max(5, int(ns * q)), seed=seed, vary=va, E=E).xf(t=t, s=sq)
+
+    def L(p0, p1, r0, r1, c, q=1.0):
+        m = limb(p0, p1, r0, r1, c, n=max(5, int(ns * q * 0.7)))
+        return P3.Mesh(m.V, m.F, np.tile(col3(c), (len(m.F), 1)), m.E)
+
+    P = []
+    # pitambar (yellow dhoti), red-gold waist sash, blue torso, yellow scarf
+    P.append(Pr(0.5, 0.31, 1.0, PITA, (0, -0.4, 0), (1, 1, 0.7), q=1.2))
+    P.append(Pr(0.335, 0.325, 0.1, (200, 40, 50), (0, 0.55, 0), (1, 1, 0.7), E=0.05))
+    for x in (-0.12, 0.0, 0.12):                                                     # pleats
+        P.append(box(0.05, 0.95, 0.03, (236, 170, 30), vary=0).xf(t=(x * 1.3, -0.38, -0.33 + abs(x) * 0.2)))
+    P.append(Pr(0.3, 0.42, 0.72, KBLUE, (0, 0.6, 0), (1, 1, 0.6), seed=1))
+    P.append(S(0.42, KBLUE, (0, 1.28, 0), (1, 0.32, 0.6), seed=2))
+    P.append(S(0.37, KBLUE, (0, 1.02, 0.0), (1.08, 0.95, 0.6), seed=4))               # rounded chest
+    for sg in (-1, 1):
+        P.append(S(0.13, KBLUE, (sg * 0.4, 1.27, 0), seed=3))
+    # neck, necklaces, vaijayanti mala
+    P.append(Pr(0.12, 0.12, 0.25, KBLUE_D, (0, 1.3, 0)))
+    for k in range(15):
+        a = math.radians(200 + k * 140 / 14)
+        P.append(S(0.03, GOLD, (0.2 * math.cos(a), 1.33 - 0.06 * math.sin(math.radians(k * 180 / 14)), 0.2 * math.sin(a) * 0.75 - 0.02), E=0.3, q=0.5))
+    P.append(S(0.05, (220, 30, 60), (0, 1.24, -0.19), (1, 1.2, 0.6), E=0.3, q=0.6))
+    flw = [(235, 50, 60), (250, 245, 235), (250, 190, 30), (235, 50, 60), (60, 160, 70)]
+    for k in range(26):
+        u = k / 25
+        a = math.pi * u
+        x = -0.27 * math.cos(a)
+        y = 1.25 - 0.78 * math.sin(a)
+        P.append(S(0.042, flw[k % 5], (x, y, -0.25 + 0.03 * math.sin(a)), q=0.6, seed=k))
+    # head, ears, earrings
+    P.append(S(0.3, KBLUE, (0, 1.76, 0), (0.9, 1.06, 0.9), seed=5))
+    P.append(S(0.15, KBLUE, (0, 1.63, -0.12), (1.05, 0.8, 0.9), seed=6))           # cheeks / chin
+    for sg in (-1, 1):
+        P.append(S(0.06, KBLUE_D, (sg * 0.27, 1.74, 0.02), (0.6, 1.2, 1), q=0.6))
+        P.append(S(0.05, GOLD, (sg * 0.29, 1.58, -0.01), (0.7, 1.3, 0.7), E=0.35, q=0.6))
+        P.append(S(0.022, (40, 170, 120), (sg * 0.29, 1.52, -0.02), E=0.3, q=0.4))
+    # hair: cap + curls down to the shoulders
+    P.append(S(0.32, HAIR, (0, 1.84, 0.06), (0.95, 0.85, 0.95), seed=7))
+    for k, (x, y, z) in enumerate([(-0.27, 1.6, 0.1), (0.27, 1.6, 0.1), (-0.3, 1.42, 0.12), (0.3, 1.42, 0.12),
+                                   (-0.2, 1.5, 0.22), (0.2, 1.5, 0.22), (0, 1.55, 0.26), (-0.32, 1.28, 0.08), (0.32, 1.28, 0.08)]):
+        P.append(S(0.11, HAIR, (x, y, z), seed=10 + k, q=0.7))
+    P.append(S(0.29, HAIR, (0, 1.9, -0.02), (1.0, 0.42, 0.88), q=0.8))           # fringe under the crown
+    # mukut (crown): band, petal points, gems, small top
+    P.append(Pr(0.285, 0.3, 0.13, GOLD, (0, 1.96, 0.02), (1, 1, 0.92), E=0.25, seed=8))
+    for k in range(9):
+        a = math.radians(-90 + (k - 4) * 26)
+        p = (0.27 * math.cos(a), 2.08, 0.02 + 0.25 * math.sin(a))
+        P.append(S(0.07, GOLD, p, (0.8, 1.5, 0.35), E=0.25, q=0.6).xf(ry=0))
+    P.append(S(0.2, GOLD, (0, 2.1, 0.04), (1, 0.55, 0.9), E=0.22, q=0.8))
+    P.append(S(0.05, GOLD, (0, 2.22, 0.04), (1, 1.4, 1), E=0.3, q=0.6))
+    for x, c in ((-0.15, (40, 170, 120)), (0, (220, 30, 60)), (0.15, (40, 170, 120))):
+        P.append(S(0.035, c, (x, 2.02, -0.265), (1, 1.2, 0.6), E=0.35, q=0.6))
+    P.append(S(0.03, (220, 30, 60), (0, 2.14, -0.27), E=0.35, q=0.5))
+    fe = []                                                                          # peacock feather
+    fe.append(L((0, 0, 0), (0, 0.5, 0), 0.012, 0.008, (210, 200, 160), q=0.4))
+    for k in range(11):                                                              # soft green fringe
+        a = math.radians(-75 + k * 15)
+        fe.append(S(0.06, (36 + k * 3, 130, 70), (0.13 * math.sin(a), 0.5 + 0.2 * math.cos(a) - 0.05, 0.006), (0.7, 1.9, 0.12), q=0.6).xf(t=(0, 0, 0)))
+    fe.append(S(0.16, (24, 140, 84), (0, 0.5, 0), (0.66, 1.05, 0.1)))
+    fe.append(S(0.115, (232, 182, 40), (0, 0.52, -0.012), (0.62, 0.92, 0.1), E=0.15))
+    fe.append(S(0.088, (26, 176, 196), (0, 0.525, -0.022), (0.62, 0.9, 0.1)))
+    fe.append(S(0.056, (22, 34, 130), (0, 0.53, -0.032), (0.62, 0.9, 0.1)))
+    P.append(merge(fe).xf(rz=-22).xf(t=(0.12, 2.05, 0.02)))
+    # face: almond eyes, brows, nose, smile, U tilak
+    op = 1 - blink
+    for sg in (-1, 1):
+        ex, ey, ez = sg * 0.1, 1.79, -0.245
+        if op > 0.2:
+            P.append(S(0.062, (250, 248, 240), (ex, ey, ez), (1.35, 0.62 * op, 0.32), E=0.12))
+            P.append(S(0.04, (46, 28, 22), (ex + look, ey - 0.006, ez - 0.016), (1, 1.0 * min(1, op * 1.2), 0.3)))
+            P.append(S(0.022, (10, 6, 6), (ex + look, ey - 0.006, ez - 0.022), (1, 1.0 * min(1, op * 1.2), 0.3), q=0.6))
+            P.append(S(0.011, (255, 255, 255), (ex + look + 0.012, ey + 0.01, ez - 0.03), E=0.8, q=0.4))
+        P.append(box(0.17, 0.011, 0.02, (20, 12, 16), vary=0).xf(t=(ex, ey + 0.036 * op, ez - 0.018)))
+        P.append(box(0.06, 0.012, 0.02, (20, 12, 16), vary=0).xf(rz=sg * 24).xf(t=(ex + sg * 0.09, ey + 0.04 * op, ez - 0.006)))
+        for u0, u1 in ((-0.07, 0.0), (0.0, 0.07)):                                     # arched brow
+            a0 = (ex + sg * u0, 1.885 + 0.014 * (1 - (u0 / 0.07) ** 2), -0.262)
+            a1 = (ex + sg * u1, 1.885 + 0.014 * (1 - (u1 / 0.07) ** 2), -0.262)
+            P.append(L(a0, a1, 0.007, 0.005, HAIR, q=0.4))
+    P.append(S(0.035, KBLUE_D, (0, 1.72, -0.285), (0.8, 1.1, 0.9), q=0.6))
+    P.append(S(0.04, (196, 54, 82), (0, 1.645, -0.268), (1.35, 0.42, 0.45), q=0.7))
+    for sg in (-1, 1):                                                               # smile corners
+        P.append(S(0.016, (150, 40, 70), (sg * 0.055, 1.652 + 0.01 * smile, -0.262), (1.4, 0.7, 0.6), q=0.4))
+    for sg in (-1, 1):
+        P.append(box(0.016, 0.1, 0.01, (255, 250, 240), vary=0, E=0.2).xf(rz=sg * 12).xf(t=(sg * 0.022, 1.86, -0.275)))
+    P.append(box(0.016, 0.07, 0.01, (220, 30, 50), vary=0, E=0.2).xf(t=(0, 1.88, -0.278)))
+    # arms raised to the flute (his right = -x), bangles and armlets
+    for sh, el, hd in (((-0.42, 1.24, 0.0), (-0.66, 1.0, -0.26), (-0.62, 1.55, -0.46)),
+                       ((0.42, 1.24, 0.0), (0.3, 0.98, -0.46), (-0.2, 1.57, -0.44))):
+        P.append(L(sh, el, 0.11, 0.085, KBLUE))
+        P.append(L(el, hd, 0.085, 0.06, KBLUE))
+        P.append(S(0.085, KBLUE, el, q=0.6))
+        for p0, p1, u, r in ((sh, el, 0.35, 0.108), (el, hd, 0.8, 0.074), (el, hd, 0.7, 0.078)):
+            a_ = np.array(p0) + (np.array(p1) - np.array(p0)) * u
+            dv = (np.array(p1) - np.array(p0)) * 0.03
+            P.append(L(tuple(a_ - dv), tuple(a_ + dv), r, r, GOLD).glow(0.3))
+        P.append(S(0.072, KBLUE, hd, (1, 0.85, 1.1), q=0.7))
+        fd = np.array((-1.0, -0.08, -0.11)) / 1.01                                  # fingers along the flute
+        for j in range(4):
+            fp = np.array((hd[0], 1.62 - 0.08 * (0.02 - hd[0]) / 1.0, -0.33 - 0.11 * (0.02 - hd[0]))) + fd * (j - 1.5) * 0.045
+            P.append(S(0.027, KBLUE, tuple(fp + np.array((0, 0.022, -0.012))), (1, 1.25, 1), q=0.5))
+    # flute: bamboo with red bands and a tassel
+    f0, f1 = np.array((0.02, 1.62, -0.33)), np.array((-0.98, 1.54, -0.44))
+    P.append(L(tuple(f0), tuple(f1), 0.026, 0.026, (196, 146, 70), q=0.6))
+    for u in (0.03, 0.42, 0.57, 0.97):
+        p = f0 + (f1 - f0) * u
+        P.append(L(tuple(p - (f1 - f0) * 0.015), tuple(p + (f1 - f0) * 0.015), 0.031, 0.031, (210, 30, 40), q=0.6))
+    for k in range(5):
+        P.append(L(tuple(f1), (-1.0 + 0.02 * k, 1.3 - 0.02 * k, -0.44), 0.012, 0.006, (220, 30, 50), q=0.3))
+        P.append(S(0.02, GOLD, (-1.0 + 0.02 * k, 1.3 - 0.02 * k, -0.44), E=0.3, q=0.3))
+    return merge(P)

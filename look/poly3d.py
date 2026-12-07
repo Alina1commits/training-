@@ -43,7 +43,8 @@ class Mesh:
         """scale, then rotate (degrees), then translate"""
         sv = np.array((s, s, s) if np.isscalar(s) else s, np.float32)
         V = (self.V * sv) @ rot(rx, ry, rz).T + np.asarray(t, np.float32)
-        return Mesh(V, self.F, self.C, self.E)
+        F = self.F[:, ::-1].copy() if np.prod(sv) < 0 else self.F  # mirrored: keep winding outward
+        return Mesh(V, F, self.C, self.E)
 
     def recolor(self, col, k=1.0):
         return Mesh(self.V, self.F, self.C * (1 - k) + col3(col) * k, self.E)
@@ -66,6 +67,16 @@ def merge(ms):
     return Mesh(np.concatenate(V), np.concatenate(F), np.concatenate(C), np.concatenate(E))
 
 
+def _outward(V, F):
+    """orient every face of a convex primitive away from its centre (for smooth normals in raster3d)"""
+    V, F = np.asarray(V, np.float32), np.asarray(F, np.int32).copy()
+    P = V[F]
+    n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    bad = (n * (P.mean(1) - V.mean(0))).sum(1) < 0
+    F[bad] = F[bad][:, [0, 2, 1]]
+    return F
+
+
 def _vary(n, col, rng, amt):
     c = col3(col)[None, :] * (1 + rng.uniform(-amt, amt, (n, 1)))
     return np.clip(c, 0, 255)
@@ -80,7 +91,7 @@ def box(w, h, d, col, seed=0, jit=0.0, vary=0.07, E=0.0):
     V += rng.uniform(-jit, jit, V.shape).astype(np.float32)
     F = [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6], [0, 4, 5], [0, 5, 1], [1, 5, 6], [1, 6, 2], [2, 6, 7], [2, 7, 3],
          [3, 7, 4], [3, 4, 0]]
-    return Mesh(V, F, _vary(12, col, rng, vary), E)
+    return Mesh(V, _outward(V, F), _vary(12, col, rng, vary), E)
 
 
 def prism(r0, r1, h, col, n=7, seed=0, jit=0.0, vary=0.07, caps=True, E=0.0, rings=1):
@@ -108,7 +119,7 @@ def prism(r0, r1, h, col, n=7, seed=0, jit=0.0, vary=0.07, caps=True, E=0.0, rin
         for i in range(n):
             F.append([cb, (i + 1) % n, i])
             F.append([ct, top + i, top + (i + 1) % n])
-    return Mesh(V, F, _vary(len(F), col, rng, vary), E)
+    return Mesh(V, _outward(V, F), _vary(len(F), col, rng, vary), E)
 
 
 def sphere(r, col, lat=5, lon=8, seed=0, jit=0.0, vary=0.08, E=0.0, squash=(1, 1, 1)):
@@ -134,7 +145,7 @@ def sphere(r, col, lat=5, lon=8, seed=0, jit=0.0, vary=0.08, E=0.0, squash=(1, 1
     for j in range(lon):
         F.append([last, base + j, base + (j + 1) % lon])
     V = np.array(V, np.float32) * np.array(squash, np.float32)
-    return Mesh(V, F, _vary(len(F), col, rng, vary), E)
+    return Mesh(V, _outward(V, F), _vary(len(F), col, rng, vary), E)
 
 
 def grid(x0, x1, z0, z1, nx, nz, hfun, colfun, seed=0, jit=0.35, E=0.0):
@@ -156,6 +167,7 @@ def grid(x0, x1, z0, z1, nx, nz, hfun, colfun, seed=0, jit=0.35, E=0.0):
     cen = P.mean(1)
     n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
     n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
+    F[n[:, 1] < 0] = F[n[:, 1] < 0][:, [0, 2, 1]]  # normals up
     C = colfun(cen[:, 0], cen[:, 1], cen[:, 2], np.abs(n[:, 1]))
     C = np.clip(C * (1 + rng.uniform(-0.05, 0.05, (len(F), 1))), 0, 255)
     return Mesh(V, F, C, E)
