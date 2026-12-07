@@ -18,10 +18,14 @@ sys.path.insert(0, HERE)
 from breath_gate import breath_duck, gate_gain
 from voice_guide import LINES
 
-RAW = os.path.join(HERE, 'audio_user/raw/ashok.m4a')
+TAKE = os.environ.get('ST_TAKE', '2')
+RAW = os.path.join(HERE, {'1': 'audio_user/raw/ashok.m4a', '2': 'audio_user/raw/take2.m4a'}[TAKE])
 SR = 48000
 # line spans in the recording (s): split in the long pauses between lines (from the pause map + word timings)
-CUTS = [3.0, 6.42, 9.30, 15.85, 20.60, 25.65, 30.67, 36.95, 43.0, 48.4, 54.2, 57.6, 61.5]
+CUTS = {'1': [3.0, 6.42, 9.30, 15.85, 20.60, 25.65, 30.67, 36.95, 43.0, 48.4, 54.2, 57.6, 61.5],
+        '2': [1.9, 5.59, 8.35, 13.88, 17.89, 22.86, 28.2, 33.79, 38.94, 43.56, 48.87, 51.57, 55.4]}[TAKE]
+# words the user actually said where they differ from the script (captions follow the voice)
+SAID = {'2': {0: 'अयोध्या के एक राम मंदिर में… श्रीलंका का पत्थर?'}}.get(TAKE, {})
 MAX_INNER = 0.22          # pauses inside a line (comma, …) are shortened to this
 EQ = ('highpass=f=85,'
       'equalizer=f=200:t=q:w=1.0:g=1.5,'          # warmth
@@ -108,7 +112,7 @@ def main(versions):
             y[-f:] *= np.linspace(1, 0, f)
             sf.write(fn, y, SR)
             os.remove(tmp)
-            meta.append({'file': f'audio_user/{v}/line_{i:02d}.wav', 'text': LINES[i][0], 'mood': LINES[i][1],
+            meta.append({'file': f'audio_user/{v}/line_{i:02d}.wav', 'text': SAID.get(i, LINES[i][0]), 'mood': LINES[i][1],
                          'dur': round(len(y) / SR, 3)})
         json.dump(meta, open(os.path.join(d, 'lines.json'), 'w'), ensure_ascii=False, indent=1)
         print(v, 'total', round(sum(m['dur'] for m in meta), 2), [m['dur'] for m in meta])

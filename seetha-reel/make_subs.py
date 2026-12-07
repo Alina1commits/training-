@@ -3,7 +3,7 @@
 import st_timeline as TL
 
 caps = TL.captions()
-EN = ["In Ayodhya's Ram temple…", "a stone from Sri Lanka?", "This is the Seetha Amman temple, Sri Lanka!",
+EN = ["In a Ram temple of Ayodhya…", "a stone from Sri Lanka?", "This is the Seetha Amman temple, Sri Lanka!",
       "It is believed, this is Ashok Vatika…", "where Ravana held Mother Sita captive.",
       "In the hills of Nuwara Eliya,", "among the tea gardens.",
       "It is said, right here Hanuman gave Mother Sita,", "Shri Ram's ring.",
