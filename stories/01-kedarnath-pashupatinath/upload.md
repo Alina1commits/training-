@@ -32,6 +32,7 @@ No copyrighted music, images or paid tools were used.
 1. केदारनाथ और पशुपतिनाथ का रहस्यमयी रिश्ता | पंच केदार की कथा | Kedarnath Pashupatinath Story
 2. महादेव का शरीर केदारनाथ में, शीश नेपाल में? | केदारनाथ–पशुपतिनाथ कथा
 3. भीम ने बैल रूप में महादेव को कैसे पहचाना? | केदारनाथ की पूरी कथा
+4. (English) The Mysterious Link Between Kedarnath and Pashupatinath | Panch Kedar Story | Mahadev Katha
 
 **Description:**
 ```
