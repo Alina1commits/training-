@@ -5,6 +5,7 @@ python3 make.py short2          # 9:16 Shorts      -> out/short2.mp4
 python3 make.py short2 --stills # quick contact sheet of every scene, no video
 """
 import json
+import subprocess
 import os
 import sys
 
@@ -278,13 +279,30 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"{name}.mp4")
     film.render(audio, out, work)
+    if name == "main":
+        import shutil
+        shutil.copy(out, os.path.join(work, "main-raw.mp4"))  # no watermark, for the thumbnail version
     finish(os.path.join(work, "segs.txt"), audio, out, film.W, film.H, work)  # watermark + loudnorm
     info = dict(duration=round(film.dur, 1), chapters=[(fmt(t), c) for t, c in chapters])
     if name == "main":
         thumbnail(film, os.path.join(out_dir, "main-thumbnail.jpg"))
     with open(os.path.join(out_dir, f"{name}.json"), "w") as f:
         json.dump(info, f, ensure_ascii=False, indent=1)
+    if name == "main":
+        with_thumbnail(out_dir, work)
     print("done", out, info)
+
+
+def with_thumbnail(out_dir, work):
+    """main-with-thumbnail.mp4: the user's thumbnail for 0-7 s (fades out from 6.5 s), no watermark."""
+    thumb = os.path.join(out_dir, "user-thumbnail-1080.png")
+    if not os.path.exists(thumb):
+        return
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(work, "main-raw.mp4"), "-loop", "1", "-t", "7", "-i", thumb,
+                    "-i", os.path.join(out_dir, "main.mp4"), "-filter_complex",
+                    "[1:v]format=rgba,fade=t=out:st=6.5:d=0.5:alpha=1[t];[0:v][t]overlay=0:0:eof_action=pass[v]",
+                    "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "copy",
+                    "-movflags", "+faststart", os.path.join(out_dir, "main-with-thumbnail.mp4")], check=True)
 
 
 if __name__ == "__main__":

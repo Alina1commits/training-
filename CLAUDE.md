@@ -173,5 +173,5 @@ Each story gets its own folder and its own chat. Copy the structure of story 01;
    Commit and push everything except files over 100 MB.
 
 ## Story log
-- **01 Kedarnath and Pashupatinath** (`stories/01-kedarnath-pashupatinath/`): long video and 4 Shorts, voice hm_psi.
+- **01 Kedarnath and Pashupatinath** (`stories/01-kedarnath-pashupatinath/`): long video remade Dec 2026 with 2D cartoon cast, voice hf_beta (female); 4 Shorts in hm_psi; 7-part Shorts series planned (`shorts-series.md`).
   Promised next video: **Pashupatinath's own deer (हिरण) katha**.

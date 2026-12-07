@@ -13,7 +13,7 @@ General settings for every upload:
 
 | Asset | Source | Licence | Commercial use |
 |---|---|---|---|
-| Hindi narration voice `hm_psi` | Kokoro-82M (hexgrad/Kokoro-82M) | Apache 2.0 | Yes |
+| Hindi narration voice `hf_beta` (long video; Shorts `hm_psi`) | Kokoro-82M (hexgrad/Kokoro-82M) | Apache 2.0 | Yes |
 | Hindi captions and titles font | Noto Sans / Noto Serif Devanagari (Google) | SIL Open Font Licence 1.1 | Yes |
 | "©" symbol in the watermark | DejaVu Sans Bold | Bitstream Vera / DejaVu free licence | Yes |
 | Tanpura music, bells, whooshes, booms | Synthesised in code in this project (`engine/engine.py`) | Original | Yes |
