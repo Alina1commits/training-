@@ -178,4 +178,4 @@ Each story gets its own folder and its own chat. Copy the structure of story 01;
   light only where it fits: on divine figures (Venkateswara/Balaji, Vishnu, Lakshmi), the opening of the Vaikuntha
   Dwara, the garbhagriha/sanctum and moments of darshan; not on ordinary objects. Add details (jewels, Balaji's
   namam tilak, shankh-chakra, gopuram, Seven Hills) as each scene needs.
-- Still ask: is the "reel" one Short (9:16) or a long video plus Shorts?
+- **Format:** Shorts (9:16, 1080×1920, about 40–55 s, hook in the first 2 s). Decided by the user.
