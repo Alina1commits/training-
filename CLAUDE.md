@@ -165,3 +165,17 @@ Each story gets its own folder and its own chat. Copy the structure of story 01;
 ## Story log
 - **01 Kedarnath and Pashupatinath** (`stories/01-kedarnath-pashupatinath/`): long video and 4 Shorts, voice hm_psi.
   Promised next video: **Pashupatinath's own deer (हिरण) katha**.
+
+## Next video (planned, NOT started; wait until the user says start)
+- **Topic:** Why Tirupati Balaji opens its secret Vaikuntha Dwara (Vaikuntha Dwaram) "once a year".
+  Facts checked: until 2020 it opened only on Vaikuntha Ekadashi + Dwadashi (2 days); since 2020 TTD keeps it
+  open 10 days (Srirangam tradition). Vaikuntha Ekadashi 2026 is reported as 20 Dec (darshan 20–29 Dec), not yet
+  confirmed by TTD. Say "once a year" carefully. Madhu-Kaitabha / gate legends differ between texts: say लोक मान्यता.
+- **Voice:** the USER records the narration in their own voice. Claude writes the script only (short, easy-to-read
+  lines) and syncs the video to their recording. No Kokoro for this one unless the user asks.
+- **Animation style (this video, the user's choice):** fully 2D, bright colours, bold outlines on characters,
+  temples and trees; paper-cut background. All characters have big eyes and a gold halo. Bright halo and glowing
+  light only where it fits: on divine figures (Venkateswara/Balaji, Vishnu, Lakshmi), the opening of the Vaikuntha
+  Dwara, the garbhagriha/sanctum and moments of darshan; not on ordinary objects. Add details (jewels, Balaji's
+  namam tilak, shankh-chakra, gopuram, Seven Hills) as each scene needs.
+- Still ask: is the "reel" one Short (9:16) or a long video plus Shorts?
