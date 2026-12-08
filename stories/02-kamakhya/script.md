@@ -7,7 +7,7 @@ Folk beliefs are said as लोक मान्यता / मान्यता
 
 | # | Narration (Hindi) | Visual (paper-cut, new shot every 2 s) |
 |---|---|---|
-| 1 | एक देवी... जो हर साल रजस्वला होती हैं। | HOOK, big text on screen. Deep crimson background, glowing red-gold yoni-shila symbol (abstract: a stone with a flowing water line), slow zoom in |
+| 1 | The Goddess who bleeds... एक देवी, जो हर साल रजस्वला होती हैं। | HOOK, big text on screen in two lines: English "THE GODDESS WHO BLEEDS" (gold) and Hindi "वो देवी जो रजस्वला होती हैं" (cream). Both appear in the first 2 s. Deep crimson background, glowing red-gold yoni-shila symbol (abstract: a stone with a flowing water line), slow zoom in |
 | 2 | असम के गुवाहाटी में, नीलाचल पर्वत पर है... माँ कामाख्या का धाम। | Paper map of India, pin on Assam, then green Nilachal hill above the Brahmaputra, temple with its beehive-shaped (Nilachal-style) shikhara |
 | 3 | कथा है, जब सती ने दक्ष के यज्ञ में देह त्याग दी... | Yajna fire, Sati as a glowing silhouette fading into flames |
 | 4 | तो शोक में डूबे महादेव, उनका शरीर लेकर ब्रह्मांड में घूमने लगे। | Shadow silhouette of Mahadev carrying Sati across a dark-blue starry sky |
@@ -22,7 +22,7 @@ Folk beliefs are said as लोक मान्यता / मान्यता
 | 13 | यहाँ शरीर के स्वाभाविक धर्म को लज्जा नहीं... शक्ति माना जाता है। | Kinetic text card: "लज्जा नहीं... शक्ति", gold on crimson |
 | 14 | जय माँ कामाख्या! | End card: channel name + subscribe (see question below) |
 
-About 115 words, about 48–52 s at speed 1.05.
+Hook is spoken in English, then Hindi (about 4 s). About 120 words, about 50–54 s at speed 1.05.
 
 ## Colour palette for this Short
 - Main: deep crimson / sindoor red (Shakti), gold glow for divine moments.
