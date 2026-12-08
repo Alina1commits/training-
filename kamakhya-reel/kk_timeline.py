@@ -9,11 +9,9 @@ import subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO = os.environ.get('KK_AUDIO', 'audio')
 L = json.load(open(os.path.join(HERE, AUDIO, 'lines.json'), encoding='utf-8'))
-# user: the reel must END on the question -> comment/follow line first, the question last
-L = L[:12] + [L[13], L[12]]
 
 # gap before each line (tight: 0.2–0.4 s)
-GAPS = [0.05, 0.3, 0.25, 0.3, 0.25, 0.25, 0.3, 0.3, 0.3, 0.25, 0.35, 0.3, 0.45, 0.3]
+GAPS = [0.05, 0.3, 0.25, 0.3, 0.25, 0.25, 0.3, 0.3, 0.3, 0.25, 0.35, 0.3, 0.45, 0.25]
 
 CAP_FIX = [('तीन दिन', '3 दिन'), ('जून', 'जून')]
 
@@ -30,7 +28,7 @@ for i, d in enumerate(L):
     t += GAPS[i]
     PLACED.append({'idx': i, 'start': round(t, 3), 'dur': d['dur'], 'text': d['text'], 'file': os.path.join(HERE, d['file'])})
     t += d['dur']
-DUR = round(t + 1.2, 2)
+DUR = round(t + 0.9, 2)
 
 
 def line(i):
