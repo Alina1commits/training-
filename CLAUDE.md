@@ -165,3 +165,6 @@ Each story gets its own folder and its own chat. Copy the structure of story 01;
 ## Story log
 - **01 Kedarnath and Pashupatinath** (`stories/01-kedarnath-pashupatinath/`): long video and 4 Shorts, voice hm_psi.
   Promised next video: **Pashupatinath's own deer (हिरण) katha**.
+- **02 Kamakhya Mata** (`stories/02-kamakhya/`): one Short ("The Goddess Who Bleeds"), voice hf_beta. New bright 2D style for
+  this story (user's choice): thick outlines, big eyes, bright colours, glow, smiling goddess with a big halo, light red/peach
+  background behind her red sari (`toon.py`). Hook shown in English + Hindi, spoken in Hindi only; same hook on the thumbnail.
