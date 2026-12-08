@@ -371,31 +371,40 @@ def halo(r=330):
 
 # ---------------------------------------------------------------- Mahadev carrying Sati (glowing silhouette)
 
-def mahadev_carry(color=(30, 22, 72), rim=(120, 210, 255)):
-    t = Toon(760, 1000)
+def mahadev_carry(color=(34, 26, 86), sati=(150, 22, 60), rim=(120, 210, 255)):
+    """Mahadev walking, carrying Sati in his arms: glowing silhouette, Sati in deep red so she reads clearly."""
+    t = Toon(800, 1000)
     c = color
-    t.line([(210, 640), (470, 30)], c, 12)                                                  # trishul staff
-    t.shape([(440, 70), (500, 70), (520, 10), (505, 40), (470, -10), (440, 40), (420, 10)], c, lw=0)
-    t.shape([(220, 470), (330, 440), (280, 620), (230, 960), (170, 950), (225, 640)], c, lw=0)   # back leg
-    t.shape([(330, 470), (410, 480), (440, 700), (500, 950), (440, 962), (380, 720)], c, lw=0)   # front leg
-    t.shape([(240, 460), (420, 460), (460, 640), (210, 640)], c, lw=0)                    # tiger-skin wrap
-    t.shape([(250, 220), (380, 210), (420, 470), (240, 480), (226, 340)], c, lw=0, smooth=False)  # torso
-    t.circle(320, 160, 58, c, lw=0)                                                         # head
-    t.circle(300, 82, 40, c, lw=0, ry=46)                                                   # jata bun
-    t.shape([(250, 140), (290, 110), (270, 420), (215, 400)], c, lw=0, smooth=True)        # jata down the back
-    t.shape([(360, 250), (560, 330), (560, 370), (350, 320)], c, lw=0)                     # arms forward
-    t.shape([(360, 330), (600, 390), (590, 420), (350, 380)], c, lw=0)
-    # Sati lying across his arms, hair and sari hanging
-    t.shape([(400, 300), (700, 318), (740, 350), (700, 372), (420, 380)], c, lw=0, smooth=True)
-    t.circle(410, 316, 40, c, lw=0)
-    t.shape([(380, 330), (440, 340), (420, 520), (370, 500)], c, lw=0, smooth=True)       # hair hanging
-    t.shape([(520, 370), (640, 370), (620, 520), (540, 500)], c, lw=0, smooth=True)       # sari pallu hanging
+    t.line([(140, 700), (330, 40)], c, 12)                                                   # trishul behind
+    t.shape([(300, 90), (330, 40), (360, 90), (346, 70), (330, 0), (314, 70)], c, lw=0)
+    t.shape([(300, 70), (360, 70), (372, 40), (356, 60), (304, 60), (288, 40)], c, lw=0)
+    t.shape([(250, 520), (330, 520), (270, 760), (220, 960), (160, 950), (215, 750)], c, lw=0, smooth=True)   # back leg
+    t.shape([(300, 520), (390, 520), (430, 740), (500, 950), (440, 962), (370, 760)], c, lw=0, smooth=True)   # front leg
+    t.shape([(230, 470), (400, 470), (440, 640), (200, 640)], c, lw=0)                       # tiger-skin wrap
+    t.shape([(220, 250), (300, 220), (390, 240), (410, 330), (390, 480), (240, 490), (215, 360)], c, lw=0, smooth=True)  # torso
+    t.shape([(280, 240), (330, 240), (325, 200), (285, 200)], c, lw=0)                       # neck
+    t.circle(305, 160, 52, c, lw=0)                                                          # head
+    t.shape([(270, 120), (305, 40), (345, 120)], c, lw=0, smooth=True)                       # jata bun
+    t.shape([(260, 130), (160, 220), (110, 330), (170, 300), (230, 230), (262, 200)], c, lw=0, smooth=True)  # jata flowing back
+    t.shape([(250, 170), (150, 300), (120, 430), (180, 380), (250, 250)], c, lw=0, smooth=True)
+    # his arm behind her, then Sati lying across his arms (head forward, clearly visible)
+    t.shape([(360, 260), (470, 330), (500, 390), (470, 400), (400, 330)], c, lw=0, smooth=True)
+    s_ = sati
+    t.shape([(450, 330), (560, 316), (700, 330), (770, 352), (730, 384), (560, 392), (460, 390)], s_, lw=0, smooth=True)
+    t.circle(470, 318, 40, s_, lw=0)                                                         # her head
+    t.shape([(436, 330), (500, 340), (500, 540), (468, 590), (436, 540)], (70, 20, 46), lw=0, smooth=True)  # hair hanging
+    t.shape([(580, 386), (690, 380), (700, 560), (640, 600), (580, 560)], s_, lw=0, smooth=True)  # sari pallu hanging
+    t.line([(582, 560), (640, 598), (700, 560)], GOLD, 8, smooth=True)                      # gold border
+    t.line([(530, 388), (536, 500)], s_, 18)                                                 # her arm hanging
+    t.circle(536, 504, 12, s_, lw=0)
+    t.shape([(380, 320), (660, 396), (652, 424), (380, 372)], c, lw=0, smooth=True)        # his arm under her knees
     s = t.done(outline=0, texture=False, shadow=False)
+    s = P.glow(s, rim, radius=34, strength=2.2)
     moon = Toon(80, 80, pad=6)
     moon.shape(ellp(40, 40, 34, 34), (255, 246, 200), lw=0)
-    s = P.glow(s, rim, radius=34, strength=2.2)
-    s.img.alpha_composite(moon.done(outline=0, texture=False, shadow=False).img.resize((60, 60)),
-                          (int(s.pad + 300 - 10), int(s.pad + 30)))
+    moon.shape(ellp(56, 30, 30, 30), (0, 0, 0, 0), lw=0)
+    m = moon.done(outline=0, texture=False, shadow=False).img.resize((56, 56))
+    s.img.alpha_composite(m, (int(s.pad + 320), int(s.pad + 60)))
     return s
 
 
