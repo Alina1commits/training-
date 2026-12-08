@@ -158,7 +158,7 @@ def build_scenes(segs, total):
     sub = lambda i, k: segs[i]["chunks"][min(k, len(segs[i]["chunks"]) - 1)][1]  # noqa: E731
     dur = lambda g: ends[g] - starts[g]  # noqa: E731
     scenes = []
-    big_rays = C("rays", lambda: T.rays(2000, 2000, (255, 236, 160), n=20, alpha=110))
+    big_rays = C("rays", lambda: T.rays(2600, 2600, (255, 236, 160), n=20, alpha=130))
 
     # A: hook - goddess with halo on light red, bilingual hook text (in the first 2 s)
     d = dur(0)
@@ -410,7 +410,7 @@ def stills(film):
 def thumbnail():
     """Shorts thumbnail 1080x1920: goddess + bilingual hook."""
     bg = T.radial(W, H, *LIGHT_RED, cy=0.5, r=0.95, seed=1)
-    items = [spin(T.rays(2000, 2000, (255, 236, 160), n=20, alpha=110), 0, W / 2, 1050)] + goddess_items(W / 2, 1290, 1.02, t_blink=()) + hook_texts(-1)
+    items = [spin(T.rays(2600, 2600, (255, 236, 160), n=20, alpha=130), 0, W / 2, 1050)] + goddess_items(W / 2, 1290, 1.02, t_blink=()) + hook_texts(-1)
     items.append(Item(label("माँ कामाख्या | असम", 58), anchor=(0.5, 0.5), x=W / 2, y=1820))
     sc = Scene(5, bg, items, captions=False)
     img = sc.render(2.0, W, H).convert("RGB")

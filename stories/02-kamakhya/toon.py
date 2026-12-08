@@ -186,6 +186,10 @@ def rays(w, h, color=(255, 220, 120), n=18, alpha=90, blur=14):
         d.polygon([(cx, cy), (cx + R * math.cos(a0), cy + R * math.sin(a0)), (cx + R * math.cos(a1), cy + R * math.sin(a1))],
                   fill=color + (alpha,))
     img = img.filter(ImageFilter.GaussianBlur(blur))
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    fall = np.clip(1 - np.sqrt(((x - cx) / (w / 2)) ** 2 + ((y - cy) / (h / 2)) ** 2), 0, 1) ** 0.6  # fade out before the edge
+    a = np.asarray(img.getchannel("A"), np.float32) * fall
+    img.putalpha(Image.fromarray(a.astype(np.uint8)))
     return P.Spr(img, 0, w, h)
 
 
@@ -371,7 +375,7 @@ def halo(r=330):
 
 # ---------------------------------------------------------------- Mahadev carrying Sati (glowing silhouette)
 
-def mahadev_carry(color=(34, 26, 86), sati=(150, 22, 60), rim=(120, 210, 255)):
+def mahadev_carry(color=(34, 26, 86), sati=(255, 214, 140), rim=(120, 210, 255)):
     """Mahadev walking, carrying Sati in his arms: glowing silhouette, Sati in deep red so she reads clearly."""
     t = Toon(800, 1000)
     c = color
@@ -392,9 +396,9 @@ def mahadev_carry(color=(34, 26, 86), sati=(150, 22, 60), rim=(120, 210, 255)):
     s_ = sati
     t.shape([(450, 330), (560, 316), (700, 330), (770, 352), (730, 384), (560, 392), (460, 390)], s_, lw=0, smooth=True)
     t.circle(470, 318, 40, s_, lw=0)                                                         # her head
-    t.shape([(436, 330), (500, 340), (500, 540), (468, 590), (436, 540)], (70, 20, 46), lw=0, smooth=True)  # hair hanging
+    t.shape([(436, 330), (500, 340), (500, 540), (468, 590), (436, 540)], (236, 160, 80), lw=0, smooth=True)  # hair hanging
     t.shape([(580, 386), (690, 380), (700, 560), (640, 600), (580, 560)], s_, lw=0, smooth=True)  # sari pallu hanging
-    t.line([(582, 560), (640, 598), (700, 560)], GOLD, 8, smooth=True)                      # gold border
+    t.line([(582, 560), (640, 598), (700, 560)], (240, 120, 40), 8, smooth=True)            # sari border
     t.line([(530, 388), (536, 500)], s_, 18)                                                 # her arm hanging
     t.circle(536, 504, 12, s_, lw=0)
     t.shape([(380, 320), (660, 396), (652, 424), (380, 372)], c, lw=0, smooth=True)        # his arm under her knees
