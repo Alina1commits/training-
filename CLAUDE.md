@@ -174,7 +174,7 @@ Each story gets its own folder and its own chat. Copy the structure of story 01;
 - **Voice:** the USER records the narration in their own voice. Claude writes the script only (short, easy-to-read
   lines) and syncs the video to their recording. No Kokoro for this one unless the user asks.
 - **Animation style (this video, the user's choice):** fully 2D, bright colours, bold outlines on characters,
-  temples and trees; paper-cut background. All characters have big eyes and a gold halo. Bright halo and glowing
+  temples and trees; paper-cut background. All characters have big eyes. Gold halo and glowing
   light only where it fits: on divine figures (Venkateswara/Balaji, Vishnu, Lakshmi), the opening of the Vaikuntha
   Dwara, the garbhagriha/sanctum and moments of darshan; not on ordinary objects. Add details (jewels, Balaji's
   namam tilak, shankh-chakra, gopuram, Seven Hills) as each scene needs.
