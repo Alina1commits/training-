@@ -212,22 +212,22 @@ def _eye(t, cx, cy, side, mode):
             x = cx - (44 - k * 10) * s
             t.line([(x, cy + 2 + k * 4), (x - 12 * s, cy + 14 + k * 4)], LINE, 4)
         return
-    almond = [(cx - 50 * s, cy + 2), (cx - 22 * s, cy - 31), (cx + 22 * s, cy - 31), (cx + 44 * s, cy - 6),
-              (cx + 24 * s, cy + 25), (cx - 20 * s, cy + 27)]
+    almond = [(cx - 54 * s, cy + 2), (cx - 24 * s, cy - 32), (cx + 24 * s, cy - 32), (cx + 50 * s, cy - 6),
+              (cx + 26 * s, cy + 26), (cx - 22 * s, cy + 28)]
     t.shape(almond, (255, 252, 246), lw=3, smooth=True)
 
     def iris(u):
-        u.circle(cx + 2 * s, cy - 2, 28, (120, 62, 30), lw=3)
+        u.circle(cx + 4 * s, cy - 2, 30, (120, 62, 30), lw=3)
         u.circle(cx + 4 * s, cy + 6, 22, (168, 92, 40), lw=0)
         u.circle(cx + 4 * s, cy - 2, 15, (26, 10, 10), lw=0)
         u.circle(cx + 4 * s + 11, cy - 14, 9, (255, 255, 255), lw=0)
         u.circle(cx + 4 * s - 10, cy + 10, 4.5, (255, 255, 255), lw=0)
     t.clipped(almond, iris)
     # kajal: thick upper lash line with a wing at the outer corner
-    upper = [(cx + 44 * s, cy - 4), (cx + 22 * s, cy - 32), (cx - 22 * s, cy - 32), (cx - 50 * s, cy + 2)]
+    upper = [(cx + 50 * s, cy - 4), (cx + 24 * s, cy - 33), (cx - 24 * s, cy - 33), (cx - 54 * s, cy + 2)]
     t.line(spline(upper, closed=False), LINE, 9)
-    t.line([(cx - 50 * s, cy + 1), (cx - 64 * s, cy - 12)], LINE, 7)
-    t.line(spline([(cx - 46 * s, cy + 6), (cx - 18 * s, cy + 27), (cx + 22 * s, cy + 25)], closed=False), LINE, 3)
+    t.line([(cx - 52 * s, cy + 1), (cx - 74 * s, cy - 16)], LINE, 7)
+    t.line(spline([(cx - 50 * s, cy + 6), (cx - 20 * s, cy + 28), (cx + 24 * s, cy + 26)], closed=False), LINE, 3)
     for k in range(3):  # lashes
         x0 = cx - (36 + k * 9) * s
         t.line([(x0, cy - 26 + k * 7), (x0 - 12 * s, cy - 40 + k * 7)], LINE, 4)
@@ -291,20 +291,20 @@ def goddess(eyes="open", seed=11, hand=True, lotus=False):
     t.line([(400, 200), (400, 236)], (230, 20, 40), 9)
     # eyebrows
     for s in (-1, 1):
-        t.line(spline([(cx + 40 * s, 322), (cx + 84 * s, 304), (cx + 132 * s, 318)], closed=False), LINE, 7)
+        t.line(spline([(cx + 28 * s, 322), (cx + 72 * s, 304), (cx + 122 * s, 318)], closed=False), LINE, 7)
     # eyes
-    _eye(t, cx - 84, 394, 1, eyes)
-    _eye(t, cx + 84, 394, -1, eyes)
+    _eye(t, cx - 74, 392, 1, eyes)
+    _eye(t, cx + 74, 392, -1, eyes)
     # nose + nath
     t.line(spline([(404, 418), (394, 458), (406, 468)], closed=False), SKIN_D + (255,), 5)
     t.circle(420, 470, 15, None, lw=4, line=GOLD)
     t.circle(434, 482, 4, (255, 255, 255), lw=0)
     # gentle smile with full lips (cupid's bow upper lip, full lower lip)
-    lips = [(352, 504), (376, 494), (392, 492), (400, 498), (408, 492), (424, 494), (448, 504), (430, 534), (400, 546), (370, 534)]
+    lips = [(352, 506), (376, 503), (392, 501), (400, 505), (408, 501), (424, 503), (448, 506), (430, 534), (400, 546), (370, 534)]
     t.shape(lips, (214, 44, 78), lw=4, smooth=True)
-    t.shape([(366, 512), (400, 517), (434, 512), (420, 526), (400, 531), (380, 526)], (120, 18, 40), lw=0, smooth=True)
-    t.shape([(370, 513), (400, 518), (430, 513), (424, 519), (376, 519)], (255, 250, 244), lw=0, smooth=True)
-    t.line(spline([(360, 511), (400, 518), (440, 511)], closed=False), LINE, 3)
+    t.shape([(362, 510), (400, 515), (438, 510), (420, 526), (400, 531), (380, 526)], (120, 18, 40), lw=0, smooth=True)
+    t.shape([(368, 511), (400, 516), (432, 511), (424, 518), (376, 518)], (255, 250, 244), lw=0, smooth=True)
+    t.line(spline([(356, 508), (400, 515), (444, 508)], closed=False), LINE, 3)
     t.soft(lambda u: u.circle(406, 536, 12, (255, 200, 210, 150), lw=0, ry=4), blur=1)   # lip shine
     for s in (-1, 1):
         t.line([(cx + 50 * s, 506), (cx + 56 * s, 499)], LINE, 4)
