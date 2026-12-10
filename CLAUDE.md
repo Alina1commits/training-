@@ -166,13 +166,12 @@ Each story gets its own folder and its own chat. Copy the structure of story 01;
 - **01 Kedarnath and Pashupatinath** (`stories/01-kedarnath-pashupatinath/`): long video and 4 Shorts, voice hm_psi.
   Promised next video: **Pashupatinath's own deer (हिरण) katha**.
 
-## Next video (planned, NOT started; wait until the user says start)
+## Story 02 in progress: Tirupati Vaikuntha Dwara (Short 1 started; `stories/02-tirupati-vaikuntha-dwara/`)
 - **Topic:** Why Tirupati Balaji opens its secret Vaikuntha Dwara (Vaikuntha Dwaram) "once a year".
   Facts checked: until 2020 it opened only on Vaikuntha Ekadashi + Dwadashi (2 days); since 2020 TTD keeps it
   open 10 days (Srirangam tradition). Vaikuntha Ekadashi 2026 is reported as 20 Dec (darshan 20–29 Dec), not yet
   confirmed by TTD. Say "once a year" carefully. Madhu-Kaitabha / gate legends differ between texts: say लोक मान्यता.
-- **Voice:** CHANGED by the user: female Kokoro `hf_beta` (not the user's own voice). Old note: the user records (short, easy-to-read
-  lines) and syncs the video to their recording. No Kokoro for this one unless the user asks.
+- **Voice:** female Kokoro `hf_beta` (the user changed this from recording their own voice).
 - **Animation style (this video, the user's choice):** fully 2D, bright colours, bold outlines on characters,
   temples and trees; paper-cut background. All characters have big eyes. Gold halo and glowing
   light only where it fits: on divine figures (Venkateswara/Balaji, Vishnu, Lakshmi), the opening of the Vaikuntha
