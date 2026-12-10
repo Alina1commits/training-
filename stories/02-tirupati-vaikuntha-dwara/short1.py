@@ -265,12 +265,12 @@ def build_scenes(segs, total):
     return scenes, sfx
 
 
-# ---------------------------------------------------------------- run
+# ---------------------------------------------------------------- run (shared by short1..3)
 
-def fake_segs():
+def fake_segs(lines):
     """Estimated timing (about 13 characters a second) for stills before the voice exists."""
     t, segs = 0.4, []
-    for line in LINES:
+    for line in lines:
         seg = dict(text=line, start=t, chunks=[])
         for piece in [p.strip() for p in line.split("...") if p.strip()]:
             d = len(piece.replace(" ", "")) / 13
@@ -282,44 +282,42 @@ def fake_segs():
     return segs, t + 1.4
 
 
-def stills(segs, total):
-    scenes, _ = build_scenes(segs, total)
+def stills(segs, total, build, name):
+    scenes, _ = build(segs, total)
     film = Film(W, H, scenes, captions=[c for s in segs for c in s["chunks"]], caption_y=1470, caption_size=60)
     tw, th = 270, 480
-    shots = []
-    for s in scenes:
-        for u in (0.3, 0.85):
-            shots.append(int((s.start + s.dur * u) * 30))
+    shots = [int((s.start + s.dur * u) * 30) for s in scenes for u in (0.3, 0.85)]
     cols = 8
     sheet = Image.new("RGB", (cols * tw, math.ceil(len(shots) / cols) * th), (30, 30, 30))
     for k, i in enumerate(shots):
         im = Image.fromarray(film.frame(i)).resize((tw, th), Image.LANCZOS)
         sheet.paste(im, ((k % cols) * tw, (k // cols) * th))
     os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, "short1-stills.jpg")
+    path = os.path.join(OUT, f"{name}-stills.jpg")
     sheet.save(path, quality=88)
     print("stills", path)
 
 
-def main():
+def run(name, lines, build):
     if "--stills" in sys.argv:
-        stills(*fake_segs())
+        stills(*fake_segs(lines), build, name)
         return
     preview = float(sys.argv[sys.argv.index("--preview") + 1]) if "--preview" in sys.argv else None
-    os.makedirs(WORK, exist_ok=True)
+    work = os.path.join(HERE, "work", name)
+    os.makedirs(work, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
-    voice, segs = narrate(LINES, WORK, voice=VOICE, speed=1.05)
+    voice, segs = narrate(lines, work, voice=VOICE, speed=1.05)
     total = len(voice) / 44100
-    scenes, sfx = build_scenes(segs, total)
-    audio, dur = build_audio(voice, sfx, WORK, music_gain=0.06, sfx_scale=0.05)
+    scenes, sfx = build(segs, total)
+    audio, dur = build_audio(voice, sfx, work, music_gain=0.06, sfx_scale=0.05)
     film = Film(W, H, scenes, captions=[c for s in segs for c in s["chunks"]], caption_y=1470, caption_size=60)
-    out = os.path.join(OUT, "short1-preview.mp4" if preview else "short1.mp4")
-    film.render(audio, out, WORK, preview=preview)
+    out = os.path.join(OUT, f"{name}-preview.mp4" if preview else f"{name}.mp4")
+    film.render(audio, out, work, preview=preview)
     if not preview:
         from engine import finish
-        finish(os.path.join(WORK, "segs.txt"), audio, out, W, H, WORK)  # watermark + loudnorm
+        finish(os.path.join(work, "segs.txt"), audio, out, W, H, work)  # watermark + loudnorm
     print("done", out, round(film.dur, 1), "s")
 
 
 if __name__ == "__main__":
-    main()
+    run("short1", LINES, build_scenes)
