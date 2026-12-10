@@ -171,7 +171,7 @@ Each story gets its own folder and its own chat. Copy the structure of story 01;
   Facts checked: until 2020 it opened only on Vaikuntha Ekadashi + Dwadashi (2 days); since 2020 TTD keeps it
   open 10 days (Srirangam tradition). Vaikuntha Ekadashi 2026 is reported as 20 Dec (darshan 20–29 Dec), not yet
   confirmed by TTD. Say "once a year" carefully. Madhu-Kaitabha / gate legends differ between texts: say लोक मान्यता.
-- **Voice:** the USER records the narration in their own voice. Claude writes the script only (short, easy-to-read
+- **Voice:** CHANGED by the user: female Kokoro `hf_beta` (not the user's own voice). Old note: the user records (short, easy-to-read
   lines) and syncs the video to their recording. No Kokoro for this one unless the user asks.
 - **Animation style (this video, the user's choice):** fully 2D, bright colours, bold outlines on characters,
   temples and trees; paper-cut background. All characters have big eyes. Gold halo and glowing
