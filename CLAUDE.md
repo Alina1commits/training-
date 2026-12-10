@@ -165,8 +165,10 @@ Each story gets its own folder and its own chat. Copy the structure of story 01;
 ## Story log
 - **01 Kedarnath and Pashupatinath** (`stories/01-kedarnath-pashupatinath/`): long video and 4 Shorts, voice hm_psi.
   Promised next video: **Pashupatinath's own deer (हिरण) katha**.
+- **02 Tirupati Vaikuntha Dwara** (`stories/02-tirupati-vaikuntha-dwara/`): Short 1 done (`short1.py`, 49.8 s, voice hf_beta,
+  bold-outline 2D style from `engine/cartoon.py` + `art.py`). Shorts 2 (the legend) and 3 (what devotees believe) to come.
 
-## Story 02 in progress: Tirupati Vaikuntha Dwara (Short 1 started; `stories/02-tirupati-vaikuntha-dwara/`)
+## Story 02 in progress: Tirupati Vaikuntha Dwara (Short 1 done; `stories/02-tirupati-vaikuntha-dwara/`)
 - **Topic:** Why Tirupati Balaji opens its secret Vaikuntha Dwara (Vaikuntha Dwaram) "once a year".
   Facts checked: until 2020 it opened only on Vaikuntha Ekadashi + Dwadashi (2 days); since 2020 TTD keeps it
   open 10 days (Srirangam tradition). Vaikuntha Ekadashi 2026 is reported as 20 Dec (darshan 20–29 Dec), not yet

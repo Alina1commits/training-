@@ -109,7 +109,7 @@ def build_scenes(segs, total):
                                                                   scale=kf(t, [(0, 0.6), (0.35, 1.0)]))),
               Item(card2, anchor=(0.5, 0.5), track=lambda t: dict(x=540, y=1590, alpha=kf(t, [(0.9, 0), (1.2, 1)]),
                                                                    scale=kf(t, [(0.9, 1.4), (1.2, 1.0)])))]
-    sc = Scene(d, bg, items, captions=False, camera=lambda t: (1 + 0.03 * t, 540, 960), fade_in=0.0)
+    sc = Scene(d, bg, items, captions=False, camera=lambda t: (1 + 0.03 * max(t, 0), 540, 960), fade_in=0.0)
     scenes.append(sc)
 
     # ---- 1 Seven Hills and the temple
@@ -177,7 +177,7 @@ def build_scenes(segs, total):
                                                                           y=kf(t, [(m, 1440), (m + 0.8, 1400)]))),
              Item(A.cloud_c(560, 4), x=540, y=1460),
              Item(tag, anchor=(0.5, 0.5), wobble=0.6, track=lambda t: dict(x=540, y=kf(t, [(0, 240), (0.4, 360)])))]
-    sc = Scene(d, bg, items, camera=lambda t: (1 + 0.02 * t, 540, 960))
+    sc = Scene(d, bg, items, camera=lambda t: (1 + 0.02 * max(t, 0), 540, 960))
     sc.shots = False  # choreographed: gates open behind Vishnu
     scenes.append(sc)
     sfx.append((starts[5] + m, "shimmer", 0.5))
@@ -243,7 +243,7 @@ def build_scenes(segs, total):
              Item(balaji, x=540, y=1420, scale=1.05, track=lambda t: dict(scale=kf(t, [(0, 0.9), (d, 1.08)]))),
              Item(why, anchor=(0.5, 0.5), track=lambda t: dict(x=540, y=330, alpha=kf(t, [(m, 0), (m + 0.2, 1)]),
                                                                 scale=kf(t, [(m, 1.6), (m + 0.25, 1.0)])))] + falling(16, 0, 2)
-    sc = Scene(d, bg, items, camera=lambda t: (1 + 0.025 * t, 540, 1000))
+    sc = Scene(d, bg, items, camera=lambda t: (1 + 0.025 * max(t, 0), 540, 1000))
     sc.shots = False  # slow push-in on Balaji, "क्यों?" stays in frame
     scenes.append(sc)
     sfx.append((starts[10] + 0.1, "shimmer", 0.5))
