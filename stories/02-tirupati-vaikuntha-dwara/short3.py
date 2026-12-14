@@ -67,7 +67,9 @@ def build(segs, total):
              Item(P.text_card("एकादशियों का पुण्य", size=70, seed=11), anchor=(0.5, 0.5), x=540, y=1100,
                                   track=lambda t: dict(alpha=kf(t, [(m + 1.2, 0), (m + 1.5, 1)])))]
     items += [Item(lit, x=x, y=1420, scale=1.0) for x in (140, 340, 740, 940)]
-    scenes.append(Scene(d, bg, items))
+    sc = Scene(d, bg, items, camera=lambda t: (1 + 0.03 * max(t, 0), 540, 900))
+    sc.shots = False  # the counter must stay whole in frame
+    scenes.append(sc)
     sfx.append((starts[2] + m + 1.3, "shimmer", 0.5))
 
     # 3 night vigil: fasting, chanting Govinda

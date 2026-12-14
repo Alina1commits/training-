@@ -183,7 +183,9 @@ def build(segs, total):
              Item(t1, anchor=(0.5, 0.5), track=lambda t: dict(x=540, y=kf(t, [(0, 200), (0.4, 380)]))),
              Item(t2, anchor=(0.5, 0.5), track=lambda t: dict(x=540, y=1120, alpha=kf(t, [(m, 0), (m + 0.3, 1)]),
                                                                scale=kf(t, [(m, 1.5), (m + 0.3, 1.0)])))]
-    scenes.append(Scene(d, bg, items))
+    sc = Scene(d, bg, items, camera=lambda t: (1 + 0.03 * max(t, 0), 540, 800))
+    sc.shots = False  # keep both text cards whole
+    scenes.append(sc)
 
     # 11 end card
     scenes.append(end_card(dur(11)))
